@@ -136,7 +136,7 @@ color:#0f172a;
 }
 
 .card h3{
-margin-top:20px;
+margin-top:22px;
 margin-bottom:10px;
 color:#1e293b;
 font-size:18px;
@@ -165,14 +165,33 @@ font-weight:bold;
 background:#1d4ed8;
 }
 
-ul{
+ul, ol{
 padding-left:25px;
 margin-top:12px;
 margin-bottom:12px;
 }
 
 li{
-margin-bottom:6px;
+margin-bottom:8px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:14px;
+margin-bottom:16px;
+}
+
+th, td{
+border:1px solid #cbd5e1;
+padding:10px 12px;
+text-align:left;
+vertical-align:top;
+}
+
+th{
+background:#eff6ff;
+color:#0f172a;
 }
 
 footer{
@@ -253,11 +272,11 @@ This learning experience is designed for professionals who lead meetings in educ
 </p>
 
 <p>
-Participants learn practical strategies for planning productive meetings by writing outcome-focused objectives, assigning participant roles, and defining clear follow-up actions with owners and deadlines.
+Participants learn practical strategies for planning productive meetings by writing outcome-focused objectives, assigning participant roles, and identifying meaningful follow-up actions with owners and deadlines.
 </p>
 
 <p>
-Learners progress from foundational concepts and an instructional video with captions and transcript to three structured practice activities—rewriting meeting objectives, evaluating meeting plans through branching scenarios, and revising a weak meeting plan against explicit criteria.
+Learners progress through instruction, examples, guided practice, branching decision-making activities, a performance-based assessment, and self-review opportunities.
 </p>
 
 <p>
@@ -265,7 +284,7 @@ Estimated duration: 25–30 minutes.
 </p>
 
 <div class="notice">
-<strong>Project Status:</strong> Published and accessible online via GitHub Pages with interactive practice activities, criteria-based self-checking, video captions/transcript, and responsive navigation.
+<strong>Final Published Scope:</strong> The live learning module is published via GitHub Pages as a standalone responsive web page featuring foundational sections (Welcome, Learning Objective, Why Meeting Objectives Matter, Participant Roles), an instructional video with captions and full transcript, Follow-Up Actions guidance, and three progressive practice activities: <em>Practice 1: Rewriting Meeting Objectives</em>, <em>Practice 2: Branching Activity</em> (Plan A vs. Plan B), and <em>Practice 3: Closing Assessment</em>.
 </div>
 
 </div>
@@ -279,7 +298,7 @@ Estimated duration: 25–30 minutes.
 </p>
 
 <p>
-This module guides learners step by step through planning an effective meeting—from defining why objectives matter and assigning roles to setting concrete follow-up actions and evaluating meeting plans.
+This learning module focuses on planning an effective meeting by creating clear meeting objectives, defining participant roles, and identifying meaningful follow-up actions.
 </p>
 
 <p>
@@ -287,12 +306,12 @@ Learners will:
 </p>
 
 <ul>
-<li>Distinguish vague discussion topics from clear, outcome-focused meeting objectives.</li>
+<li>Identify characteristics of effective meeting objectives and contrast vague topics with specific outcomes.</li>
 <li>Define responsibilities for facilitators, recorders, and participants.</li>
-<li>Rewrite a weak meeting objective and compare their draft against model responses and success criteria.</li>
-<li>Establish follow-up actions that specify a concrete task, person responsible, and completion date.</li>
-<li>Compare meeting plans in a branching activity and justify why one plan is more effective.</li>
-<li>Revise a meeting plan in a closing practice activity and check their draft against evaluation criteria.</li>
+<li>Rewrite a weak meeting objective and compare drafts against a model response, success criteria, and reflection questions.</li>
+<li>Structure follow-up actions with a specific task, person responsible, and completion date.</li>
+<li>Evaluate Plan A and Plan B in a branching activity and justify why one plan is more effective.</li>
+<li>Revise a weak meeting plan in the closing assessment and check the draft against evaluation criteria and performance comparisons.</li>
 </ul>
 
 <a class="button"
@@ -313,20 +332,38 @@ Launch Learning Module
 <h2>Design Case Study</h2>
 
 <p>
-<strong>Context &amp; Performance Need:</strong> Meetings frequently lose focus or fail to produce results when they open with broad discussion topics instead of concrete outcomes, lack clear participant roles, or end without assigned owners and deadlines.
+<strong>Learner &amp; Performance Need:</strong> Meetings often lose focus or end without results when they list general discussion topics instead of clear outcomes, omit participant roles, or fail to assign concrete follow-up actions with owners and deadlines.
 </p>
 
-<h3>Key Design &amp; Revision Decisions</h3>
+<h3>Substantive Revisions &amp; Decisions</h3>
 
 <ul>
-<li><strong>Sequence &amp; Progression:</strong> Organized the module so learners build foundational concepts—objectives and participant roles—before watching the instructional video, completing <em>Practice 1: Rewriting Meeting Objectives</em>, reviewing <em>Follow-Up Actions</em>, comparing plans in <em>Practice 2: Branching Activity</em>, and applying everything in <em>Practice 3: Closing Assessment</em>.</li>
-<li><strong>Active Practice &amp; Justification:</strong> Replaced passive reading with hands-on prompts where learners rewrite objectives, choose between Plan A and Plan B with immediate path feedback, and explain why their revisions improve accountability.</li>
-<li><strong>Criteria-Based Self-Check:</strong> Added structured evaluation criteria and a draft-checking prompt in the closing practice so learners can spot missing elements (such as omitted owners, due dates, or generic explanations) rather than relying only on surface polish.</li>
-<li><strong>Technical &amp; Visual Implementation:</strong> Built a standalone, responsive web page hosted on GitHub Pages with a fixed sidebar menu, full-height video playback with captions and transcript, and fallback handling for media assets.</li>
+<li><strong>Root-Level Publishing &amp; File Naming:</strong> During repository setup and testing, the entry file appeared as <code>index</code> without the <code>.html</code> extension, causing a 404 error on GitHub Pages. Renaming the file to <code>index.html</code> at the repository root alongside <code>assets/</code> resolved the missing root page so the published URL loads the course directly.</li>
+<li><strong>Sequence &amp; Practice Numbering:</strong> Moved <em>Participant Roles</em> right after <em>Why Meeting Objectives Matter</em>, placed <em>Follow-Up Actions</em> after <em>Practice 1: Rewriting Meeting Objectives</em> and before <em>Practice 2: Branching Activity</em>, and named the final activity <em>Practice 3: Closing Assessment</em> so learners build planning components progressively before evaluating and revising full plans.</li>
+<li><strong>Evidence &amp; Justification in Assessment:</strong> Added explicit evaluation criteria, a <em>Check Draft Against Criteria</em> check, and a comparison contrasting strong responses with polished-but-incomplete responses that omit concrete follow-ups or rely on generic statements rather than explaining how specific elements support accountability.</li>
 </ul>
 
+<h3>Production Notes &amp; Honest Limitations</h3>
+
+<table>
+<thead>
+<tr>
+<th>Date / Environment</th>
+<th>Action Checked</th>
+<th>Observed Result &amp; Repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>December 2026 / GitHub Pages &amp; Browser</td>
+<td>Loaded published route at <code>https://gallegopenalva-gif.github.io/meetings/</code>, verified assets and video player, and tested Plan A/B branching and assessment criteria check.</td>
+<td>Confirmed root <code>index.html</code> + <code>assets/</code> structure, video captions/transcript availability, and interactive feedback behavior.</td>
+</tr>
+</tbody>
+</table>
+
 <div class="notice">
-<strong>Reflection:</strong> Moving from an initial course prototype to a refined, interactive web experience highlighted the value of clear sequencing, concrete follow-up criteria, and learners explaining the reasoning behind their planning choices.
+<strong>Limitations:</strong> Checking links, layout, branching paths, and draft-checking rules verifies technical and structural behavior in the tested environment; it does not measure actual learner performance gains, nor does the client-side draft check replace full human grading or guarantee comprehensive accessibility compliance.
 </div>
 
 </div>
@@ -336,20 +373,14 @@ Launch Learning Module
 <h2>Professional Learning</h2>
 
 <p>
-This project reflects ongoing growth in instructional design, e-learning adaptation, and web-based learning experience development.
+This project documents growth in instructional design, adapting course materials into a standalone web experience, and verifying revisions against feedback and usability checks.
 </p>
 
-<h3>Core Competencies Applied</h3>
-
 <ul>
-<li><strong>Instructional &amp; Scenario Design:</strong> Translating learning objectives into progressive practice activities, branching comparisons, model responses, and performance criteria.</li>
-<li><strong>E-Learning &amp; Course Adaptation:</strong> Adapting structured course content and multimedia assets (video, captions, transcripts, and visuals) into an accessible, self-paced learning module.</li>
-<li><strong>Front-End &amp; Publishing Workflow:</strong> Structuring responsive HTML/CSS/JavaScript pages, managing repository assets, and publishing via GitHub Pages.</li>
+<li><strong>Instructional Sequencing &amp; Practice Design:</strong> Structuring progressive practice activities (<em>Practice 1</em>, <em>Practice 2</em>, and <em>Practice 3</em>) with clear outcomes, model responses, and criteria that expose incomplete drafts.</li>
+<li><strong>Iterative Revision &amp; Honest Verification:</strong> Carrying review decisions into concrete changes, retesting affected routes and interactive states, and separating verified checks from unverified claims.</li>
+<li><strong>Web &amp; Media Publishing:</strong> Managing HTML/CSS/JavaScript layout, video captions/transcripts, and GitHub Pages deployment from the repository root.</li>
 </ul>
-
-<div class="notice">
-<strong>Ongoing Growth:</strong> Continuing to refine interactive feedback mechanisms, accessibility practices, and documentation across future learning design projects.
-</div>
 
 </div>
 
