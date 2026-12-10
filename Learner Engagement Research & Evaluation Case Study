@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learner Engagement Research & Evaluation</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    line-height:1.6;
+    color:#333;
+    background:#f8f9fb;
+}
+
+.hero{
+    background:#1e3a5f;
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero-content h1{
+    font-size:2.8rem;
+    margin-bottom:10px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    max-width:800px;
+    margin:auto;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:50px 0;
+}
+
+section{
+    margin-bottom:60px;
+}
+
+h2, .section-title{
+    color:#1e3a5f;
+    border-bottom:3px solid #1e3a5f;
+    display:inline-block;
+    padding-bottom:5px;
+    margin-bottom:20px;
+}
+
+.overview-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+.card h3{
+    color:#1e3a5f;
+    margin-top:0;
+}
+
+.problem-box{
+    background:white;
+    padding:30px;
+    border-left:6px solid #1e3a5f;
+    border-radius:8px;
+}
+
+.infographic{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+    overflow-x:auto;
+}
+
+.infographic h3{
+    text-align:center;
+    color:#1e3a5f;
+    margin-bottom:20px;
+}
+
+.metrics{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.metrics th{
+    background:#1e3a5f;
+    color:white;
+}
+
+.metrics th,
+.metrics td{
+    padding:15px;
+    border:1px solid #ddd;
+}
+
+.timeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.timeline-item{
+    flex:1;
+    min-width:170px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    background:#1e3a5f;
+    color:white;
+    padding:10px 16px;
+    border-radius:30px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#1e3a5f;
+    color:white;
+}
+
+@media(max-width:768px){
+    .hero-content h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Learner Engagement Research & Evaluation</h1>
+        <p>
+            Research, Needs Analysis, Learning Theory, and Evaluation Strategy for Adult Online Learners
+        </p>
+    </div>
+</section>
+
+<div class="container">
+
+<section>
+    <h2>Project Overview</h2>
+
+    <div class="overview-grid">
+        <div class="card">
+            <h3>Role</h3>
+            <p>Instructional Designer & Researcher</p>
+        </div>
+
+        <div class="card">
+            <h3>Audience</h3>
+            <p>Adult Online Learners</p>
+        </div>
+
+        <div class="card">
+            <h3>Focus</h3>
+            <p>Engagement & Persistence</p>
+        </div>
+
+        <div class="card">
+            <h3>Framework</h3>
+            <p>Self‑Determination Theory</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>The Challenge</h2>
+
+    <div class="problem-box">
+        <p>
+            Adult learners enrolled in online graduate programs often balance coursework with employment, family responsibilities, and competing priorities. These factors can influence motivation, participation, and persistence throughout the learning experience.
+        </p>
+
+        <p>
+            This project explored how instructional design practices can support learner engagement and developed an evaluation strategy for measuring engagement, persistence, and course success.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Root Cause Analysis</h2>
+
+    <p>
+        This project used Self‑Determination Theory to explore how autonomy, competence, and relatedness influence learner motivation and persistence.
+    </p>
+
+    <div class="overview-grid">
+        <div class="card">
+            <h3>Work Commitments</h3>
+            <p>Limited time available for coursework.</p>
+        </div>
+
+        <div class="card">
+            <h3>Family Responsibilities</h3>
+            <p>Competing demands outside the learning environment.</p>
+        </div>
+
+        <div class="card">
+            <h3>Limited Interaction</h3>
+            <p>Reduced opportunities for collaboration and discussion.</p>
+        </div>
+
+        <div class="card">
+            <h3>Feedback Challenges</h3>
+            <p>Insufficient or delayed instructor feedback.</p>
+        </div>
+
+        <div class="card">
+            <h3>Technology Access</h3>
+            <p>Variations in internet and technology availability.</p>
+        </div>
+
+        <div class="card">
+            <h3>Course Design Factors</h3>
+            <p>Structure and learning activities may influence engagement.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Theoretical Framework</h2>
+
+    <div class="infographic">
+        <h3>Self-Determination Theory (Deci & Ryan)</h3>
+
+        <svg viewBox="0 0 900 500" width="100%">
+            <rect x="80" y="80" width="180" height="80" rx="15" fill="#4b74a5"/>
+            <text x="170" y="125" text-anchor="middle" fill="white" font-size="24">
+                Autonomy
+            </text>
+
+            <rect x="360" y="80" width="180" height="80" rx="15" fill="#4b74a5"/>
+            <text x="450" y="125" text-anchor="middle" fill="white" font-size="24">
+                Competence
+            </text>
+
+            <rect x="640" y="80" width="180" height="80" rx="15" fill="#4b74a5"/>
+            <text x="730" y="125" text-anchor="middle" fill="white" font-size="24">
+                Relatedness
+            </text>
+
+            <line x1="170" y1="160" x2="450" y2="250" stroke="#1e3a5f" stroke-width="4"/>
+            <line x1="450" y1="160" x2="450" y2="250" stroke="#1e3a5f" stroke-width="4"/>
+            <line x1="730" y1="160" x2="450" y2="250" stroke="#1e3a5f" stroke-width="4"/>
+
+            <rect x="330" y="250" width="240" height="80" rx="15" fill="#1e3a5f"/>
+            <text x="450" y="300" text-anchor="middle" fill="white" font-size="26">
+                Motivation
+            </text>
+
+            <line x1="450" y1="330" x2="450" y2="380" stroke="#1e3a5f" stroke-width="4"/>
+
+            <rect x="290" y="380" width="320" height="80" rx="15" fill="#3f8f5c"/>
+            <text x="450" y="428" text-anchor="middle" fill="white" font-size="22">
+                Engagement & Persistence
+            </text>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <h2>Instructional Recommendations</h2>
+
+    <div class="overview-grid">
+        <div class="card">
+            <h3>Increase Learner Autonomy</h3>
+            <p>Provide meaningful choices and flexible learning pathways.</p>
+        </div>
+
+        <div class="card">
+            <h3>Improve Feedback</h3>
+            <p>Deliver timely and actionable instructor feedback.</p>
+        </div>
+
+        <div class="card">
+            <h3>Promote Interaction</h3>
+            <p>Encourage collaboration and peer learning.</p>
+        </div>
+
+        <div class="card">
+            <h3>Build Community</h3>
+            <p>Strengthen learner connections and instructor presence.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Evaluation Dashboard</h2>
+
+    <div class="infographic">
+        <h3>Key Engagement Indicators</h3>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px;">
+            <div style="background:#1e3a5f;color:white;padding:20px;border-radius:12px;text-align:center;">
+                <div style="font-size:42px;">📊</div>
+                <h4>LMS Activity</h4>
+                <p>Logins & Participation</p>
+            </div>
+
+            <div style="background:#3f8f5c;color:white;padding:20px;border-radius:12px;text-align:center;">
+                <div style="font-size:42px;">📝</div>
+                <h4>Assignments</h4>
+                <p>Completion Rates</p>
+            </div>
+
+            <div style="background:#b8860b;color:white;padding:20px;border-radius:12px;text-align:center;">
+                <div style="font-size:42px;">💬</div>
+                <h4>Discussions</h4>
+                <p>Interaction Levels</p>
+            </div>
+
+            <div style="background:#8c4a8c;color:white;padding:20px;border-radius:12px;text-align:center;">
+                <div style="font-size:42px;">✅</div>
+                <h4>Persistence</h4>
+                <p>Course Completion</p>
+            </div>
+
+            <div style="background:#d9534f;color:white;padding:20px;border-radius:12px;text-align:center;">
+                <div style="font-size:42px;">📈</div>
+                <h4>Motivation</h4>
+                <p>Survey Results</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Evaluation Strategy</h2>
+
+    <table class="metrics">
+        <tr>
+            <th>Metric</th>
+            <th>Data Source</th>
+            <th>Purpose</th>
+        </tr>
+
+        <tr>
+            <td>Engagement</td>
+            <td>LMS Analytics</td>
+            <td>Measure participation patterns</td>
+        </tr>
+
+        <tr>
+            <td>Motivation</td>
+            <td>Learner Surveys</td>
+            <td>Understand learner perceptions</td>
+        </tr>
+
+        <tr>
+            <td>Interaction</td>
+            <td>Discussion Participation</td>
+            <td>Evaluate engagement with peers</td>
+        </tr>
+
+        <tr>
+            <td>Persistence</td>
+            <td>Course Completion Data</td>
+            <td>Monitor retention</td>
+        </tr>
+
+        <tr>
+            <td>Achievement</td>
+            <td>Assignments and Grades</td>
+            <td>Measure learning performance</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Formative Evaluation Timeline</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Week 3</h3>
+            <p>Engagement Survey</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 7</h3>
+            <p>Midpoint Review</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 10</h3>
+            <p>Follow-Up Feedback</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 12</h3>
+            <p>Final Data Collection</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Week 14</h3>
+            <p>Final Evaluation Report</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Skills Demonstrated</h2>
+
+    <div class="skills">
+        <div class="skill">Needs Analysis</div>
+        <div class="skill">Instructional Design</div>
+        <div class="skill">Learning Research</div>
+        <div class="skill">Program Evaluation</div>
+        <div class="skill">Learning Analytics</div>
+        <div class="skill">Formative Evaluation</div>
+        <div class="skill">Adult Learning</div>
+        <div class="skill">Data Collection Planning</div>
+        <div class="skill">Self-Determination Theory</div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">What I Learned</h2>
+
+    <div class="card">
+        <p>
+            This project strengthened my ability to connect learning theory with practical instructional design decisions. I developed experience designing evaluation frameworks, identifying meaningful engagement indicators, and using multiple data sources to evaluate learning experiences.
+        </p>
+
+        <p>
+            The project also reinforced the importance of combining quantitative and qualitative measures when assessing learner engagement, persistence, and learning outcomes.
+        </p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    © Monica Gallego | Instructional Design Portfolio
+</footer>
+
+</body>
+</html>
