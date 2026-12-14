@@ -1,230 +1,624 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Monica Gallego | Learning Design Portfolio</title>
+<title>Monica Gallego | Instructional Designer</title>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-font-family:Arial, Helvetica, sans-serif;
-background:#f4f7fb;
-color:#333;
-line-height:1.7;
+html {
+    scroll-behavior: smooth;
 }
 
-nav{
-background:#0f172a;
-padding:20px;
-text-align:center;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
 }
 
-nav a{
-color:white;
-text-decoration:none;
-margin:0 20px;
-font-weight:bold;
+/* NAVIGATION */
+
+nav {
+    background: #0f172a;
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-nav a:hover{
-color:#7dd3fc;
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+    transition: color .3s;
 }
 
-.hero{
-background:linear-gradient(135deg,#0f172a,#2563eb,#38bdf8);
-color:white;
-padding:120px 30px;
-text-align:center;
-position:relative;
-overflow:hidden;
+nav a:hover {
+    color: #7dd3fc;
 }
 
-.hero::before{
-content:"";
-width:350px;
-height:350px;
-background:rgba(255,255,255,.10);
-border-radius:50%;
-position:absolute;
-top:-120px;
-right:-120px;
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #0f172a, #2563eb, #38bdf8);
+    color: white;
+    padding: 110px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.hero::after{
-content:"";
-width:250px;
-height:250px;
-background:rgba(255,255,255,.08);
-border-radius:50%;
-position:absolute;
-bottom:-100px;
-left:-80px;
+.hero::before {
+    content: "";
+    width: 350px;
+    height: 350px;
+    background: rgba(255,255,255,.10);
+    border-radius: 50%;
+    position: absolute;
+    top: -120px;
+    right: -120px;
 }
 
-.hero-content{
-max-width:900px;
-margin:auto;
-position:relative;
-z-index:2;
+.hero::after {
+    content: "";
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    left: -80px;
 }
 
-.hero h1{
-font-size:4rem;
-margin-bottom:15px;
+.hero-content {
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
 }
 
-.hero h2{
-font-size:1.8rem;
-font-weight:300;
-margin-bottom:20px;
+.hero h1 {
+    font-size: 3.8rem;
+    margin-bottom: 12px;
 }
 
-.hero p{
-font-size:1.2rem;
-margin-bottom:30px;
+.hero h2 {
+    font-size: 1.7rem;
+    font-weight: 400;
+    margin-bottom: 20px;
 }
 
-.button{
-display:inline-block;
-background:white;
-color:#2563eb;
-padding:15px 28px;
-border-radius:10px;
-font-weight:bold;
-text-decoration:none;
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
 }
 
-.button:hover{
-background:#dbeafe;
+.button {
+    display: inline-block;
+    background: white;
+    color: #2563eb;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
 }
 
-.container{
-width:85%;
-max-width:1100px;
-margin:auto;
-padding:70px 0;
+.button:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
 }
 
-.section-title{
-text-align:center;
-margin-bottom:40px;
-color:#0f172a;
+/* GENERAL SECTIONS */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 0;
 }
 
-.about{
-display:grid;
-grid-template-columns:1fr 2fr;
-gap:40px;
-align-items:center;
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+    color: #0f172a;
+    font-size: 2rem;
 }
 
-.about img{
-width:100%;
-border-radius:20px;
-box-shadow:0 8px 20px rgba(0,0,0,.15);
+.section-subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin: -25px auto 40px;
+    color: #64748b;
 }
 
-.card{
-background:white;
-padding:35px;
-border-radius:20px;
-box-shadow:0 6px 18px rgba(0,0,0,.08);
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 0.85fr 2fr;
+    gap: 45px;
+    align-items: center;
 }
 
-.card h3{
-margin-bottom:15px;
+.about img {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    object-fit: cover;
 }
 
-.skills{
-display:flex;
-gap:15px;
-justify-content:center;
-flex-wrap:wrap;
+.about-text p {
+    margin-bottom: 18px;
+    color: #475569;
 }
 
-.skill{
-background:#2563eb;
-color:white;
-padding:12px 18px;
-border-radius:25px;
+/* EXPERTISE */
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
 }
 
-footer{
-background:#0f172a;
-color:white;
-text-align:center;
-padding:30px;
-margin-top:40px;
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.07);
+    transition: transform .3s, box-shadow .3s;
 }
 
-@media(max-width:768px){
-
-.hero h1{
-font-size:2.7rem;
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
 }
 
-.about{
-grid-template-columns:1fr;
+.card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
 }
 
+.card h3 {
+    color: #0f172a;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
 }
 
+.card ul {
+    padding-left: 20px;
+    color: #64748b;
+}
+
+.card li {
+    margin-bottom: 8px;
+}
+
+/* EDUCATION */
+
+.education {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    max-width: 800px;
+    margin: auto;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.education-item {
+    border-left: 4px solid #2563eb;
+    padding-left: 22px;
+    margin-bottom: 25px;
+}
+
+.education-item:last-child {
+    margin-bottom: 0;
+}
+
+.education-item h3 {
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.education-item p {
+    color: #64748b;
+}
+
+/* PERSONAL SECTION */
+
+.personal {
+    background: #eaf2ff;
+    border-radius: 20px;
+    padding: 45px;
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.personal p {
+    color: #475569;
+    font-size: 1.05rem;
+}
+
+/* CONTACT */
+
+.contact {
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 65px 25px;
+}
+
+.contact h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    margin-bottom: 25px;
+}
+
+.contact a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact a:hover {
+    color: #7dd3fc;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 22px;
+    font-size: .9rem;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    nav {
+        padding: 15px 5px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: .85rem;
+    }
+
+    .hero {
+        padding: 85px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .hero h2 {
+        font-size: 1.3rem;
+    }
+
+    .container {
+        width: 90%;
+        padding: 55px 0;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about img {
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .personal {
+        padding: 30px 22px;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-
-<a href="index.html">Home</a>
-<a href="projects.html">Projects</a>
-
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="#about">About Me</a>
+    <a href="#contact">Contact</a>
 </nav>
+
+<!-- HERO -->
 
 <section class="hero">
 
-<div class="hero-content">
+    <div class="hero-content">
 
-<h1>Monica Gallego</h1>
+        <h1>Monica Gallego</h1>
 
-<h2>Learning Design Portfolio</h2>
+        <h2>Instructional Designer & E-Learning Developer</h2>
 
-<p>
-Instructional Design • E‑Learning • Adult Learning • Educational Technology
-</p>
+        <p>
+            Creating meaningful learning experiences through
+            instructional design, technology, and creativity.
+        </p>
 
-<a href="projects.html" class="button">
-Explore My Projects
-</a>
+        <a href="projects.html" class="button">
+            Explore My Projects
+        </a>
 
-</div>
+    </div>
 
 </section>
 
+<!-- ABOUT ME -->
+
+<section class="container" id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about">
+
+        <!-- Replace this image with your own professional photo -->
+
+        <img
+            src="me.jpg"
+    alt="Monica Gallego"
+        >
+
+        <div class="about-text">
+
+            <p>
+                I am an educator and learning designer with a
+                multidisciplinary background in science,
+                technology, and education, and professional
+                experience in both Spain and the United States.
+            </p>
+
+            <p>
+                Throughout my career, I have taught a wide range
+                of subjects, including Technology, Computer
+                Science, Biology, Physics, Chemistry, English,
+                and Spanish. Working across different disciplines
+                and educational contexts has given me a deep
+                understanding of how people learn and how
+                instructional approaches can be adapted to
+                different audiences.
+            </p>
+
+            <p>
+                Beyond the classroom, I founded and managed an
+                online language academy, where I developed
+                learning materials, organized online courses,
+                and supported learners in their language-learning
+                journeys. I have also worked as an online
+                master's tutor, supporting adult learners in
+                virtual academic environments.
+            </p>
+
+            <p>
+                These experiences have shaped my interest in
+                instructional design and educational technology.
+                I enjoy transforming complex information into
+                clear, engaging, and meaningful learning
+                experiences through thoughtful instructional
+                strategies and digital tools.
+            </p>
+
+            <p>
+                I am currently pursuing a Master's degree in
+                Educational Technology, further developing my
+                knowledge of instructional design, assessment,
+                and digital learning environments.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AREAS OF EXPERTISE -->
+
 <section class="container">
 
-<h2 class="section-title">About Me</h2>
+    <h2 class="section-title">Areas of Expertise</h2>
 
-<div class="about">
+    <p class="section-subtitle">
+        Combining educational experience, instructional
+        strategies, and technology to create effective
+        learning experiences.
+    </p>
 
-<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80">
+    <div class="expertise-grid">
 
-<div>
+        <div class="card">
 
-<p>
-I am an educator with professional experience in Spain and the United States. Throughout my career I have taught Technology, Computer Science, Biology, Physics, Chemistry, English and Spanish.
-</p>
+            <div class="card-icon">🎓</div>
 
-<br>
+            <h3>Education & Learning</h3>
 
-<p>
-I also founded and managed an online language academy and served as an online master's tutor supporting adult learners in virtual environments.
-<
+            <ul>
+                <li>Science and technology education</li>
+                <li>Adult learning</li>
+                <li>Online teaching and tutoring</li>
+                <li>Learner-centered approaches</li>
+                <li>Multilingual learning environments</li>
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">💡</div>
+
+            <h3>Instructional Design</h3>
+
+            <ul>
+                <li>E-learning development</li>
+                <li>Interactive learning experiences</li>
+                <li>Instructional strategies</li>
+                <li>Assessment and evaluation</li>
+                <li>Learning content development</li>
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">💻</div>
+
+            <h3>Educational Technology</h3>
+
+            <ul>
+                <li>Articulate Storyline</li>
+                <li>Articulate Rise</li>
+                <li>Learning Management Systems</li>
+                <li>Digital learning environments</li>
+                <li>Digital content development</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="container">
+
+    <h2 class="section-title">Education</h2>
+
+    <div class="education">
+
+        <div class="education-item">
+
+            <h3>Master's Degree in Educational Technology</h3>
+
+            <p>Louisiana State University | In Progress</p>
+
+        </div>
+
+        <div class="education-item">
+
+            <h3>Master's Degree in [Your Previous Master's Degree]</h3>
+
+            <p>[Institution and year]</p>
+
+        </div>
+
+        <div class="education-item">
+
+            <h3>Degree in Environmental Sciences</h3>
+
+            <p>[Institution and year]</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BEYOND LEARNING DESIGN -->
+
+<section class="container">
+
+    <h2 class="section-title">Beyond Learning Design</h2>
+
+    <div class="personal">
+
+        <p>
+            I am naturally curious and enjoy exploring new ideas,
+            cultures, and ways of understanding the world.
+            I love traveling, discovering new places, experimenting
+            in the kitchen, and enjoying the outdoors.
+        </p>
+
+        <br>
+
+        <p>
+            I believe curiosity, creativity, and continuous
+            learning are essential not only in life but also
+            in designing meaningful educational experiences.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Let's Connect!</h2>
+
+    <p>
+        Interested in learning design, e-learning,
+        or educational technology? I'd love to connect.
+    </p>
+
+    <div class="contact-links">
+
+        <!-- Replace with your actual email -->
+
+        <a href="mailto:YOUR_EMAIL@example.com">
+            Email Me
+        </a>
+
+        <!-- Replace with your LinkedIn URL -->
+
+        <a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener">
+            LinkedIn
+        </a>
+
+        <a href="projects.html">
+            View My Projects
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 Monica Gallego | Learning Design Portfolio</p>
+
+</footer>
+
+</body>
+</html>
+
