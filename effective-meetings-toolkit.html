@@ -141,6 +141,12 @@ font-family:inherit;
 font-size:15px;
 }
 
+input[type="checkbox"]{
+width:auto;
+margin-right:8px;
+margin-bottom:0;
+}
+
 textarea{
 min-height:100px;
 resize:vertical;
@@ -171,10 +177,40 @@ text-decoration:none;
 border-radius:10px;
 font-weight:bold;
 margin-top:15px;
+border:none;
+cursor:pointer;
+font-size:16px;
+font-family:inherit;
 }
 
 .button:hover{
 background:#1d4ed8;
+}
+
+.button-secondary{
+background:#0f172a;
+}
+
+.button-secondary:hover{
+background:#1e293b;
+}
+
+.button-outline{
+background:white;
+color:#0f172a;
+border:2px solid #cbd5e1;
+}
+
+.button-outline:hover{
+background:#f1f5f9;
+border-color:#94a3b8;
+}
+
+.button-group{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:10px;
 }
 
 .tool-grid{
@@ -234,6 +270,7 @@ font-size:18px;
 nav,
 .hero,
 .button,
+.button-group,
 footer{
 display:none;
 }
@@ -306,18 +343,32 @@ These resources are designed to reinforce learning transfer and support real-wor
 
 </div>
 
-<br>
+<div class="button-group">
 
 <a class="button"
+href="Effective%20Meetings%20Toolkit.pdf"
+download="Effective Meetings Toolkit.pdf">
+📥 Download PDF Toolkit
+</a>
+
+<a class="button button-secondary"
 href="#"
 onclick="window.print(); return false;">
-🖨 Download / Print Toolkit
+🖨 Print Page
 </a>
+
+<button type="button"
+class="button button-outline"
+onclick="clearToolkitForm()">
+🔄 Clear Form
+</button>
+
+</div>
 
 <div class="notice">
 
 <strong>Download Option:</strong>
-Visitors may print this page or save it as a PDF resource for reference during workplace meetings.
+Download the ready-to-use PDF toolkit or fill out the interactive sections on this page and print them for reference during workplace meetings.
 
 </div>
 
@@ -638,6 +689,22 @@ View Related Project
 <footer>
 Monica Gallego | Learning Design Portfolio
 </footer>
+
+<script>
+function clearToolkitForm() {
+  if (confirm("Are you sure you want to clear all fields in the toolkit?")) {
+    document.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach(field => {
+      field.value = "";
+    });
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+      checkbox.checked = false;
+    });
+    document.querySelectorAll('select').forEach(select => {
+      select.selectedIndex = 0;
+    });
+  }
+}
+</script>
 
 </body>
 </html>
