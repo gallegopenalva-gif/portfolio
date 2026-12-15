@@ -1,508 +1,1579 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Leading Effective Meetings | Monica Gallego</title>
 
+<meta name="description"
+content="An instructional design case study featuring scenario-based learning, interactive practice, assessment, and eLearning development.">
+
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-font-family:Arial, Helvetica, sans-serif;
-background:#f4f7fb;
-color:#333;
-line-height:1.7;
+html {
+    scroll-behavior: smooth;
 }
 
-nav{
-background:#0f172a;
-padding:20px;
-text-align:center;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
 }
 
-nav a{
-color:white;
-text-decoration:none;
-margin:0 20px;
-font-weight:bold;
+/* NAVIGATION */
+
+nav {
+    background: #0f172a;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
-nav a:hover{
-color:#7dd3fc;
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
-.hero{
-background:linear-gradient(135deg,#0f172a,#2563eb,#38bdf8);
-color:white;
-padding:100px 30px;
-text-align:center;
-position:relative;
-overflow:hidden;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color .3s;
 }
 
-.hero::before{
-content:"";
-position:absolute;
-width:300px;
-height:300px;
-background:rgba(255,255,255,0.08);
-border-radius:50%;
-top:-100px;
-right:-100px;
+nav a:hover {
+    color: #7dd3fc;
 }
 
-.hero::after{
-content:"";
-position:absolute;
-width:220px;
-height:220px;
-background:rgba(255,255,255,0.08);
-border-radius:50%;
-bottom:-80px;
-left:-50px;
+/* LANGUAGE SELECTOR */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.10);
+    padding: 6px;
+    border-radius: 10px;
 }
 
-.hero-content{
-position:relative;
-z-index:2;
-max-width:900px;
-margin:auto;
+.language-switch button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: bold;
+    transition: .3s;
 }
 
-.badge{
-display:inline-block;
-padding:10px 20px;
-background:rgba(255,255,255,.18);
-border-radius:30px;
-font-size:14px;
-font-weight:bold;
-margin-bottom:25px;
+.language-switch button:hover {
+    background: rgba(255,255,255,.15);
 }
 
-.hero h1{
-font-size:58px;
-margin-bottom:15px;
+.language-switch button.active {
+    background: white;
+    color: #2563eb;
 }
 
-.hero p{
-font-size:22px;
+/* HERO */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+    padding: 100px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.stats{
-display:flex;
-justify-content:center;
-gap:30px;
-margin-top:40px;
-flex-wrap:wrap;
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
 }
 
-.stat{
-background:rgba(255,255,255,.15);
-padding:18px 28px;
-border-radius:15px;
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -50px;
 }
 
-.stat span{
-display:block;
-font-size:28px;
-font-weight:bold;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
 }
 
-.container{
-width:85%;
-max-width:1100px;
-margin:auto;
-padding:60px 0;
+.badge {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(255,255,255,.18);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 25px;
 }
 
-.card{
-background:white;
-padding:35px;
-border-radius:18px;
-margin-bottom:30px;
-box-shadow:0 6px 18px rgba(0,0,0,.08);
+.hero h1 {
+    font-size: 58px;
+    margin-bottom: 15px;
 }
 
-.card h2{
-margin-bottom:15px;
-color:#0f172a;
+.hero p {
+    font-size: 22px;
 }
 
-.card h3{
-margin-top:22px;
-margin-bottom:10px;
-color:#1e293b;
-font-size:18px;
+/* STATS */
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
 }
 
-.notice{
-background:#eef4ff;
-border-left:5px solid #2563eb;
-padding:15px;
-margin-top:20px;
-border-radius:5px;
+.stat {
+    background: rgba(255,255,255,.15);
+    padding: 18px 28px;
+    border-radius: 15px;
 }
 
-.button{
-display:inline-block;
-margin-top:20px;
-padding:14px 24px;
-background:#2563eb;
-color:white;
-text-decoration:none;
-border-radius:10px;
-font-weight:bold;
+.stat span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
 }
 
-.button:hover{
-background:#1d4ed8;
+/* CONTAINER */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 0;
 }
 
-ul, ol{
-padding-left:25px;
-margin-top:12px;
-margin-bottom:12px;
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
 }
 
-li{
-margin-bottom:8px;
+.card h2 {
+    margin-bottom: 15px;
+    color: #0f172a;
 }
 
-table{
-width:100%;
-border-collapse:collapse;
-margin-top:14px;
-margin-bottom:16px;
+.card h3 {
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: #1e293b;
+    font-size: 18px;
 }
 
-th, td{
-border:1px solid #cbd5e1;
-padding:10px 12px;
-text-align:left;
-vertical-align:top;
+/* JUSTIFIED TEXT */
+
+.card p,
+.card li,
+.notice {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
 }
 
-th{
-background:#eff6ff;
-color:#0f172a;
+.card p {
+    margin-bottom: 15px;
 }
 
-footer{
-background:#0f172a;
-color:white;
-text-align:center;
-padding:30px;
-margin-top:40px;
+/* NOTICES */
+
+.notice {
+    background: #eef4ff;
+    border-left: 5px solid #2563eb;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 5px;
 }
 
-@media(max-width:768px){
+/* BUTTONS */
 
-.hero h1{
-font-size:38px;
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 24px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: .3s;
+    text-align: center;
 }
 
-.hero p{
-font-size:18px;
+.button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+/* LISTS */
+
+ul, ol {
+    padding-left: 25px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* TABLES */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 14px;
+    margin-bottom: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eff6ff;
+    color: #0f172a;
+}
+
+/* CODE */
+
+code {
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: .95em;
+}
+
+/* BACK TO PROJECTS */
+
+.back-section {
+    text-align: center;
+    padding: 20px 0 40px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+    nav {
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: .85rem;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 45px 0;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .stats {
+        gap: 15px;
+    }
+
+    .stat {
+        padding: 15px 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: .9rem;
+    }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-<a href="index.html">Home</a>
-<a href="projects.html">Projects</a>
+
+    <div class="nav-links">
+
+        <a href="index.html" data-i18n="navHome">
+            Home
+        </a>
+
+        <a href="projects.html" data-i18n="navProjects">
+            Projects
+        </a>
+
+        <a href="index.html#about" data-i18n="navAbout">
+            About Me
+        </a>
+
+        <a href="index.html#contact" data-i18n="navContact">
+            Contact
+        </a>
+
+    </div>
+
+    <div class="language-switch"
+         role="group"
+         aria-label="Select language">
+
+        <button
+            type="button"
+            id="btn-en"
+            class="active"
+            aria-pressed="true">
+            EN
+        </button>
+
+        <button
+            type="button"
+            id="btn-es"
+            aria-pressed="false">
+            ES
+        </button>
+
+    </div>
+
 </nav>
+
+
+<!-- HERO -->
 
 <section class="hero">
 
-<div class="hero-content">
+    <div class="hero-content">
 
-<div class="badge">
-INSTRUCTIONAL DESIGN PROJECT
-</div>
+        <div class="badge" data-i18n="heroBadge">
+            INSTRUCTIONAL DESIGN PROJECT
+        </div>
 
-<h1>Leading Effective Meetings</h1>
+        <h1>Leading Effective Meetings</h1>
 
-<p>
-From Agenda to Action
-</p>
+        <p data-i18n="heroSubtitle">
+            From Agenda to Action
+        </p>
 
-<div class="stats">
+        <div class="stats">
 
-<div class="stat">
-<span>25–30</span>
-Minutes
-</div>
+            <div class="stat">
 
-<div class="stat">
-<span>3</span>
-Practice Activities
-</div>
+                <span>25–30</span>
 
-<div class="stat">
-<span>1</span>
-Learning Module
-</div>
+                <div data-i18n="statMinutes">
+                    Minutes
+                </div>
 
-</div>
+            </div>
 
-</div>
+            <div class="stat">
+
+                <span>3</span>
+
+                <div data-i18n="statActivities">
+                    Practice Activities
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <span>1</span>
+
+                <div data-i18n="statModule">
+                    Learning Module
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
-<div class="container">
+
+<main class="container">
+
+
+<!-- COURSE OVERVIEW -->
 
 <div class="card">
 
-<h2>Course Overview</h2>
+    <h2 data-i18n="overviewTitle">
+        Course Overview
+    </h2>
 
-<p>
-This learning experience is designed for professionals who lead meetings in educational, nonprofit, government, and workplace settings.
-</p>
+    <p data-i18n="overview1">
+        This learning experience is designed for
+        professionals who lead meetings in educational,
+        nonprofit, government, and workplace settings.
+    </p>
 
-<p>
-Participants learn practical strategies for planning productive meetings by writing outcome-focused objectives, assigning participant roles, and identifying meaningful follow-up actions with owners and deadlines.
-</p>
+    <p data-i18n="overview2">
+        Participants learn practical strategies for
+        planning productive meetings by writing
+        outcome-focused objectives, assigning
+        participant roles, and identifying meaningful
+        follow-up actions with owners and deadlines.
+    </p>
 
-<p>
-Learners progress through instruction, examples, guided practice, branching decision-making activities, a performance-based assessment, and self-review opportunities.
-</p>
+    <p data-i18n="overview3">
+        Learners progress through instruction,
+        examples, guided practice, branching
+        decision-making activities, a performance-based
+        assessment, and self-review opportunities.
+    </p>
 
-<p>
-Estimated duration: 25–30 minutes.
-</p>
+    <p data-i18n="overviewDuration">
+        Estimated duration: 25–30 minutes.
+    </p>
 
-<div class="notice">
-<strong>Final Published Scope:</strong> The live learning module is published via GitHub Pages as a standalone responsive web page featuring foundational sections (Welcome, Learning Objective, Why Meeting Objectives Matter, Participant Roles), an instructional video with captions and full transcript, Follow-Up Actions guidance, and three progressive practice activities: <em>Practice 1: Rewriting Meeting Objectives</em>, <em>Practice 2: Branching Activity</em> (Plan A vs. Plan B), and <em>Practice 3: Closing Assessment</em>.
+    <div class="notice" data-i18n="publishedScope">
+        Final Published Scope: The live learning module
+        is published via GitHub Pages as a standalone
+        responsive web page featuring foundational
+        sections (Welcome, Learning Objective,
+        Why Meeting Objectives Matter, Participant Roles),
+        an instructional video with captions and full
+        transcript, Follow-Up Actions guidance, and
+        three progressive practice activities:
+        Practice 1: Rewriting Meeting Objectives,
+        Practice 2: Branching Activity (Plan A vs. Plan B),
+        and Practice 3: Closing Assessment.
+    </div>
+
 </div>
 
-</div>
+
+<!-- START LEARNING -->
 
 <div class="card">
 
-<h2>Start Learning</h2>
+    <h2 data-i18n="startTitle">
+        Start Learning
+    </h2>
 
-<p>
-<strong>Learning Module: Leading Effective Meetings: From Agenda to Action</strong>
-</p>
+    <p>
+        <strong data-i18n="learningModuleTitle">
+            Learning Module: Leading Effective Meetings:
+            From Agenda to Action
+        </strong>
+    </p>
 
-<p>
-This learning module focuses on planning an effective meeting by creating clear meeting objectives, defining participant roles, and identifying meaningful follow-up actions.
-</p>
+    <p data-i18n="learningModuleDescription">
+        This learning module focuses on planning an
+        effective meeting by creating clear meeting
+        objectives, defining participant roles,
+        and identifying meaningful follow-up actions.
+    </p>
 
-<p>
-Learners will:
-</p>
+    <p data-i18n="learnersWill">
+        Learners will:
+    </p>
 
-<ul>
-<li>Identify characteristics of effective meeting objectives and contrast vague topics with specific outcomes.</li>
-<li>Define responsibilities for facilitators, recorders, and participants.</li>
-<li>Rewrite a weak meeting objective and compare drafts against a model response, success criteria, and reflection questions.</li>
-<li>Structure follow-up actions with a specific task, person responsible, and completion date.</li>
-<li>Evaluate Plan A and Plan B in a branching activity and justify why one plan is more effective.</li>
-<li>Revise a weak meeting plan in the closing assessment and check the draft against evaluation criteria and performance comparisons.</li>
-</ul>
+    <ul>
 
-<a class="button"
-href="https://gallegopenalva-gif.github.io/meetings/"
-target="_blank"
-rel="noopener noreferrer">
-Launch Learning Module
-</a>
+        <li data-i18n="objective1">
+            Identify characteristics of effective meeting
+            objectives and contrast vague topics with
+            specific outcomes.
+        </li>
 
-<div class="notice">
-<strong>Included Resources:</strong> Instructional video with English captions and full transcript, guided objective-rewriting practice, follow-up action checklist and examples, Plan A vs. Plan B branching activity, and a closing assessment with draft criteria checking.
+        <li data-i18n="objective2">
+            Define responsibilities for facilitators,
+            recorders, and participants.
+        </li>
+
+        <li data-i18n="objective3">
+            Rewrite a weak meeting objective and compare
+            drafts against a model response, success
+            criteria, and reflection questions.
+        </li>
+
+        <li data-i18n="objective4">
+            Structure follow-up actions with a specific
+            task, person responsible, and completion date.
+        </li>
+
+        <li data-i18n="objective5">
+            Evaluate Plan A and Plan B in a branching
+            activity and justify why one plan is
+            more effective.
+        </li>
+
+        <li data-i18n="objective6">
+            Revise a weak meeting plan in the closing
+            assessment and check the draft against
+            evaluation criteria and performance comparisons.
+        </li>
+
+    </ul>
+
+    <a class="button"
+       href="https://gallegopenalva-gif.github.io/meetings/"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-i18n="launchModule">
+
+        Launch Learning Module
+
+    </a>
+
+    <div class="notice" data-i18n="includedResources">
+        Included Resources: Instructional video with
+        English captions and full transcript, guided
+        objective-rewriting practice, follow-up action
+        checklist and examples, Plan A vs. Plan B
+        branching activity, and a closing assessment
+        with draft criteria checking.
+    </div>
+
 </div>
 
-</div>
+
+<!-- DESIGN CASE STUDY -->
 
 <div class="card">
 
-<h2>Design Case Study</h2>
+    <h2 data-i18n="caseStudyTitle">
+        Design Case Study
+    </h2>
 
-<p>
-<strong>Learner &amp; Performance Need:</strong> Meetings often lose focus or end without results when they list general discussion topics instead of clear outcomes, omit participant roles, or fail to assign concrete follow-up actions with owners and deadlines.
-</p>
+    <p data-i18n="performanceNeed">
+        Learner & Performance Need: Meetings often lose
+        focus or end without results when they list
+        general discussion topics instead of clear
+        outcomes, omit participant roles, or fail
+        to assign concrete follow-up actions with
+        owners and deadlines.
+    </p>
 
-<h3>Design Walkthrough Video</h3>
 
-<p>
-This student-authored walkthrough explains the instructional design process, major project decisions, implementation revisions, testing outcomes, feedback-informed improvements, limitations, and final production choices.
-</p>
+    <!-- DESIGN WALKTHROUGH -->
 
-<a class="button"
-href="https://youtu.be/AOPHSrT4guw"
-target="_blank"
-rel="noopener noreferrer">
-Watch Design Walkthrough
-</a>
+    <h3 data-i18n="walkthroughTitle">
+        Design Walkthrough Video
+    </h3>
 
-<div class="notice">
-<strong>Accessibility Support:</strong> The walkthrough video includes reviewed captions and a descriptive transcript linked from the project materials.
+    <p data-i18n="walkthroughDescription">
+        This student-authored walkthrough explains
+        the instructional design process, major
+        project decisions, implementation revisions,
+        testing outcomes, feedback-informed improvements,
+        limitations, and final production choices.
+    </p>
+
+    <a class="button"
+       href="https://youtu.be/AOPHSrT4guw"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-i18n="watchWalkthrough">
+
+        Watch Design Walkthrough
+
+    </a>
+
+    <div class="notice" data-i18n="accessibilitySupport">
+        Accessibility Support: The walkthrough video
+        includes reviewed captions and a descriptive
+        transcript linked from the project materials.
+    </div>
+
+
+    <!-- REVISIONS -->
+
+    <h3 data-i18n="revisionsTitle">
+        Substantive Revisions & Decisions
+    </h3>
+
+    <ul>
+
+        <li data-i18n="revision1">
+            Rise 360 to HTML Reconstruction:
+            The project was originally designed as
+            a Rise 360 learning experience connected
+            to the portfolio website. Due to publishing
+            and licensing limitations, the final learning
+            experience was reconstructed in HTML, CSS,
+            and JavaScript while preserving learning
+            objectives, instructional flow, practice
+            activities, branching decisions, assessment
+            structure, and learner feedback.
+        </li>
+
+        <li data-i18n="revision2">
+            Root-Level Publishing & File Naming:
+            During repository setup and testing,
+            the entry file appeared as index without
+            the .html extension, causing a 404 error
+            on GitHub Pages. Renaming the file to
+            index.html at the repository root resolved
+            the issue and restored public access
+            to the learning experience.
+        </li>
+
+        <li data-i18n="revision3">
+            Sequence & Practice Numbering:
+            Participant Roles was moved earlier in
+            the learning sequence, Follow-Up Actions
+            was positioned before the branching activity,
+            and activities were organized as Practice 1,
+            Practice 2, and Practice 3: Closing Assessment
+            to support progressive skill development.
+        </li>
+
+        <li data-i18n="revision4">
+            Evidence & Assessment Design:
+            Additional evaluation criteria,
+            self-check opportunities, and comparisons
+            between strong and incomplete responses
+            were added to encourage revision and
+            improve quality of learner responses.
+        </li>
+
+    </ul>
+
+
+    <!-- PRODUCTION NOTES -->
+
+    <h3 data-i18n="productionTitle">
+        Production Notes & Honest Limitations
+    </h3>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-i18n="productionDate">
+                        Date / Environment
+                    </th>
+
+                    <th data-i18n="productionAction">
+                        Action Checked
+                    </th>
+
+                    <th data-i18n="productionResult">
+                        Observed Result
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-i18n="testDate">
+                        December 4, 2026 /
+                        GitHub Pages & Browser
+                    </td>
+
+                    <td data-i18n="testAction">
+                        Course navigation, published route,
+                        video playback, captions, transcript
+                        access, branching activity behavior,
+                        and assessment functionality.
+                    </td>
+
+                    <td data-i18n="testResult">
+                        Verified successful loading,
+                        branching behavior, captions,
+                        transcript access, assessment
+                        checks, and navigation without
+                        authentication requirements.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="notice" data-i18n="limitations">
+        Limitations: Functional testing confirms
+        that navigation, branching paths, links,
+        and assessment interactions work correctly
+        in the tested environment. These checks
+        do not measure actual learner performance
+        improvement and do not represent a full
+        accessibility compliance audit.
+    </div>
+
+    <div class="notice" data-i18n="aiAssistance">
+        AI Assistance: Microsoft Copilot was used
+        to support brainstorming, editing,
+        assessment development, revision planning,
+        and proofreading. All AI-assisted content
+        was reviewed, verified, revised, and
+        approved by the author before publication.
+    </div>
+
+
+    <!-- REFERENCES -->
+
+    <h3 data-i18n="referencesTitle">
+        References
+    </h3>
+
+    <p>
+        Stefaniak, J. E. (2025).
+        <em>
+            Avenues to support the professional
+            development of instructional designers
+        </em>.
+        In R. A. Reiser, A. A. Carr-Chellman,
+        &amp; J. V. Dempsey (Eds.),
+        <em>
+            Trends and issues in instructional
+            design and technology
+        </em>
+        (5th ed., pp. 440–454).
+        Routledge.
+        https://doi.org/10.4324/9781003502302-36
+    </p>
+
 </div>
 
-<h3>Substantive Revisions &amp; Decisions</h3>
 
-<ul>
-
-<li>
-<strong>Rise 360 to HTML Reconstruction:</strong>
-The project was originally designed as a Rise 360 learning experience connected to the portfolio website. Due to publishing and licensing limitations, the final learning experience was reconstructed in HTML, CSS, and JavaScript while preserving learning objectives, instructional flow, practice activities, branching decisions, assessment structure, and learner feedback.
-</li>
-
-<li>
-<strong>Root-Level Publishing &amp; File Naming:</strong>
-During repository setup and testing, the entry file appeared as <code>index</code> without the <code>.html</code> extension, causing a 404 error on GitHub Pages. Renaming the file to <code>index.html</code> at the repository root resolved the issue and restored public access to the learning experience.
-</li>
-
-<li>
-<strong>Sequence &amp; Practice Numbering:</strong>
-Participant Roles was moved earlier in the learning sequence, Follow-Up Actions was positioned before the branching activity, and activities were organized as Practice 1, Practice 2, and Practice 3: Closing Assessment to support progressive skill development.
-</li>
-
-<li>
-<strong>Evidence &amp; Assessment Design:</strong>
-Additional evaluation criteria, self-check opportunities, and comparisons between strong and incomplete responses were added to encourage revision and improve quality of learner responses.
-</li>
-
-</ul>
-
-<h3>Production Notes &amp; Honest Limitations</h3>
-
-<table>
-<thead>
-<tr>
-<th>Date / Environment</th>
-<th>Action Checked</th>
-<th>Observed Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>December 4, 2026 / GitHub Pages &amp; Browser</td>
-<td>Course navigation, published route, video playback, captions, transcript access, branching activity behavior, and assessment functionality.</td>
-<td>Verified successful loading, branching behavior, captions, transcript access, assessment checks, and navigation without authentication requirements.</td>
-</tr>
-</tbody>
-</table>
-
-<div class="notice">
-<strong>Limitations:</strong> Functional testing confirms that navigation, branching paths, links, and assessment interactions work correctly in the tested environment. These checks do not measure actual learner performance improvement and do not represent a full accessibility compliance audit.
-</div>
-
-<div class="notice">
-<strong>AI Assistance:</strong> Microsoft Copilot was used to support brainstorming, editing, assessment development, revision planning, and proofreading. All AI-assisted content was reviewed, verified, revised, and approved by the author before publication.
-</div>
-
-<h3>References</h3>
-
-<p>
-Stefaniak, J. E. (2025). <em>Avenues to support the professional development of instructional designers</em>. In R. A. Reiser, A. A. Carr-Chellman, &amp; J. V. Dempsey (Eds.), <em>Trends and issues in instructional design and technology</em> (5th ed., pp. 440–454). Routledge. https://doi.org/10.4324/9781003502302-36
-</p>
-
-</div>
+<!-- PROFESSIONAL LEARNING -->
 
 <div class="card">
 
-<h2>Professional Learning</h2>
+    <h2 data-i18n="professionalTitle">
+        Professional Learning
+    </h2>
 
-<p>
-To support development of this project, I completed the professional learning course <strong>Create eLearning Courses with Articulate Storyline 360</strong> through Coursera on November 25, 2026.
-</p>
+    <p data-i18n="professionalDescription">
+        To support development of this project,
+        I completed the professional learning course
+        Create eLearning Courses with Articulate
+        Storyline 360 through Coursera on
+        November 25, 2026.
+    </p>
 
-<table>
-<thead>
-<tr>
-<th>Requirement</th>
-<th>Documentation</th>
-</tr>
-</thead>
-<tbody>
 
-<tr>
-<td>Course Title</td>
-<td>Create eLearning Courses with Articulate Storyline 360</td>
-</tr>
+    <!-- PROFESSIONAL LEARNING TABLE -->
 
-<tr>
-<td>Provider</td>
-<td>Coursera</td>
-</tr>
+    <div class="table-wrapper">
 
-<tr>
-<td>Instructor</td>
-<td>Packt – Course Instructors</td>
-</tr>
+        <table>
 
-<tr>
-<td>Completion Date</td>
-<td>November 25, 2026</td>
-</tr>
+            <thead>
 
-<tr>
-<td>Duration</td>
-<td>Approximately 20 hours</td>
-</tr>
+                <tr>
 
-<tr>
-<td>Evidence</td>
-<td>Provider-issued Coursera completion certificate retained and available upon request.</td>
-</tr>
+                    <th data-i18n="requirementHeader">
+                        Requirement
+                    </th>
 
-</tbody>
-</table>
+                    <th data-i18n="documentationHeader">
+                        Documentation
+                    </th>
 
-<h3>Application to This Project</h3>
+                </tr>
 
-<p>
-Knowledge gained through this course informed the design of learner interactions, assessment activities, multimedia integration, learner feedback, course structure, and decision-making throughout development of the project.
-</p>
+            </thead>
 
-<ul>
+            <tbody>
 
-<li>
-<strong>Instructional Sequencing &amp; Practice Design:</strong>
-Structured progressive learning activities with model responses, reflection opportunities, and performance criteria.
-</li>
+                <tr>
 
-<li>
-<strong>Assessment Design:</strong>
-Developed practice-based evaluation tasks, feedback opportunities, branching activities, and revision-focused assessment checks.
-</li>
+                    <td data-i18n="courseTitleLabel">
+                        Course Title
+                    </td>
 
-<li>
-<strong>Iterative Revision &amp; Honest Verification:</strong>
-Implemented feedback, retested course functionality, documented outcomes, and distinguished verified observations from assumptions.
-</li>
+                    <td>
+                        Create eLearning Courses
+                        with Articulate Storyline 360
+                    </td>
 
-<li>
-<strong>Web Publishing &amp; Delivery:</strong>
-Applied instructional design principles while rebuilding the original Rise 360 course as a standalone HTML learning experience published through GitHub Pages.
-</li>
+                </tr>
 
-</ul>
+                <tr>
 
-<div class="notice">
-<strong>Evaluation &amp; Recommendation:</strong>
-This professional learning experience strengthened my understanding of instructional design, learner interaction, assessment development, multimedia integration, and eLearning production processes. Skills learned through the course were applied directly throughout development of Leading Effective Meetings: From Agenda to Action. I would recommend the course to educators and beginning instructional designers interested in scenario-based learning, interactive content development, and eLearning design workflows. A limitation is that the course focuses primarily on Storyline 360, while this project was ultimately delivered through HTML and GitHub Pages.
+                    <td data-i18n="providerLabel">
+                        Provider
+                    </td>
+
+                    <td>Coursera</td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="instructorLabel">
+                        Instructor
+                    </td>
+
+                    <td>Packt – Course Instructors</td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="completionLabel">
+                        Completion Date
+                    </td>
+
+                    <td data-i18n="completionDate">
+                        November 25, 2026
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="durationLabel">
+                        Duration
+                    </td>
+
+                    <td data-i18n="durationValue">
+                        Approximately 20 hours
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="evidenceLabel">
+                        Evidence
+                    </td>
+
+                    <td data-i18n="evidenceValue">
+                        Provider-issued Coursera
+                        completion certificate retained
+                        and available upon request.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- APPLICATION -->
+
+    <h3 data-i18n="applicationTitle">
+        Application to This Project
+    </h3>
+
+    <p data-i18n="applicationDescription">
+        Knowledge gained through this course
+        informed the design of learner interactions,
+        assessment activities, multimedia integration,
+        learner feedback, course structure, and
+        decision-making throughout development
+        of the project.
+    </p>
+
+    <ul>
+
+        <li data-i18n="application1">
+            Instructional Sequencing & Practice Design:
+            Structured progressive learning activities
+            with model responses, reflection opportunities,
+            and performance criteria.
+        </li>
+
+        <li data-i18n="application2">
+            Assessment Design:
+            Developed practice-based evaluation tasks,
+            feedback opportunities, branching activities,
+            and revision-focused assessment checks.
+        </li>
+
+        <li data-i18n="application3">
+            Iterative Revision & Honest Verification:
+            Implemented feedback, retested course
+            functionality, documented outcomes,
+            and distinguished verified observations
+            from assumptions.
+        </li>
+
+        <li data-i18n="application4">
+            Web Publishing & Delivery:
+            Applied instructional design principles
+            while rebuilding the original Rise 360
+            course as a standalone HTML learning
+            experience published through GitHub Pages.
+        </li>
+
+    </ul>
+
+    <div class="notice" data-i18n="evaluationRecommendation">
+        Evaluation & Recommendation:
+        This professional learning experience
+        strengthened my understanding of
+        instructional design, learner interaction,
+        assessment development, multimedia
+        integration, and eLearning production
+        processes. Skills learned through the
+        course were applied directly throughout
+        development of Leading Effective Meetings:
+        From Agenda to Action. I would recommend
+        the course to educators and beginning
+        instructional designers interested in
+        scenario-based learning, interactive
+        content development, and eLearning
+        design workflows. A limitation is that
+        the course focuses primarily on Storyline
+        360, while this project was ultimately
+        delivered through HTML and GitHub Pages.
+    </div>
+
 </div>
 
+
+<!-- BACK TO PROJECTS -->
+
+<div class="back-section">
+
+    <a href="projects.html"
+       class="button"
+       data-i18n="backProjects">
+
+        Back to All Projects
+
+    </a>
+
 </div>
+
+
+</main>
+
+
+<!-- FOOTER -->
 
 <footer>
-Monica Gallego | Learning Design Portfolio
+
+    <p data-i18n="footerText">
+        Monica Gallego | Learning Design Portfolio
+    </p>
+
 </footer>
+
+
+<!-- LANGUAGE TRANSLATIONS -->
+
+<script>
+
+const translations = {
+
+    en: {
+
+        navHome: "Home",
+        navProjects: "Projects",
+        navAbout: "About Me",
+        navContact: "Contact",
+
+        heroBadge:
+            "INSTRUCTIONAL DESIGN PROJECT",
+
+        heroSubtitle:
+            "From Agenda to Action",
+
+        statMinutes:
+            "Minutes",
+
+        statActivities:
+            "Practice Activities",
+
+        statModule:
+            "Learning Module",
+
+        overviewTitle:
+            "Course Overview",
+
+        overview1:
+            "This learning experience is designed for professionals who lead meetings in educational, nonprofit, government, and workplace settings.",
+
+        overview2:
+            "Participants learn practical strategies for planning productive meetings by writing outcome-focused objectives, assigning participant roles, and identifying meaningful follow-up actions with owners and deadlines.",
+
+        overview3:
+            "Learners progress through instruction, examples, guided practice, branching decision-making activities, a performance-based assessment, and self-review opportunities.",
+
+        overviewDuration:
+            "Estimated duration: 25–30 minutes.",
+
+        publishedScope:
+            "Final Published Scope: The live learning module is published via GitHub Pages as a standalone responsive web page featuring foundational sections (Welcome, Learning Objective, Why Meeting Objectives Matter, Participant Roles), an instructional video with captions and full transcript, Follow-Up Actions guidance, and three progressive practice activities: Practice 1: Rewriting Meeting Objectives, Practice 2: Branching Activity (Plan A vs. Plan B), and Practice 3: Closing Assessment.",
+
+        startTitle:
+            "Start Learning",
+
+        learningModuleTitle:
+            "Learning Module: Leading Effective Meetings: From Agenda to Action",
+
+        learningModuleDescription:
+            "This learning module focuses on planning an effective meeting by creating clear meeting objectives, defining participant roles, and identifying meaningful follow-up actions.",
+
+        learnersWill:
+            "Learners will:",
+
+        objective1:
+            "Identify characteristics of effective meeting objectives and contrast vague topics with specific outcomes.",
+
+        objective2:
+            "Define responsibilities for facilitators, recorders, and participants.",
+
+        objective3:
+            "Rewrite a weak meeting objective and compare drafts against a model response, success criteria, and reflection questions.",
+
+        objective4:
+            "Structure follow-up actions with a specific task, person responsible, and completion date.",
+
+        objective5:
+            "Evaluate Plan A and Plan B in a branching activity and justify why one plan is more effective.",
+
+        objective6:
+            "Revise a weak meeting plan in the closing assessment and check the draft against evaluation criteria and performance comparisons.",
+
+        launchModule:
+            "Launch Learning Module",
+
+        includedResources:
+            "Included Resources: Instructional video with English captions and full transcript, guided objective-rewriting practice, follow-up action checklist and examples, Plan A vs. Plan B branching activity, and a closing assessment with draft criteria checking.",
+
+        caseStudyTitle:
+            "Design Case Study",
+
+        performanceNeed:
+            "Learner & Performance Need: Meetings often lose focus or end without results when they list general discussion topics instead of clear outcomes, omit participant roles, or fail to assign concrete follow-up actions with owners and deadlines.",
+
+        walkthroughTitle:
+            "Design Walkthrough Video",
+
+        walkthroughDescription:
+            "This student-authored walkthrough explains the instructional design process, major project decisions, implementation revisions, testing outcomes, feedback-informed improvements, limitations, and final production choices.",
+
+        watchWalkthrough:
+            "Watch Design Walkthrough",
+
+        accessibilitySupport:
+            "Accessibility Support: The walkthrough video includes reviewed captions and a descriptive transcript linked from the project materials.",
+
+        revisionsTitle:
+            "Substantive Revisions & Decisions",
+
+        revision1:
+            "Rise 360 to HTML Reconstruction: The project was originally designed as a Rise 360 learning experience connected to the portfolio website. Due to publishing and licensing limitations, the final learning experience was reconstructed in HTML, CSS, and JavaScript while preserving learning objectives, instructional flow, practice activities, branching decisions, assessment structure, and learner feedback.",
+
+        revision2:
+            "Root-Level Publishing & File Naming: During repository setup and testing, the entry file appeared as index without the .html extension, causing a 404 error on GitHub Pages. Renaming the file to index.html at the repository root resolved the issue and restored public access to the learning experience.",
+
+        revision3:
+            "Sequence & Practice Numbering: Participant Roles was moved earlier in the learning sequence, Follow-Up Actions was positioned before the branching activity, and activities were organized as Practice 1, Practice 2, and Practice 3: Closing Assessment to support progressive skill development.",
+
+        revision4:
+            "Evidence & Assessment Design: Additional evaluation criteria, self-check opportunities, and comparisons between strong and incomplete responses were added to encourage revision and improve quality of learner responses.",
+
+        productionTitle:
+            "Production Notes & Honest Limitations",
+
+        productionDate:
+            "Date / Environment",
+
+        productionAction:
+            "Action Checked",
+
+        productionResult:
+            "Observed Result",
+
+        testDate:
+            "December 4, 2026 / GitHub Pages & Browser",
+
+        testAction:
+            "Course navigation, published route, video playback, captions, transcript access, branching activity behavior, and assessment functionality.",
+
+        testResult:
+            "Verified successful loading, branching behavior, captions, transcript access, assessment checks, and navigation without authentication requirements.",
+
+        limitations:
+            "Limitations: Functional testing confirms that navigation, branching paths, links, and assessment interactions work correctly in the tested environment. These checks do not measure actual learner performance improvement and do not represent a full accessibility compliance audit.",
+
+        aiAssistance:
+            "AI Assistance: Microsoft Copilot was used to support brainstorming, editing, assessment development, revision planning, and proofreading. All AI-assisted content was reviewed, verified, revised, and approved by the author before publication.",
+
+        referencesTitle:
+            "References",
+
+        professionalTitle:
+            "Professional Learning",
+
+        professionalDescription:
+            "To support development of this project, I completed the professional learning course Create eLearning Courses with Articulate Storyline 360 through Coursera on November 25, 2026.",
+
+        requirementHeader:
+            "Requirement",
+
+        documentationHeader:
+            "Documentation",
+
+        courseTitleLabel:
+            "Course Title",
+
+        providerLabel:
+            "Provider",
+
+        instructorLabel:
+            "Instructor",
+
+        completionLabel:
+            "Completion Date",
+
+        completionDate:
+            "November 25, 2026",
+
+        durationLabel:
+            "Duration",
+
+        durationValue:
+            "Approximately 20 hours",
+
+        evidenceLabel:
+            "Evidence",
+
+        evidenceValue:
+            "Provider-issued Coursera completion certificate retained and available upon request.",
+
+        applicationTitle:
+            "Application to This Project",
+
+        applicationDescription:
+            "Knowledge gained through this course informed the design of learner interactions, assessment activities, multimedia integration, learner feedback, course structure, and decision-making throughout development of the project.",
+
+        application1:
+            "Instructional Sequencing & Practice Design: Structured progressive learning activities with model responses, reflection opportunities, and performance criteria.",
+
+        application2:
+            "Assessment Design: Developed practice-based evaluation tasks, feedback opportunities, branching activities, and revision-focused assessment checks.",
+
+        application3:
+            "Iterative Revision & Honest Verification: Implemented feedback, retested course functionality, documented outcomes, and distinguished verified observations from assumptions.",
+
+        application4:
+            "Web Publishing & Delivery: Applied instructional design principles while rebuilding the original Rise 360 course as a standalone HTML learning experience published through GitHub Pages.",
+
+        evaluationRecommendation:
+            "Evaluation & Recommendation: This professional learning experience strengthened my understanding of instructional design, learner interaction, assessment development, multimedia integration, and eLearning production processes. Skills learned through the course were applied directly throughout development of Leading Effective Meetings: From Agenda to Action. I would recommend the course to educators and beginning instructional designers interested in scenario-based learning, interactive content development, and eLearning design workflows. A limitation is that the course focuses primarily on Storyline 360, while this project was ultimately delivered through HTML and GitHub Pages.",
+
+        backProjects:
+            "Back to All Projects",
+
+        footerText:
+            "Monica Gallego | Learning Design Portfolio"
+
+    },
+
+
+    es: {
+
+        navHome:
+            "Inicio",
+
+        navProjects:
+            "Proyectos",
+
+        navAbout:
+            "Sobre mí",
+
+        navContact:
+            "Contacto",
+
+        heroBadge:
+            "PROYECTO DE DISEÑO INSTRUCCIONAL",
+
+        heroSubtitle:
+            "De la agenda a la acción",
+
+        statMinutes:
+            "Minutos",
+
+        statActivities:
+            "Actividades prácticas",
+
+        statModule:
+            "Módulo de aprendizaje",
+
+        overviewTitle:
+            "Descripción del curso",
+
+        overview1:
+            "Esta experiencia de aprendizaje está diseñada para profesionales que dirigen reuniones en entornos educativos, organizaciones sin ánimo de lucro, administraciones públicas y otros contextos laborales.",
+
+        overview2:
+            "Los participantes aprenden estrategias prácticas para planificar reuniones productivas mediante la formulación de objetivos centrados en resultados, la asignación de roles a los participantes y la identificación de acciones de seguimiento con responsables y fechas límite.",
+
+        overview3:
+            "El alumnado avanza a través de explicaciones, ejemplos, práctica guiada, actividades de toma de decisiones con diferentes recorridos, una evaluación basada en el desempeño y oportunidades de autoevaluación.",
+
+        overviewDuration:
+            "Duración estimada: 25–30 minutos.",
+
+        publishedScope:
+            "Alcance de la versión publicada: El módulo está disponible en GitHub Pages como una página web independiente y adaptable a diferentes dispositivos. Incluye las secciones de bienvenida, objetivo de aprendizaje, importancia de los objetivos de una reunión y roles de los participantes; un vídeo instructivo con subtítulos y transcripción completa; orientaciones sobre acciones de seguimiento; y tres actividades progresivas: Práctica 1, reformulación de objetivos; Práctica 2, actividad de decisiones ramificadas (Plan A frente a Plan B); y Práctica 3, evaluación final.",
+
+        startTitle:
+            "Comenzar el aprendizaje",
+
+        learningModuleTitle:
+            "Módulo de aprendizaje: Leading Effective Meetings: From Agenda to Action",
+
+        learningModuleDescription:
+            "Este módulo se centra en la planificación de reuniones eficaces mediante la definición de objetivos claros, la asignación de roles a los participantes y la identificación de acciones de seguimiento significativas.",
+
+        learnersWill:
+            "Al finalizar, los participantes podrán:",
+
+        objective1:
+            "Identificar las características de los objetivos eficaces y diferenciar los temas generales de los resultados concretos.",
+
+        objective2:
+            "Definir las responsabilidades de quienes facilitan la reunión, registran los acuerdos y participan en ella.",
+
+        objective3:
+            "Reformular un objetivo poco claro y comparar su propuesta con una respuesta modelo, criterios de éxito y preguntas de reflexión.",
+
+        objective4:
+            "Organizar acciones de seguimiento especificando la tarea, la persona responsable y la fecha de finalización.",
+
+        objective5:
+            "Evaluar el Plan A y el Plan B en una actividad ramificada y justificar por qué una opción resulta más eficaz.",
+
+        objective6:
+            "Revisar un plan de reunión poco eficaz en la evaluación final y contrastar su propuesta con criterios de evaluación y ejemplos de desempeño.",
+
+        launchModule:
+            "Acceder al módulo de aprendizaje",
+
+        includedResources:
+            "Recursos incluidos: Vídeo instructivo con subtítulos en inglés y transcripción completa, práctica guiada de reformulación de objetivos, lista de comprobación y ejemplos de acciones de seguimiento, actividad ramificada Plan A frente a Plan B y evaluación final con criterios para revisar las respuestas.",
+
+        caseStudyTitle:
+            "Estudio de caso de diseño instruccional",
+
+        performanceNeed:
+            "Necesidad de aprendizaje y desempeño: Las reuniones suelen perder el enfoque o finalizar sin resultados cuando se limitan a enumerar temas generales en lugar de definir resultados claros, no establecen los roles de los participantes o no asignan acciones de seguimiento concretas con responsables y fechas límite.",
+
+        walkthroughTitle:
+            "Vídeo explicativo del proceso de diseño",
+
+        walkthroughDescription:
+            "Este vídeo, elaborado por la autora del proyecto, explica el proceso de diseño instruccional, las principales decisiones de diseño, las revisiones realizadas durante la implementación, los resultados de las pruebas, las mejoras derivadas de la retroalimentación, las limitaciones y las decisiones finales de producción.",
+
+        watchWalkthrough:
+            "Ver el vídeo del proceso de diseño",
+
+        accessibilitySupport:
+            "Apoyo a la accesibilidad: El vídeo explicativo incluye subtítulos revisados y una transcripción descriptiva enlazada desde los materiales del proyecto.",
+
+        revisionsTitle:
+            "Revisiones y decisiones de diseño",
+
+        revision1:
+            "Reconstrucción de Rise 360 a HTML: El proyecto se diseñó originalmente como una experiencia de aprendizaje en Rise 360 vinculada al portfolio. Debido a limitaciones de publicación y licencia, la versión final se reconstruyó con HTML, CSS y JavaScript, conservando los objetivos de aprendizaje, la secuencia instruccional, las actividades prácticas, las decisiones ramificadas, la estructura de evaluación y la retroalimentación al alumnado.",
+
+        revision2:
+            "Publicación y nombre del archivo: Durante la configuración y las pruebas del repositorio, el archivo de entrada aparecía como index, sin la extensión .html, lo que provocaba un error 404 en GitHub Pages. Cambiar su nombre a index.html en la raíz del repositorio resolvió el problema y permitió recuperar el acceso público al curso.",
+
+        revision3:
+            "Secuencia y numeración de las actividades: La sección sobre roles de los participantes se trasladó a una posición anterior, las acciones de seguimiento se situaron antes de la actividad ramificada y las actividades se organizaron como Práctica 1, Práctica 2 y Práctica 3: Evaluación final, para favorecer el desarrollo progresivo de habilidades.",
+
+        revision4:
+            "Evidencias y diseño de la evaluación: Se añadieron criterios de evaluación, oportunidades de autoevaluación y comparaciones entre respuestas completas e incompletas para fomentar la revisión y mejorar la calidad de las respuestas del alumnado.",
+
+        productionTitle:
+            "Notas de producción y limitaciones",
+
+        productionDate:
+            "Fecha / Entorno",
+
+        productionAction:
+            "Comprobación realizada",
+
+        productionResult:
+            "Resultado observado",
+
+        testDate:
+            "4 de diciembre de 2026 / GitHub Pages y navegador web",
+
+        testAction:
+            "Navegación del curso, dirección publicada, reproducción del vídeo, subtítulos, acceso a la transcripción, funcionamiento de las actividades ramificadas y de la evaluación.",
+
+        testResult:
+            "Se verificó la carga correcta del curso, el funcionamiento de las actividades ramificadas, los subtítulos, el acceso a la transcripción, las comprobaciones de evaluación y la navegación sin necesidad de autenticación.",
+
+        limitations:
+            "Limitaciones: Las pruebas funcionales confirman que la navegación, los recorridos ramificados, los enlaces y las interacciones de evaluación funcionan correctamente en el entorno probado. Estas comprobaciones no miden mejoras reales en el desempeño del alumnado ni constituyen una auditoría completa de cumplimiento de accesibilidad.",
+
+        aiAssistance:
+            "Asistencia de inteligencia artificial: Microsoft Copilot se utilizó como apoyo para generar ideas, editar contenidos, desarrollar actividades de evaluación, planificar revisiones y corregir textos. Todo el contenido desarrollado con apoyo de IA fue revisado, verificado, modificado y aprobado por la autora antes de su publicación.",
+
+        referencesTitle:
+            "Referencias",
+
+        professionalTitle:
+            "Formación y desarrollo profesional",
+
+        professionalDescription:
+            "Para apoyar el desarrollo de este proyecto, completé el curso de formación profesional Create eLearning Courses with Articulate Storyline 360, ofrecido a través de Coursera, el 25 de noviembre de 2026.",
+
+        requirementHeader:
+            "Información",
+
+        documentationHeader:
+            "Documentación",
+
+        courseTitleLabel:
+            "Título del curso",
+
+        providerLabel:
+            "Plataforma",
+
+        instructorLabel:
+            "Instructor",
+
+        completionLabel:
+            "Fecha de finalización",
+
+        completionDate:
+            "25 de noviembre de 2026",
+
+        durationLabel:
+            "Duración",
+
+        durationValue:
+            "Aproximadamente 20 horas",
+
+        evidenceLabel:
+            "Evidencia",
+
+        evidenceValue:
+            "Certificado de finalización emitido por Coursera, conservado y disponible previa solicitud.",
+
+        applicationTitle:
+            "Aplicación al proyecto",
+
+        applicationDescription:
+            "Los conocimientos adquiridos durante esta formación contribuyeron al diseño de las interacciones, las actividades de evaluación, la integración de recursos multimedia, la retroalimentación, la estructura del curso y la toma de decisiones durante su desarrollo.",
+
+        application1:
+            "Secuenciación instruccional y diseño de actividades: Organicé actividades de aprendizaje progresivas con respuestas modelo, oportunidades de reflexión y criterios de desempeño.",
+
+        application2:
+            "Diseño de la evaluación: Desarrollé tareas de evaluación basadas en la práctica, oportunidades de retroalimentación, actividades ramificadas y comprobaciones orientadas a la revisión de respuestas.",
+
+        application3:
+            "Revisión iterativa y verificación: Incorporé la retroalimentación recibida, repetí las pruebas funcionales, documenté los resultados y diferencié las observaciones verificadas de las suposiciones.",
+
+        application4:
+            "Publicación y distribución web: Apliqué principios de diseño instruccional al reconstruir el curso original de Rise 360 como una experiencia de aprendizaje HTML independiente, publicada mediante GitHub Pages.",
+
+        evaluationRecommendation:
+            "Evaluación y recomendación: Esta experiencia de formación profesional fortaleció mis conocimientos sobre diseño instruccional, interacción del alumnado, desarrollo de evaluaciones, integración multimedia y producción de eLearning. Apliqué las habilidades adquiridas durante el desarrollo de Leading Effective Meetings: From Agenda to Action. Recomendaría este curso a docentes y profesionales que comienzan en el diseño instruccional y desean aprender sobre escenarios, desarrollo de contenidos interactivos y procesos de producción de eLearning. Una limitación es que la formación se centra principalmente en Storyline 360, mientras que este proyecto se publicó finalmente mediante HTML y GitHub Pages.",
+
+        backProjects:
+            "Volver a todos los proyectos",
+
+        footerText:
+            "Monica Gallego | Portfolio de Diseño Instruccional"
+
+    }
+
+};
+
+
+/* LANGUAGE SWITCHING */
+
+function changeLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    const dictionary = translations[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+            element.textContent = dictionary[key];
+        }
+
+    });
+
+    document.documentElement.lang = lang;
+
+    document.title = lang === "es"
+        ? "Leading Effective Meetings | Proyecto de Diseño Instruccional"
+        : "Leading Effective Meetings | Monica Gallego";
+
+    const enButton = document.getElementById("btn-en");
+    const esButton = document.getElementById("btn-es");
+
+    enButton.classList.toggle("active", lang === "en");
+    esButton.classList.toggle("active", lang === "es");
+
+    enButton.setAttribute(
+        "aria-pressed",
+        String(lang === "en")
+    );
+
+    esButton.setAttribute(
+        "aria-pressed",
+        String(lang === "es")
+    );
+
+    try {
+        localStorage.setItem("portfolioLanguage", lang);
+    } catch (error) {
+        // Language switching still works without storage.
+    }
+
+}
+
+
+/* LANGUAGE BUTTON EVENTS */
+
+document.getElementById("btn-en")
+    .addEventListener("click", function() {
+        changeLanguage("en");
+    });
+
+document.getElementById("btn-es")
+    .addEventListener("click", function() {
+        changeLanguage("es");
+    });
+
+
+/* RESTORE SAVED LANGUAGE */
+
+let savedLanguage = "en";
+
+try {
+    savedLanguage =
+        localStorage.getItem("portfolioLanguage") || "en";
+} catch (error) {
+    savedLanguage = "en";
+}
+
+changeLanguage(savedLanguage);
+
+</script>
 
 </body>
 </html>
