@@ -8,7 +8,8 @@
 
 <title>Monica Gallego | Instructional Designer</title>
 
-<meta name="description" content="Monica Gallego's professional portfolio in instructional design, eLearning development, adult learning, and educational technology.">
+<meta name="description"
+content="Monica Gallego's professional portfolio in instructional design, eLearning development, adult learning, and educational technology.">
 
 <style>
 
@@ -36,22 +37,66 @@ body {
 nav {
     background: #0f172a;
     padding: 20px;
-    text-align: center;
     position: sticky;
     top: 0;
     z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 18px;
     font-weight: bold;
     transition: color .3s;
 }
 
 nav a:hover {
     color: #7dd3fc;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.10);
+    padding: 6px;
+    border-radius: 10px;
+}
+
+.language-switch button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.language-switch button:hover {
+    background: rgba(255,255,255,.15);
+}
+
+.language-switch button.active {
+    background: white;
+    color: #2563eb;
 }
 
 /* HERO */
@@ -63,6 +108,7 @@ nav a:hover {
         #2563eb,
         #38bdf8
     );
+
     color: white;
     padding: 110px 30px;
     text-align: center;
@@ -113,7 +159,6 @@ nav a:hover {
 .hero p {
     font-size: 1.1rem;
     margin-bottom: 30px;
-    text-align: center;
 }
 
 /* BUTTONS */
@@ -134,7 +179,8 @@ nav a:hover {
     transform: translateY(-2px);
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 3px solid #f59e0b;
     outline-offset: 4px;
 }
@@ -187,10 +233,13 @@ a:focus-visible {
 .about-text p {
     margin-bottom: 20px;
     color: #475569;
+
     text-align: justify;
     text-justify: inter-word;
+
     hyphens: auto;
     -webkit-hyphens: auto;
+
     overflow-wrap: break-word;
 }
 
@@ -292,6 +341,7 @@ a:focus-visible {
         #0f172a,
         #2563eb
     );
+
     color: white;
     text-align: center;
     padding: 65px 25px;
@@ -304,7 +354,6 @@ a:focus-visible {
 
 .contact p {
     margin-bottom: 25px;
-    text-align: center;
 }
 
 .contact a {
@@ -339,11 +388,15 @@ footer {
 @media(max-width: 768px) {
 
     nav {
-        padding: 15px 5px;
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
     }
 
     nav a {
-        margin: 0 8px;
         font-size: .85rem;
     }
 
@@ -377,9 +430,7 @@ footer {
 
     .about-text p {
         text-align: justify;
-        text-justify: inter-word;
         hyphens: auto;
-        -webkit-hyphens: auto;
     }
 
     .expertise-grid {
@@ -405,10 +456,50 @@ footer {
 <!-- NAVIGATION -->
 
 <nav>
-    <a href="index.html">Home</a>
-    <a href="projects.html">Projects</a>
-    <a href="#about">About Me</a>
-    <a href="#contact">Contact</a>
+
+    <div class="nav-links">
+
+        <a href="index.html" data-i18n="navHome">
+            Home
+        </a>
+
+        <a href="projects.html" data-i18n="navProjects">
+            Projects
+        </a>
+
+        <a href="#about" data-i18n="navAbout">
+            About Me
+        </a>
+
+        <a href="#contact" data-i18n="navContact">
+            Contact
+        </a>
+
+    </div>
+
+    <!-- LANGUAGE SELECTOR -->
+
+    <div class="language-switch"
+         role="group"
+         aria-label="Select language">
+
+        <button
+            type="button"
+            id="btn-en"
+            class="active"
+            aria-pressed="true">
+            EN
+        </button>
+
+        <button
+            type="button"
+            id="btn-es"
+            aria-pressed="false">
+            ES
+        </button>
+
+    </div>
+
 </nav>
 
 
@@ -420,18 +511,22 @@ footer {
 
         <h1>Monica Gallego</h1>
 
-        <h2>
+        <h2 data-i18n="heroTitle">
             Instructional Designer & E-Learning Developer
         </h2>
 
-        <p>
+        <p data-i18n="heroDescription">
             Designing meaningful digital learning experiences
             through instructional design, educational technology,
             and a passion for lifelong learning.
         </p>
 
-        <a href="projects.html" class="button">
+        <a href="projects.html"
+           class="button"
+           data-i18n="heroButton">
+
             Explore My Projects
+
         </a>
 
     </div>
@@ -443,7 +538,9 @@ footer {
 
 <section class="container" id="about">
 
-    <h2 class="section-title">About Me</h2>
+    <h2 class="section-title" data-i18n="aboutTitle">
+        About Me
+    </h2>
 
     <div class="about">
 
@@ -454,7 +551,7 @@ footer {
 
         <div class="about-text">
 
-            <p>
+            <p data-i18n="about1">
                 I am an educator and learning designer
                 with professional experience in online
                 education, course development, adult
@@ -467,7 +564,7 @@ footer {
                 for diverse audiences.
             </p>
 
-            <p>
+            <p data-i18n="about2">
                 One of the most significant experiences
                 in my professional journey was founding
                 and managing my own online language
@@ -484,7 +581,7 @@ footer {
                 learning.
             </p>
 
-            <p>
+            <p data-i18n="about3">
                 I have also worked as an online
                 master's tutor, supporting adult
                 learners in virtual academic
@@ -498,7 +595,7 @@ footer {
                 experiences.
             </p>
 
-            <p>
+            <p data-i18n="about4">
                 My teaching background includes
                 Science, Computer Science, and
                 Technology at the secondary level,
@@ -513,7 +610,7 @@ footer {
                 activities.
             </p>
 
-            <p>
+            <p data-i18n="about5">
                 Today, I bring these experiences
                 together through instructional
                 design and eLearning development.
@@ -529,7 +626,7 @@ footer {
                 the classroom.
             </p>
 
-            <p>
+            <p data-i18n="about6">
                 I am currently pursuing a
                 Master's degree in Educational
                 Technology at Louisiana State
@@ -551,9 +648,11 @@ footer {
 
 <section class="container">
 
-    <h2 class="section-title">Areas of Expertise</h2>
+    <h2 class="section-title" data-i18n="expertiseTitle">
+        Areas of Expertise
+    </h2>
 
-    <p class="section-subtitle">
+    <p class="section-subtitle" data-i18n="expertiseSubtitle">
         Combining online education, instructional design,
         and technology to create engaging and effective
         learning experiences.
@@ -561,50 +660,108 @@ footer {
 
     <div class="expertise-grid">
 
+        <!-- CARD 1 -->
+
         <div class="card">
 
             <div class="card-icon">🎓</div>
 
-            <h3>Education & Adult Learning</h3>
+            <h3 data-i18n="expertise1Title">
+                Education & Adult Learning
+            </h3>
 
             <ul>
-                <li>Adult learning and online instruction</li>
-                <li>Virtual teaching and tutoring</li>
-                <li>Spanish and English language instruction</li>
-                <li>Science and technology education</li>
-                <li>Multilingual learning environments</li>
+
+                <li data-i18n="expertise1a">
+                    Adult learning and online instruction
+                </li>
+
+                <li data-i18n="expertise1b">
+                    Virtual teaching and tutoring
+                </li>
+
+                <li data-i18n="expertise1c">
+                    Spanish and English language instruction
+                </li>
+
+                <li data-i18n="expertise1d">
+                    Science and technology education
+                </li>
+
+                <li data-i18n="expertise1e">
+                    Multilingual learning environments
+                </li>
+
             </ul>
 
         </div>
+
+
+        <!-- CARD 2 -->
 
         <div class="card">
 
             <div class="card-icon">💡</div>
 
-            <h3>Instructional Design</h3>
+            <h3 data-i18n="expertise2Title">
+                Instructional Design
+            </h3>
 
             <ul>
-                <li>eLearning course design and development</li>
-                <li>Scenario-based learning</li>
-                <li>Interactive learning experiences</li>
-                <li>Learning objectives and assessment</li>
-                <li>Instructional materials and job aids</li>
+
+                <li data-i18n="expertise2a">
+                    eLearning course design and development
+                </li>
+
+                <li data-i18n="expertise2b">
+                    Scenario-based learning
+                </li>
+
+                <li data-i18n="expertise2c">
+                    Interactive learning experiences
+                </li>
+
+                <li data-i18n="expertise2d">
+                    Learning objectives and assessment
+                </li>
+
+                <li data-i18n="expertise2e">
+                    Instructional materials and job aids
+                </li>
+
             </ul>
 
         </div>
+
+
+        <!-- CARD 3 -->
 
         <div class="card">
 
             <div class="card-icon">💻</div>
 
-            <h3>Learning Technologies</h3>
+            <h3 data-i18n="expertise3Title">
+                Learning Technologies
+            </h3>
 
             <ul>
+
                 <li>Articulate Storyline 360</li>
+
                 <li>Articulate Rise</li>
-                <li>Learning Management Systems</li>
-                <li>Online course delivery</li>
-                <li>Digital learning resources</li>
+
+                <li data-i18n="expertise3c">
+                    Learning Management Systems
+                </li>
+
+                <li data-i18n="expertise3d">
+                    Online course delivery
+                </li>
+
+                <li data-i18n="expertise3e">
+                    Digital learning resources
+                </li>
+
             </ul>
 
         </div>
@@ -618,51 +775,84 @@ footer {
 
 <section class="container">
 
-    <h2 class="section-title">Education</h2>
+    <h2 class="section-title" data-i18n="educationTitle">
+        Education
+    </h2>
 
     <div class="education">
 
+        <!-- LSU -->
+
         <div class="education-item">
 
-            <h3>
+            <h3 data-i18n="degree1">
                 Master's Degree in Educational Technology
             </h3>
 
-            <p>Louisiana State University (LSU)</p>
-            <p>United States | In Progress</p>
+            <p>
+                Louisiana State University (LSU)
+            </p>
+
+            <p data-i18n="degree1Status">
+                United States | In Progress
+            </p>
 
         </div>
 
+
+        <!-- UNIVERSITY OF ALCALA -->
+
         <div class="education-item">
 
-            <h3>
+            <h3 data-i18n="degree2">
                 Master's Degree in Teacher Education
             </h3>
 
-            <p>University of Alcalá</p>
-            <p>Spain</p>
+            <p>
+                University of Alcalá
+            </p>
+
+            <p data-i18n="countrySpain">
+                Spain
+            </p>
 
         </div>
 
+
+        <!-- UNIVERSITY OF BARCELONA -->
+
         <div class="education-item">
 
-            <h3>
+            <h3 data-i18n="degree3">
                 Master's Degree in Natural Environment Management
             </h3>
 
-            <p>University of Barcelona</p>
-            <p>Spain</p>
+            <p>
+                University of Barcelona
+            </p>
+
+            <p data-i18n="countrySpain">
+                Spain
+            </p>
 
         </div>
 
+
+        <!-- UNIVERSITY OF GRANADA -->
+
         <div class="education-item">
 
-            <h3>
+            <h3 data-i18n="degree4">
                 Bachelor's Degree in Environmental Sciences
             </h3>
 
-            <p>University of Granada</p>
-            <p>Spain</p>
+            <p>
+                University of Granada
+            </p>
+
+            <p data-i18n="countrySpain">
+                Spain
+            </p>
 
         </div>
 
@@ -675,11 +865,13 @@ footer {
 
 <section class="container">
 
-    <h2 class="section-title">Beyond Learning Design</h2>
+    <h2 class="section-title" data-i18n="personalTitle">
+        Beyond Learning Design
+    </h2>
 
     <div class="personal">
 
-        <p>
+        <p data-i18n="personal1">
             I am naturally curious and enjoy exploring
             new ideas, cultures, and ways of understanding
             the world. I love traveling, discovering
@@ -689,7 +881,7 @@ footer {
 
         <br>
 
-        <p>
+        <p data-i18n="personal2">
             I believe curiosity, creativity, and
             continuous learning are essential
             not only in life but also in designing
@@ -709,9 +901,11 @@ footer {
 
 <section class="contact" id="contact">
 
-    <h2>Let's Connect!</h2>
+    <h2 data-i18n="contactTitle">
+        Let's Connect!
+    </h2>
 
-    <p>
+    <p data-i18n="contactDescription">
         Interested in instructional design,
         eLearning, adult learning,
         or educational technology?
@@ -720,18 +914,19 @@ footer {
 
     <div class="contact-links">
 
-        <a href="mailto:YOUR_EMAIL@example.com">
+        <a href="mailto:YOUR_EMAIL@example.com"
+           data-i18n="contactEmail">
             Email Me
         </a>
 
-        <a
-            href="YOUR_LINKEDIN_URL"
-            target="_blank"
-            rel="noopener noreferrer">
+        <a href="YOUR_LINKEDIN_URL"
+           target="_blank"
+           rel="noopener noreferrer">
             LinkedIn
         </a>
 
-        <a href="projects.html">
+        <a href="projects.html"
+           data-i18n="contactProjects">
             View My Projects
         </a>
 
@@ -744,12 +939,368 @@ footer {
 
 <footer>
 
-    <p>
-        © 2026 Monica Gallego |
-        Learning Design Portfolio
+    <p data-i18n="footerText">
+        © 2026 Monica Gallego | Learning Design Portfolio
     </p>
 
 </footer>
+
+
+<!-- LANGUAGE TRANSLATIONS -->
+
+<script>
+
+const translations = {
+
+    en: {
+
+        navHome: "Home",
+        navProjects: "Projects",
+        navAbout: "About Me",
+        navContact: "Contact",
+
+        heroTitle:
+            "Instructional Designer & E-Learning Developer",
+
+        heroDescription:
+            "Designing meaningful digital learning experiences through instructional design, educational technology, and a passion for lifelong learning.",
+
+        heroButton:
+            "Explore My Projects",
+
+        aboutTitle:
+            "About Me",
+
+        about1:
+            "I am an educator and learning designer with professional experience in online education, course development, adult learning, and secondary education in Spain and the United States. My background combines instructional design, educational technology, and the practical experience of creating and delivering learning experiences for diverse audiences.",
+
+        about2:
+            "One of the most significant experiences in my professional journey was founding and managing my own online language academy. Through this business, I designed and organized online Spanish and English courses, developed digital instructional materials, and taught both languages in virtual learning environments. Managing the academy allowed me to gain hands-on experience in online course development, instructional planning, learner support, and the use of technology to facilitate learning.",
+
+        about3:
+            "I have also worked as an online master's tutor, supporting adult learners in virtual academic environments. This experience strengthened my understanding of adult learning, online communication, learner engagement, and the importance of providing clear instructional guidance in digitally supported learning experiences.",
+
+        about4:
+            "My teaching background includes Science, Computer Science, and Technology at the secondary level, as well as experience teaching across different educational systems. Working with students from diverse backgrounds has helped me develop adaptable instructional strategies, scaffold complex concepts, and create engaging learning activities.",
+
+        about5:
+            "Today, I bring these experiences together through instructional design and eLearning development. I enjoy transforming complex information into accessible, interactive, and meaningful learning experiences. My work focuses on learner-centered design, practical application, digital course development, and creating resources that support learning beyond the classroom.",
+
+        about6:
+            "I am currently pursuing a Master's degree in Educational Technology at Louisiana State University, further developing my expertise in instructional design, digital learning, assessment, and learning experience development.",
+
+        expertiseTitle:
+            "Areas of Expertise",
+
+        expertiseSubtitle:
+            "Combining online education, instructional design, and technology to create engaging and effective learning experiences.",
+
+        expertise1Title:
+            "Education & Adult Learning",
+
+        expertise1a:
+            "Adult learning and online instruction",
+
+        expertise1b:
+            "Virtual teaching and tutoring",
+
+        expertise1c:
+            "Spanish and English language instruction",
+
+        expertise1d:
+            "Science and technology education",
+
+        expertise1e:
+            "Multilingual learning environments",
+
+        expertise2Title:
+            "Instructional Design",
+
+        expertise2a:
+            "eLearning course design and development",
+
+        expertise2b:
+            "Scenario-based learning",
+
+        expertise2c:
+            "Interactive learning experiences",
+
+        expertise2d:
+            "Learning objectives and assessment",
+
+        expertise2e:
+            "Instructional materials and job aids",
+
+        expertise3Title:
+            "Learning Technologies",
+
+        expertise3c:
+            "Learning Management Systems",
+
+        expertise3d:
+            "Online course delivery",
+
+        expertise3e:
+            "Digital learning resources",
+
+        educationTitle:
+            "Education",
+
+        degree1:
+            "Master's Degree in Educational Technology",
+
+        degree1Status:
+            "United States | In Progress",
+
+        degree2:
+            "Master's Degree in Teacher Education",
+
+        degree3:
+            "Master's Degree in Natural Environment Management",
+
+        degree4:
+            "Bachelor's Degree in Environmental Sciences",
+
+        countrySpain:
+            "Spain",
+
+        personalTitle:
+            "Beyond Learning Design",
+
+        personal1:
+            "I am naturally curious and enjoy exploring new ideas, cultures, and ways of understanding the world. I love traveling, discovering new places, experimenting in the kitchen, and spending time outdoors.",
+
+        personal2:
+            "I believe curiosity, creativity, and continuous learning are essential not only in life but also in designing meaningful educational experiences. These interests inspire me to approach learning design with an open mind, adaptability, and a willingness to explore new possibilities.",
+
+        contactTitle:
+            "Let's Connect!",
+
+        contactDescription:
+            "Interested in instructional design, eLearning, adult learning, or educational technology? I'd love to connect.",
+
+        contactEmail:
+            "Email Me",
+
+        contactProjects:
+            "View My Projects",
+
+        footerText:
+            "© 2026 Monica Gallego | Learning Design Portfolio"
+
+    },
+
+
+    es: {
+
+        navHome: "Inicio",
+        navProjects: "Proyectos",
+        navAbout: "Sobre mí",
+        navContact: "Contacto",
+
+        heroTitle:
+            "Diseñadora instruccional y desarrolladora de eLearning",
+
+        heroDescription:
+            "Diseño experiencias de aprendizaje digital significativas mediante el diseño instruccional, la tecnología educativa y mi pasión por el aprendizaje continuo.",
+
+        heroButton:
+            "Explorar mis proyectos",
+
+        aboutTitle:
+            "Sobre mí",
+
+        about1:
+            "Soy educadora y diseñadora de experiencias de aprendizaje, con experiencia profesional en educación online, desarrollo de cursos, formación de adultos y enseñanza secundaria en España y Estados Unidos. Mi trayectoria combina el diseño instruccional, la tecnología educativa y la experiencia práctica de crear e impartir formación para públicos diversos.",
+
+        about2:
+            "Una de las experiencias más significativas de mi trayectoria profesional fue la creación y gestión de mi propia academia de idiomas online. A través de este proyecto empresarial, diseñé y organicé cursos de español e inglés, desarrollé materiales didácticos digitales e impartí clases de ambos idiomas en entornos virtuales. La gestión de la academia me permitió adquirir experiencia directa en el desarrollo de cursos online, la planificación instruccional, el acompañamiento del alumnado y el uso de la tecnología para facilitar el aprendizaje.",
+
+        about3:
+            "También he trabajado como tutora online de estudiantes de máster, acompañando a personas adultas en entornos académicos virtuales. Esta experiencia reforzó mis conocimientos sobre el aprendizaje de adultos, la comunicación online, la participación del alumnado y la importancia de proporcionar orientaciones claras en experiencias formativas apoyadas por tecnologías digitales.",
+
+        about4:
+            "Mi experiencia docente incluye la enseñanza de Ciencias, Informática y Tecnología en educación secundaria, así como el trabajo en diferentes sistemas educativos. Trabajar con estudiantes de distintos contextos me ha permitido desarrollar estrategias didácticas flexibles, facilitar la comprensión de conceptos complejos y crear actividades de aprendizaje motivadoras.",
+
+        about5:
+            "Actualmente integro estas experiencias en el diseño instruccional y el desarrollo de eLearning. Disfruto transformando información compleja en experiencias de aprendizaje accesibles, interactivas y significativas. Mi trabajo se centra en el diseño orientado al alumnado, la aplicación práctica de los conocimientos, el desarrollo de cursos digitales y la creación de recursos que faciliten el aprendizaje más allá del aula.",
+
+        about6:
+            "Actualmente estoy cursando un máster en Tecnología Educativa en Louisiana State University, donde continúo ampliando mis conocimientos sobre diseño instruccional, aprendizaje digital, evaluación y desarrollo de experiencias formativas.",
+
+        expertiseTitle:
+            "Áreas de especialización",
+
+        expertiseSubtitle:
+            "Combino mi experiencia en educación online, diseño instruccional y tecnología para crear experiencias de aprendizaje atractivas y eficaces.",
+
+        expertise1Title:
+            "Educación y aprendizaje de adultos",
+
+        expertise1a:
+            "Aprendizaje de adultos y formación online",
+
+        expertise1b:
+            "Enseñanza y tutoría virtual",
+
+        expertise1c:
+            "Enseñanza de español e inglés",
+
+        expertise1d:
+            "Enseñanza de ciencias y tecnología",
+
+        expertise1e:
+            "Entornos de aprendizaje multilingües",
+
+        expertise2Title:
+            "Diseño instruccional",
+
+        expertise2a:
+            "Diseño y desarrollo de cursos eLearning",
+
+        expertise2b:
+            "Aprendizaje basado en escenarios",
+
+        expertise2c:
+            "Experiencias de aprendizaje interactivas",
+
+        expertise2d:
+            "Objetivos de aprendizaje y evaluación",
+
+        expertise2e:
+            "Materiales didácticos y recursos de apoyo al desempeño",
+
+        expertise3Title:
+            "Tecnologías para el aprendizaje",
+
+        expertise3c:
+            "Sistemas de gestión del aprendizaje (LMS)",
+
+        expertise3d:
+            "Impartición de cursos online",
+
+        expertise3e:
+            "Recursos digitales de aprendizaje",
+
+        educationTitle:
+            "Formación académica",
+
+        degree1:
+            "Máster en Tecnología Educativa",
+
+        degree1Status:
+            "Estados Unidos | En curso",
+
+        degree2:
+            "Máster en Formación del Profesorado",
+
+        degree3:
+            "Máster en Gestión del Medio Natural",
+
+        degree4:
+            "Licenciatura en Ciencias Ambientales",
+
+        countrySpain:
+            "España",
+
+        personalTitle:
+            "Más allá del diseño instruccional",
+
+        personal1:
+            "Soy una persona curiosa por naturaleza y disfruto explorando nuevas ideas, culturas y formas de comprender el mundo. Me encanta viajar, descubrir nuevos lugares, experimentar en la cocina y disfrutar de actividades al aire libre.",
+
+        personal2:
+            "Creo que la curiosidad, la creatividad y el aprendizaje continuo son fundamentales, no solo en la vida, sino también para diseñar experiencias educativas significativas. Estos intereses me inspiran a abordar el diseño del aprendizaje con una mentalidad abierta, capacidad de adaptación y disposición para explorar nuevas posibilidades.",
+
+        contactTitle:
+            "¡Conectemos!",
+
+        contactDescription:
+            "¿Te interesa el diseño instruccional, el eLearning, la formación de adultos o la tecnología educativa? Me encantará conectar contigo.",
+
+        contactEmail:
+            "Escríbeme",
+
+        contactProjects:
+            "Ver mis proyectos",
+
+        footerText:
+            "© 2026 Monica Gallego | Portfolio de Diseño Instruccional"
+
+    }
+
+};
+
+
+/* LANGUAGE SWITCHING */
+
+function changeLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    const dictionary = translations[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+            element.textContent = dictionary[key];
+        }
+
+    });
+
+    document.documentElement.lang = lang;
+
+    document.getElementById("btn-en")
+        .classList.toggle("active", lang === "en");
+
+    document.getElementById("btn-es")
+        .classList.toggle("active", lang === "es");
+
+    document.getElementById("btn-en")
+        .setAttribute("aria-pressed", String(lang === "en"));
+
+    document.getElementById("btn-es")
+        .setAttribute("aria-pressed", String(lang === "es"));
+
+    try {
+        localStorage.setItem("portfolioLanguage", lang);
+    } catch (error) {
+        // The page still works if browser storage is unavailable.
+    }
+
+}
+
+
+/* BUTTON EVENTS */
+
+document.getElementById("btn-en")
+    .addEventListener("click", function() {
+        changeLanguage("en");
+    });
+
+document.getElementById("btn-es")
+    .addEventListener("click", function() {
+        changeLanguage("es");
+    });
+
+
+/* RESTORE SAVED LANGUAGE */
+
+let savedLanguage = "en";
+
+try {
+    savedLanguage = localStorage.getItem("portfolioLanguage") || "en";
+} catch (error) {
+    savedLanguage = "en";
+}
+
+changeLanguage(savedLanguage);
+
+</script>
 
 </body>
 </html>
