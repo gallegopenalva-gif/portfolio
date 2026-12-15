@@ -8,6 +8,9 @@
 
 <title>Projects | Monica Gallego</title>
 
+<meta name="description"
+content="Instructional Design, eLearning, Learning Experience Design, and Program Evaluation projects by Monica Gallego.">
+
 <style>
 
 /* GENERAL */
@@ -34,18 +37,66 @@ body {
 nav {
     background: #0f172a;
     padding: 20px;
-    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 20px;
     font-weight: bold;
+    transition: color .3s;
 }
 
 nav a:hover {
     color: #7dd3fc;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.10);
+    padding: 6px;
+    border-radius: 10px;
+}
+
+.language-switch button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.language-switch button:hover {
+    background: rgba(255,255,255,.15);
+}
+
+.language-switch button.active {
+    background: white;
+    color: #2563eb;
 }
 
 /* HERO */
@@ -61,18 +112,32 @@ nav a:hover {
     color: white;
     padding: 100px 40px;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    position: absolute;
+    top: -120px;
+    right: -100px;
 }
 
 .hero h1 {
-    font-size: 60px;
+    font-size: 3.8rem;
     margin-bottom: 15px;
+    position: relative;
 }
 
 .hero p {
-    font-size: 22px;
-    max-width: 700px;
+    font-size: 1.2rem;
+    max-width: 750px;
     margin: auto;
-    text-align: center;
+    position: relative;
 }
 
 /* CONTAINER */
@@ -88,7 +153,7 @@ nav a:hover {
 
 .section-title {
     text-align: center;
-    font-size: 38px;
+    font-size: 2.3rem;
     margin-bottom: 40px;
     color: #0f172a;
 }
@@ -97,10 +162,12 @@ nav a:hover {
 
 .grid {
     display: grid;
+
     grid-template-columns: repeat(
         auto-fit,
         minmax(min(100%, 330px), 1fr)
     );
+
     gap: 35px;
 }
 
@@ -110,18 +177,22 @@ nav a:hover {
     background: white;
     border-radius: 18px;
     overflow: hidden;
+
     box-shadow: 0 6px 18px rgba(0,0,0,.08);
+
     transition: transform .3s, box-shadow .3s;
+
     display: flex;
     flex-direction: column;
 }
 
 .card:hover {
     transform: translateY(-8px);
+
     box-shadow: 0 12px 28px rgba(0,0,0,.12);
 }
 
-/* IMAGES */
+/* CARD IMAGES */
 
 .card img {
     width: 100%;
@@ -134,6 +205,7 @@ nav a:hover {
 
 .card-content {
     padding: 25px;
+
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -150,12 +222,17 @@ nav a:hover {
 /* JUSTIFIED DESCRIPTIONS */
 
 .card-content p {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     line-height: 1.7;
     color: #475569;
+
     text-align: justify;
     text-justify: inter-word;
+
     hyphens: auto;
+    -webkit-hyphens: auto;
+
+    overflow-wrap: break-word;
 }
 
 /* BUTTONS */
@@ -169,8 +246,10 @@ nav a:hover {
     border-radius: 10px;
     font-weight: bold;
     text-align: center;
+
     align-self: flex-start;
     margin-top: auto;
+
     transition: background .3s;
 }
 
@@ -178,12 +257,13 @@ nav a:hover {
     background: #1d4ed8;
 }
 
-.btn:focus-visible {
+a:focus-visible,
+button:focus-visible {
     outline: 3px solid #f59e0b;
-    outline-offset: 3px;
+    outline-offset: 4px;
 }
 
-/* FEATURED CARDS */
+/* FEATURED PROJECTS */
 
 .featured {
     border-top: 6px solid #2563eb;
@@ -199,7 +279,7 @@ nav a:hover {
 
 footer {
     background: #0f172a;
-    color: white;
+    color: #94a3b8;
     text-align: center;
     padding: 30px;
     margin-top: 60px;
@@ -207,15 +287,19 @@ footer {
 
 /* MOBILE */
 
-@media (max-width: 768px) {
+@media(max-width: 768px) {
 
     nav {
-        padding: 16px 10px;
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
     }
 
     nav a {
-        margin: 0 10px;
-        font-size: .9rem;
+        font-size: .85rem;
     }
 
     .hero {
@@ -223,11 +307,11 @@ footer {
     }
 
     .hero h1 {
-        font-size: 42px;
+        font-size: 2.6rem;
     }
 
     .hero p {
-        font-size: 18px;
+        font-size: 1.1rem;
     }
 
     .container {
@@ -236,7 +320,7 @@ footer {
     }
 
     .section-title {
-        font-size: 30px;
+        font-size: 1.9rem;
     }
 
     .grid {
@@ -253,7 +337,7 @@ footer {
     }
 
     .card-content p {
-        text-align: left;
+        text-align: justify;
     }
 
     .divider {
@@ -268,13 +352,58 @@ footer {
 
 <body>
 
+
 <!-- NAVIGATION -->
 
 <nav>
 
-    <a href="index.html">Home</a>
+    <div class="nav-links">
 
-    <a href="projects.html">Projects</a>
+        <a href="index.html"
+           data-i18n="navHome">
+            Home
+        </a>
+
+        <a href="projects.html"
+           data-i18n="navProjects">
+            Projects
+        </a>
+
+        <a href="index.html#about"
+           data-i18n="navAbout">
+            About Me
+        </a>
+
+        <a href="index.html#contact"
+           data-i18n="navContact">
+            Contact
+        </a>
+
+    </div>
+
+
+    <!-- LANGUAGE SELECTOR -->
+
+    <div class="language-switch"
+         role="group"
+         aria-label="Select language">
+
+        <button
+            type="button"
+            id="btn-en"
+            class="active"
+            aria-pressed="true">
+            EN
+        </button>
+
+        <button
+            type="button"
+            id="btn-es"
+            aria-pressed="false">
+            ES
+        </button>
+
+    </div>
 
 </nav>
 
@@ -283,9 +412,11 @@ footer {
 
 <section class="hero">
 
-    <h1>Projects</h1>
+    <h1 data-i18n="heroTitle">
+        Projects
+    </h1>
 
-    <p>
+    <p data-i18n="heroDescription">
         Instructional Design, E-Learning,
         Learning Experience Design,
         and Program Evaluation Portfolio
@@ -294,13 +425,20 @@ footer {
 </section>
 
 
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+
 <!-- FEATURED PROJECTS -->
 
-<div class="container">
+<h2 class="section-title"
+    data-i18n="featuredTitle">
 
-<h2 class="section-title">
     Featured Projects
+
 </h2>
+
 
 <div class="grid">
 
@@ -317,11 +455,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="project1Title">
             Leading Effective Meetings
         </h2>
 
-        <p>
+        <p data-i18n="project1Description">
             A scenario-based learning experience
             designed to help professionals plan,
             facilitate, and conclude productive
@@ -331,7 +469,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="leading-effective-meetings.html">
+           href="leading-effective-meetings.html"
+           data-i18n="viewProject">
 
             View Project
 
@@ -354,11 +493,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="project2Title">
             Visiting Teacher Success
         </h2>
 
-        <p>
+        <p data-i18n="project2Description">
             An interactive eLearning experience
             designed to support international
             visiting teachers transitioning
@@ -368,7 +507,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="visiting-teachers.html">
+           href="visiting-teachers.html"
+           data-i18n="viewProject">
 
             View Project
 
@@ -391,11 +531,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="project3Title">
             Learner Engagement Research & Evaluation
         </h2>
 
-        <p>
+        <p data-i18n="project3Description">
             A case study examining adult learner
             engagement in online learning
             environments through needs analysis,
@@ -404,7 +544,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="casestudy.html">
+           href="casestudy.html"
+           data-i18n="viewProject">
 
             View Project
 
@@ -427,11 +568,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="project4Title">
             Learner Engagement Research & Evaluation
         </h2>
 
-        <p>
+        <p data-i18n="project4Description">
             A research and evaluation case study
             exploring adult learner engagement,
             motivation, persistence, and learning
@@ -440,7 +581,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="learner-engagement-case-study.html">
+           href="learner-engagement-case-study.html"
+           data-i18n="viewProject">
 
             View Project
 
@@ -463,11 +605,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="project5Title">
             Roundabout Conference Presentation
         </h2>
 
-        <p>
+        <p data-i18n="project5Description">
             Professional conference presentation
             demonstrating facilitation,
             participant engagement, and
@@ -476,7 +618,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="roundabout-presentation.html">
+           href="roundabout-presentation.html"
+           data-i18n="viewProject">
 
             View Project
 
@@ -494,9 +637,14 @@ footer {
 
 <div class="divider"></div>
 
-<h2 class="section-title">
+
+<h2 class="section-title"
+    data-i18n="resourcesTitle">
+
     Supporting Resources
+
 </h2>
+
 
 <div class="grid">
 
@@ -513,11 +661,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="resource1Title">
             Effective Meetings Toolkit
         </h2>
 
-        <p>
+        <p data-i18n="resource1Description">
             A collection of workplace job aids
             including planning templates,
             agenda guides, participant role
@@ -527,7 +675,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="effective-meetings-toolkit.html">
+           href="effective-meetings-toolkit.html"
+           data-i18n="viewResource">
 
             View Resource
 
@@ -550,11 +699,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="resource2Title">
             Effective Meetings Storyboard
         </h2>
 
-        <p>
+        <p data-i18n="resource2Description">
             Storyboard and design documentation
             illustrating the instructional
             design process from learning
@@ -563,7 +712,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="effective-meetings-storyboard.html">
+           href="effective-meetings-storyboard.html"
+           data-i18n="viewResource">
 
             View Resource
 
@@ -586,11 +736,11 @@ footer {
 
     <div class="card-content">
 
-        <h2>
+        <h2 data-i18n="resource3Title">
             Accessibility Review
         </h2>
 
-        <p>
+        <p data-i18n="resource3Description">
             Accessibility audit demonstrating
             WCAG-informed recommendations
             and improvements for creating
@@ -599,7 +749,8 @@ footer {
         </p>
 
         <a class="btn"
-           href="accessibility-review.html">
+           href="accessibility-review.html"
+           data-i18n="comingSoon">
 
             Coming Soon
 
@@ -612,18 +763,320 @@ footer {
 
 </div>
 
-</div>
+</main>
 
 
 <!-- FOOTER -->
 
 <footer>
 
-    <p>
+    <p data-i18n="footerText">
         Monica Gallego | Learning Design Portfolio
     </p>
 
 </footer>
+
+
+<!-- LANGUAGE TRANSLATIONS -->
+
+<script>
+
+const translations = {
+
+    en: {
+
+        navHome: "Home",
+
+        navProjects: "Projects",
+
+        navAbout: "About Me",
+
+        navContact: "Contact",
+
+        heroTitle: "Projects",
+
+        heroDescription:
+            "Instructional Design, E-Learning, Learning Experience Design, and Program Evaluation Portfolio",
+
+        featuredTitle:
+            "Featured Projects",
+
+        resourcesTitle:
+            "Supporting Resources",
+
+        viewProject:
+            "View Project",
+
+        viewResource:
+            "View Resource",
+
+        comingSoon:
+            "Coming Soon",
+
+
+        /* PROJECT 1 */
+
+        project1Title:
+            "Leading Effective Meetings",
+
+        project1Description:
+            "A scenario-based learning experience designed to help professionals plan, facilitate, and conclude productive meetings using clear objectives, active participation, and actionable outcomes.",
+
+
+        /* PROJECT 2 */
+
+        project2Title:
+            "Visiting Teacher Success",
+
+        project2Description:
+            "An interactive eLearning experience designed to support international visiting teachers transitioning into U.S. schools through practical guidance, scenario-based learning, and interactive activities.",
+
+
+        /* PROJECT 3 */
+
+        project3Title:
+            "Learner Engagement Research & Evaluation",
+
+        project3Description:
+            "A case study examining adult learner engagement in online learning environments through needs analysis, learning theory, program evaluation, and learning analytics.",
+
+
+        /* PROJECT 4 */
+
+        project4Title:
+            "Learner Engagement Research & Evaluation",
+
+        project4Description:
+            "A research and evaluation case study exploring adult learner engagement, motivation, persistence, and learning analytics through instructional design research and evaluation planning.",
+
+
+        /* PROJECT 5 */
+
+        project5Title:
+            "Roundabout Conference Presentation",
+
+        project5Description:
+            "Professional conference presentation demonstrating facilitation, participant engagement, and communication strategies used in adult learning environments.",
+
+
+        /* RESOURCE 1 */
+
+        resource1Title:
+            "Effective Meetings Toolkit",
+
+        resource1Description:
+            "A collection of workplace job aids including planning templates, agenda guides, participant role descriptions, and action tracking resources designed to support learning transfer.",
+
+
+        /* RESOURCE 2 */
+
+        resource2Title:
+            "Effective Meetings Storyboard",
+
+        resource2Description:
+            "Storyboard and design documentation illustrating the instructional design process from learning objectives to interactions, feedback, and assessment.",
+
+
+        /* RESOURCE 3 */
+
+        resource3Title:
+            "Accessibility Review",
+
+        resource3Description:
+            "Accessibility audit demonstrating WCAG-informed recommendations and improvements for creating more inclusive digital learning experiences.",
+
+
+        footerText:
+            "Monica Gallego | Learning Design Portfolio"
+
+    },
+
+
+    es: {
+
+        navHome: "Inicio",
+
+        navProjects: "Proyectos",
+
+        navAbout: "Sobre mí",
+
+        navContact: "Contacto",
+
+        heroTitle: "Proyectos",
+
+        heroDescription:
+            "Portfolio de Diseño Instruccional, eLearning, Diseño de Experiencias de Aprendizaje y Evaluación de Programas",
+
+        featuredTitle:
+            "Proyectos destacados",
+
+        resourcesTitle:
+            "Recursos complementarios",
+
+        viewProject:
+            "Ver proyecto",
+
+        viewResource:
+            "Ver recurso",
+
+        comingSoon:
+            "Próximamente",
+
+
+        /* PROJECT 1 */
+
+        project1Title:
+            "Cómo dirigir reuniones eficaces",
+
+        project1Description:
+            "Una experiencia de aprendizaje basada en escenarios, diseñada para ayudar a profesionales a planificar, facilitar y finalizar reuniones productivas mediante objetivos claros, participación activa y resultados que se traduzcan en acciones concretas.",
+
+
+        /* PROJECT 2 */
+
+        project2Title:
+            "Visiting Teacher Success",
+
+        project2Description:
+            "Una experiencia interactiva de eLearning diseñada para apoyar a docentes internacionales en su transición al sistema educativo estadounidense mediante orientaciones prácticas, aprendizaje basado en escenarios y actividades interactivas.",
+
+
+        /* PROJECT 3 */
+
+        project3Title:
+            "Investigación y evaluación de la participación del alumnado",
+
+        project3Description:
+            "Un estudio de caso que analiza la participación de estudiantes adultos en entornos de aprendizaje online mediante el análisis de necesidades, las teorías del aprendizaje, la evaluación de programas y la analítica del aprendizaje.",
+
+
+        /* PROJECT 4 */
+
+        project4Title:
+            "Investigación y evaluación de la participación del alumnado",
+
+        project4Description:
+            "Un estudio de investigación y evaluación sobre la participación, la motivación y la persistencia de estudiantes adultos, así como el uso de la analítica del aprendizaje para planificar investigaciones y evaluaciones desde el diseño instruccional.",
+
+
+        /* PROJECT 5 */
+
+        project5Title:
+            "Presentación en conferencia profesional",
+
+        project5Description:
+            "Una presentación profesional que demuestra estrategias de facilitación, participación y comunicación aplicadas a entornos de aprendizaje de adultos.",
+
+
+        /* RESOURCE 1 */
+
+        resource1Title:
+            "Kit de herramientas para reuniones eficaces",
+
+        resource1Description:
+            "Una colección de recursos de apoyo al desempeño profesional que incluye plantillas de planificación, guías para elaborar agendas, descripciones de los roles de los participantes y herramientas de seguimiento de acciones, diseñadas para facilitar la transferencia del aprendizaje al entorno laboral.",
+
+
+        /* RESOURCE 2 */
+
+        resource2Title:
+            "Storyboard de reuniones eficaces",
+
+        resource2Description:
+            "Documentación y guion gráfico que muestran el proceso de diseño instruccional, desde la definición de objetivos de aprendizaje hasta el desarrollo de interacciones, retroalimentación y evaluación.",
+
+
+        /* RESOURCE 3 */
+
+        resource3Title:
+            "Revisión de accesibilidad",
+
+        resource3Description:
+            "Una auditoría de accesibilidad que presenta recomendaciones y mejoras basadas en las pautas WCAG para desarrollar experiencias de aprendizaje digitales más inclusivas.",
+
+
+        footerText:
+            "Monica Gallego | Portfolio de Diseño Instruccional"
+
+    }
+
+};
+
+
+/* LANGUAGE SWITCHING */
+
+function changeLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    const dictionary = translations[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+            element.textContent = dictionary[key];
+        }
+
+    });
+
+    document.documentElement.lang = lang;
+
+    document.title = lang === "es"
+        ? "Proyectos | Monica Gallego"
+        : "Projects | Monica Gallego";
+
+    document.getElementById("btn-en")
+        .classList.toggle("active", lang === "en");
+
+    document.getElementById("btn-es")
+        .classList.toggle("active", lang === "es");
+
+    document.getElementById("btn-en")
+        .setAttribute("aria-pressed", String(lang === "en"));
+
+    document.getElementById("btn-es")
+        .setAttribute("aria-pressed", String(lang === "es"));
+
+    try {
+        localStorage.setItem("portfolioLanguage", lang);
+    } catch (error) {
+        // The page still works if storage is unavailable.
+    }
+
+}
+
+
+/* BUTTON EVENTS */
+
+document.getElementById("btn-en")
+    .addEventListener("click", function() {
+        changeLanguage("en");
+    });
+
+document.getElementById("btn-es")
+    .addEventListener("click", function() {
+        changeLanguage("es");
+    });
+
+
+/* RESTORE SAVED LANGUAGE */
+
+let savedLanguage = "en";
+
+try {
+    savedLanguage =
+        localStorage.getItem("portfolioLanguage") || "en";
+} catch (error) {
+    savedLanguage = "en";
+}
+
+changeLanguage(savedLanguage);
+
+</script>
 
 </body>
 </html>
