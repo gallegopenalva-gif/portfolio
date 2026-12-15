@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Visiting Teacher Success | Monica Gallego</title>
+
+<meta name="description"
+content="An interactive eLearning experience designed to support international visiting teachers transitioning into U.S. schools.">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #0f172a;
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-weight: bold;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: #7dd3fc;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+    padding: 100px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    width: 350px;
+    height: 350px;
+    background: rgba(255,255,255,.10);
+    border-radius: 50%;
+    position: absolute;
+    top: -120px;
+    right: -120px;
+}
+
+.hero::after {
+    content: "";
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    left: -80px;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #dbeafe;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 750px;
+    margin: 0 auto 30px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+    margin: 8px;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn-white {
+    background: white;
+    color: #2563eb;
+}
+
+.btn-white:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.btn-outline:hover {
+    background: #dbeafe;
+}
+
+/* GENERAL SECTIONS */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #0f172a;
+    font-size: 2rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    color: #64748b;
+    font-size: 1.05rem;
+}
+
+.section-text {
+    max-width: 850px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1.05rem;
+}
+
+.section-text p {
+    margin-bottom: 18px;
+}
+
+/* PROJECT OVERVIEW */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.overview-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.07);
+}
+
+.overview-card h3 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.overview-card p {
+    color: #64748b;
+}
+
+/* CHALLENGE */
+
+.challenge-section {
+    background: #eaf2ff;
+}
+
+.challenge-box {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+.challenge-box p {
+    margin-bottom: 18px;
+    color: #475569;
+}
+
+/* DESIGN APPROACH */
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.design-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.07);
+    transition: .3s;
+}
+
+.design-card:hover {
+    transform: translateY(-5px);
+}
+
+.design-icon {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+}
+
+.design-card h3 {
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.design-card p {
+    color: #64748b;
+}
+
+/* VIDEO */
+
+.video-section {
+    background: #eaf2ff;
+}
+
+.video-container {
+    max-width: 900px;
+    margin: 35px auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    background: #0f172a;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* MODULES */
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.module-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 6px 18px rgba(0,0,0,.07);
+}
+
+.module-number {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: .9rem;
+    margin-bottom: 10px;
+}
+
+.module-card h3 {
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.module-card p {
+    color: #64748b;
+}
+
+/* TOOLS */
+
+.tools-section {
+    background: #eaf2ff;
+}
+
+.tools-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tool-tag {
+    background: white;
+    color: #2563eb;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+/* COURSE ACCESS */
+
+.course-access {
+    text-align: center;
+}
+
+.course-box {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb
+    );
+
+    color: white;
+    border-radius: 22px;
+    padding: 55px 35px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.course-box h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.course-box p {
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.course-note {
+    color: #64748b;
+    font-size: .95rem;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px;
+}
+
+footer a {
+    color: #7dd3fc;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    nav {
+        padding: 15px 5px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: .85rem;
+    }
+
+    .hero {
+        padding: 80px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero h2 {
+        font-size: 1.2rem;
+    }
+
+    .container {
+        width: 90%;
+        padding: 55px 0;
+    }
+
+    .overview-grid,
+    .design-grid,
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .challenge-box {
+        padding: 25px;
+    }
+
+    .course-box {
+        padding: 35px 20px;
+    }
+
+    .course-box h2 {
+        font-size: 1.6rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="index.html">Home</a>
+
+    <a href="projects.html">Projects</a>
+
+    <a href="index.html#about">About Me</a>
+
+    <a href="index.html#contact">Contact</a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            Instructional Design Portfolio Project
+        </div>
+
+        <h1>Visiting Teacher Success</h1>
+
+        <h2>
+            An Interactive eLearning Experience
+            for International Educators
+        </h2>
+
+        <p>
+            Supporting international visiting teachers
+            as they navigate the transition into
+            U.S. schools through practical guidance,
+            interactive learning, and real-world
+            classroom scenarios.
+        </p>
+
+        <a href="#project-overview"
+           class="btn btn-white">
+            Explore the Project
+        </a>
+
+        <a href="#course-access"
+           class="btn btn-white">
+            Explore the Full Course
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT OVERVIEW -->
+
+<section class="container" id="project-overview">
+
+    <h2 class="section-title">
+        Project Overview
+    </h2>
+
+    <p class="section-subtitle">
+        A self-paced orientation experience designed
+        to support international teachers preparing
+        for their professional journey in the
+        United States.
+    </p>
+
+    <div class="section-text">
+
+        <p>
+            Visiting Teacher Success is an interactive
+            eLearning course developed to help
+            international educators understand
+            essential aspects of teaching in
+            U.S. schools.
+        </p>
+
+        <p>
+            The course brings together practical
+            information, classroom-based scenarios,
+            and interactive learning activities
+            to support teachers as they prepare
+            for a new educational environment.
+        </p>
+
+        <p>
+            Rather than presenting information
+            through lengthy instructional materials,
+            the experience organizes essential
+            concepts into focused modules that
+            encourage active participation and
+            practical application.
+        </p>
+
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+
+            <h3>Target Audience</h3>
+
+            <p>
+                International visiting teachers
+                preparing to teach in U.S. schools.
+            </p>
+
+        </div>
+
+        <div class="overview-card">
+
+            <h3>Learning Format</h3>
+
+            <p>
+                Self-paced interactive eLearning
+                experience.
+            </p>
+
+        </div>
+
+        <div class="overview-card">
+
+            <h3>Development Tool</h3>
+
+            <p>
+                Articulate Storyline 360
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- THE CHALLENGE -->
+
+<section class="challenge-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            The Learning Challenge
+        </h2>
+
+        <div class="challenge-box">
+
+            <p>
+                International educators entering
+                the U.S. school system often face
+                unfamiliar expectations, procedures,
+                and professional responsibilities.
+            </p>
+
+            <p>
+                Understanding school structures,
+                classroom management practices,
+                safety procedures, and assessment
+                expectations can be particularly
+                challenging when transitioning
+                between educational systems.
+            </p>
+
+            <p>
+                The instructional challenge was
+                to transform this information
+                into an accessible and engaging
+                learning experience that teachers
+                could complete independently
+                and revisit when needed.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INSTRUCTIONAL DESIGN APPROACH -->
+
+<section class="container">
+
+    <h2 class="section-title">
+        My Instructional Design Approach
+    </h2>
+
+    <p class="section-subtitle">
+        Designing a learner-centered experience
+        that connects essential information
+        with practical classroom situations.
+    </p>
+
+    <div class="design-grid">
+
+        <div class="design-card">
+
+            <div class="design-icon">🎯</div>
+
+            <h3>Focused Learning Objectives</h3>
+
+            <p>
+                Content was organized around
+                essential knowledge and practical
+                situations relevant to teachers
+                entering a new educational system.
+            </p>
+
+        </div>
+
+        <div class="design-card">
+
+            <div class="design-icon">🧩</div>
+
+            <h3>Interactive Learning</h3>
+
+            <p>
+                Interactive activities encourage
+                learners to engage with information
+                rather than passively read
+                instructional content.
+            </p>
+
+        </div>
+
+        <div class="design-card">
+
+            <div class="design-icon">🏫</div>
+
+            <h3>Scenario-Based Learning</h3>
+
+            <p>
+                Classroom-based situations help
+                learners connect course concepts
+                with decisions they may encounter
+                in U.S. schools.
+            </p>
+
+        </div>
+
+        <div class="design-card">
+
+            <div class="design-icon">📚</div>
+
+            <h3>Modular Structure</h3>
+
+            <p>
+                Five focused modules allow
+                learners to progress through
+                the content at their own pace.
+            </p>
+
+        </div>
+
+        <div class="design-card">
+
+            <div class="design-icon">✅</div>
+
+            <h3>Knowledge Checks</h3>
+
+            <p>
+                Learning activities and
+                knowledge checks provide
+                opportunities to review
+                understanding and reinforce
+                important concepts.
+            </p>
+
+        </div>
+
+        <div class="design-card">
+
+            <div class="design-icon">💻</div>
+
+            <h3>Digital Learning Experience</h3>
+
+            <p>
+                Articulate Storyline 360 was
+                used to develop an interactive
+                course accessible through
+                a web browser.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROMOTIONAL VIDEO -->
+
+<section class="video-section" id="video">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Watch the Course Preview
+        </h2>
+
+        <p class="section-subtitle">
+            Discover the purpose and learning
+            experience behind Visiting Teacher
+            Success through this promotional video.
+        </p>
+
+        <div class="video-container">
+
+            <div class="video-wrapper">
+
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/5BEqT7XPbLc"
+                    title="Visiting Teacher Success Course Preview"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <p style="text-align:center; margin-top:20px;">
+
+            <a
+                href="https://youtu.be/5BEqT7XPbLc?si=jY8qpz49jQIRQMBy"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color:#2563eb; font-weight:bold;">
+
+                Watch on YouTube
+
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- COURSE MODULES -->
+
+<section class="container">
+
+    <h2 class="section-title">
+        Inside the Learning Experience
+    </h2>
+
+    <p class="section-subtitle">
+        The course includes five modules
+        addressing essential topics for
+        international visiting teachers.
+    </p>
+
+    <div class="modules-grid">
+
+        <div class="module-card">
+
+            <div class="module-number">
+                MODULE 01
+            </div>
+
+            <h3>
+                Understanding the U.S. School System
+            </h3>
+
+            <p>
+                An introduction to the structure,
+                organization, and expectations
+                of the U.S. educational system.
+            </p>
+
+        </div>
+
+        <div class="module-card">
+
+            <div class="module-number">
+                MODULE 02
+            </div>
+
+            <h3>
+                School Safety and Emergency Procedures
+            </h3>
+
+            <p>
+                Essential information about
+                school safety expectations
+                and emergency procedures.
+            </p>
+
+        </div>
+
+        <div class="module-card">
+
+            <div class="module-number">
+                MODULE 03
+            </div>
+
+            <h3>
+                Classroom Expectations and
+                Behavior Management
+            </h3>
+
+            <p>
+                Practical considerations
+                for classroom routines,
+                student expectations,
+                and behavior management.
+            </p>
+
+        </div>
+
+        <div class="module-card">
+
+            <div class="module-number">
+                MODULE 04
+            </div>
+
+            <h3>
+                Assessment and Professional
+                Responsibilities
+            </h3>
+
+            <p>
+                An overview of assessment
+                practices and professional
+                expectations within U.S. schools.
+            </p>
+
+        </div>
+
+        <div class="module-card">
+
+            <div class="module-number">
+                MODULE 05
+            </div>
+
+            <h3>
+                Preparing for Your First Week
+            </h3>
+
+            <p>
+                Practical guidance to help
+                teachers prepare for their
+                first days in a new school
+                environment.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TOOLS AND TECHNOLOGIES -->
+
+<section class="tools-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Tools & Technologies
+        </h2>
+
+        <p class="section-subtitle">
+            Technologies used to develop,
+            publish, and deliver the
+            learning experience.
+        </p>
+
+        <div class="tools-list">
+
+            <div class="tool-tag">
+                Articulate Storyline 360
+            </div>
+
+            <div class="tool-tag">
+                Interactive eLearning
+            </div>
+
+            <div class="tool-tag">
+                Scenario-Based Learning
+            </div>
+
+            <div class="tool-tag">
+                Web-Based Delivery
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COURSE ACCESS -->
+
+<section class="container course-access"
+         id="course-access">
+
+    <div class="course-box">
+
+        <h2>
+            Explore the Full Course
+        </h2>
+
+        <p>
+            Experience the complete interactive
+            learning course and explore how
+            instructional strategies,
+            scenarios, and digital interactions
+            were integrated into the design.
+        </p>
+
+        <p>
+            Portfolio visitors and recruiters
+            are welcome to explore the full
+            learning experience.
+        </p>
+
+        <a
+            href="https://gallegopenalva-gif.github.io/Visiting-Teachers-Course/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-white">
+
+            Explore the Full Course ↗
+
+        </a>
+
+    </div>
+
+    <p class="course-note">
+        The course opens in a new browser tab.
+    </p>
+
+</section>
+
+
+<!-- PURCHASE -->
+
+<section class="container"
+         style="padding-top:20px; text-align:center;">
+
+    <h2 class="section-title">
+        Interested in the Course?
+    </h2>
+
+    <p class="section-subtitle">
+        Visiting Teacher Success is also
+        available as a self-paced learning
+        resource for international educators
+        preparing to teach in the United States.
+    </p>
+
+    <a
+        href="https://payhip.com/b/ZMYPu"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline">
+
+        Purchase the Course on Payhip ↗
+
+    </a>
+
+</section>
+
+
+<!-- BACK TO PROJECTS -->
+
+<section class="container"
+         style="text-align:center; padding-top:10px;">
+
+    <a href="projects.html"
+       class="btn btn-primary">
+
+        ← Back to All Projects
+
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Monica Gallego |
+        Learning Design Portfolio
+    </p>
+
+</footer>
+
+</body>
+</html>
