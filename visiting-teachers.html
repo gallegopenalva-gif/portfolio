@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,6 +12,8 @@
 content="An interactive eLearning experience designed to support international visiting teachers transitioning into U.S. schools.">
 
 <style>
+
+/* GENERAL */
 
 * {
     margin: 0;
@@ -34,22 +37,66 @@ body {
 nav {
     background: #0f172a;
     padding: 20px;
-    text-align: center;
     position: sticky;
     top: 0;
     z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 18px;
     font-weight: bold;
     transition: color .3s;
 }
 
 nav a:hover {
     color: #7dd3fc;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.10);
+    padding: 6px;
+    border-radius: 10px;
+}
+
+.language-switch button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.language-switch button:hover {
+    background: rgba(255,255,255,.15);
+}
+
+.language-switch button.active {
+    background: white;
+    color: #2563eb;
 }
 
 /* HERO */
@@ -134,6 +181,7 @@ nav a:hover {
     text-decoration: none;
     transition: .3s;
     margin: 8px;
+    text-align: center;
 }
 
 .btn-primary {
@@ -166,6 +214,12 @@ nav a:hover {
     background: #dbeafe;
 }
 
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
 /* GENERAL SECTIONS */
 
 .container {
@@ -190,14 +244,25 @@ nav a:hover {
     font-size: 1.05rem;
 }
 
-.section-text p {
-    margin-bottom: 18px;
+/* JUSTIFIED TEXT */
+
+.section-text {
+    max-width: 850px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1.05rem;
+}
+
+.section-text p,
+.challenge-box p,
+.design-card p,
+.module-card p {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
     -webkit-hyphens: auto;
+    overflow-wrap: break-word;
 }
-
 
 .section-text p {
     margin-bottom: 18px;
@@ -412,32 +477,20 @@ footer {
     padding: 25px;
 }
 
-footer a {
-    color: #7dd3fc;
-    text-decoration: none;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-/* ACCESSIBILITY */
-
-a:focus-visible {
-    outline: 3px solid #f59e0b;
-    outline-offset: 4px;
-}
-
 /* MOBILE */
 
 @media(max-width: 768px) {
 
     nav {
-        padding: 15px 5px;
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
     }
 
     nav a {
-        margin: 0 8px;
         font-size: .85rem;
     }
 
@@ -488,13 +541,44 @@ a:focus-visible {
 
 <nav>
 
-    <a href="index.html">Home</a>
+    <div class="nav-links">
 
-    <a href="projects.html">Projects</a>
+        <a href="index.html" data-i18n="navHome">
+            Home
+        </a>
 
-    <a href="index.html#about">About Me</a>
+        <a href="projects.html" data-i18n="navProjects">
+            Projects
+        </a>
 
-    <a href="index.html#contact">Contact</a>
+        <a href="index.html#about" data-i18n="navAbout">
+            About Me
+        </a>
+
+        <a href="index.html#contact" data-i18n="navContact">
+            Contact
+        </a>
+
+    </div>
+
+    <div class="language-switch"
+         role="group"
+         aria-label="Select language">
+
+        <button type="button"
+                id="btn-en"
+                class="active"
+                aria-pressed="true">
+            EN
+        </button>
+
+        <button type="button"
+                id="btn-es"
+                aria-pressed="false">
+            ES
+        </button>
+
+    </div>
 
 </nav>
 
@@ -505,18 +589,18 @@ a:focus-visible {
 
     <div class="hero-content">
 
-        <div class="hero-label">
+        <div class="hero-label" data-i18n="heroLabel">
             Instructional Design Portfolio Project
         </div>
 
         <h1>Visiting Teacher Success</h1>
 
-        <h2>
+        <h2 data-i18n="heroSubtitle">
             An Interactive eLearning Experience
             for International Educators
         </h2>
 
-        <p>
+        <p data-i18n="heroDescription">
             Supporting international visiting teachers
             as they navigate the transition into
             U.S. schools through practical guidance,
@@ -525,12 +609,14 @@ a:focus-visible {
         </p>
 
         <a href="#project-overview"
-           class="btn btn-white">
+           class="btn btn-white"
+           data-i18n="exploreProject">
             Explore the Project
         </a>
 
         <a href="#course-access"
-           class="btn btn-white">
+           class="btn btn-white"
+           data-i18n="exploreFull">
             Explore the Full Course
         </a>
 
@@ -543,11 +629,11 @@ a:focus-visible {
 
 <section class="container" id="project-overview">
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="overviewTitle">
         Project Overview
     </h2>
 
-    <p class="section-subtitle">
+    <p class="section-subtitle" data-i18n="overviewSubtitle">
         A self-paced orientation experience designed
         to support international teachers preparing
         for their professional journey in the
@@ -556,7 +642,7 @@ a:focus-visible {
 
     <div class="section-text">
 
-        <p>
+        <p data-i18n="overview1">
             Visiting Teacher Success is an interactive
             eLearning course developed to help
             international educators understand
@@ -564,7 +650,7 @@ a:focus-visible {
             U.S. schools.
         </p>
 
-        <p>
+        <p data-i18n="overview2">
             The course brings together practical
             information, classroom-based scenarios,
             and interactive learning activities
@@ -572,7 +658,7 @@ a:focus-visible {
             for a new educational environment.
         </p>
 
-        <p>
+        <p data-i18n="overview3">
             Rather than presenting information
             through lengthy instructional materials,
             the experience organizes essential
@@ -587,9 +673,11 @@ a:focus-visible {
 
         <div class="overview-card">
 
-            <h3>Target Audience</h3>
+            <h3 data-i18n="audienceTitle">
+                Target Audience
+            </h3>
 
-            <p>
+            <p data-i18n="audienceDescription">
                 International visiting teachers
                 preparing to teach in U.S. schools.
             </p>
@@ -598,9 +686,11 @@ a:focus-visible {
 
         <div class="overview-card">
 
-            <h3>Learning Format</h3>
+            <h3 data-i18n="formatTitle">
+                Learning Format
+            </h3>
 
-            <p>
+            <p data-i18n="formatDescription">
                 Self-paced interactive eLearning
                 experience.
             </p>
@@ -609,11 +699,11 @@ a:focus-visible {
 
         <div class="overview-card">
 
-            <h3>Development Tool</h3>
+            <h3 data-i18n="toolTitle">
+                Development Tool
+            </h3>
 
-            <p>
-                Articulate Storyline 360
-            </p>
+            <p>Articulate Storyline 360</p>
 
         </div>
 
@@ -628,20 +718,20 @@ a:focus-visible {
 
     <div class="container">
 
-        <h2 class="section-title">
+        <h2 class="section-title" data-i18n="challengeTitle">
             The Learning Challenge
         </h2>
 
         <div class="challenge-box">
 
-            <p>
+            <p data-i18n="challenge1">
                 International educators entering
                 the U.S. school system often face
                 unfamiliar expectations, procedures,
                 and professional responsibilities.
             </p>
 
-            <p>
+            <p data-i18n="challenge2">
                 Understanding school structures,
                 classroom management practices,
                 safety procedures, and assessment
@@ -650,7 +740,7 @@ a:focus-visible {
                 between educational systems.
             </p>
 
-            <p>
+            <p data-i18n="challenge3">
                 The instructional challenge was
                 to transform this information
                 into an accessible and engaging
@@ -670,11 +760,11 @@ a:focus-visible {
 
 <section class="container">
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="designTitle">
         My Instructional Design Approach
     </h2>
 
-    <p class="section-subtitle">
+    <p class="section-subtitle" data-i18n="designSubtitle">
         Designing a learner-centered experience
         that connects essential information
         with practical classroom situations.
@@ -686,9 +776,11 @@ a:focus-visible {
 
             <div class="design-icon">🎯</div>
 
-            <h3>Focused Learning Objectives</h3>
+            <h3 data-i18n="design1Title">
+                Focused Learning Objectives
+            </h3>
 
-            <p>
+            <p data-i18n="design1Description">
                 Content was organized around
                 essential knowledge and practical
                 situations relevant to teachers
@@ -701,9 +793,11 @@ a:focus-visible {
 
             <div class="design-icon">🧩</div>
 
-            <h3>Interactive Learning</h3>
+            <h3 data-i18n="design2Title">
+                Interactive Learning
+            </h3>
 
-            <p>
+            <p data-i18n="design2Description">
                 Interactive activities encourage
                 learners to engage with information
                 rather than passively read
@@ -716,9 +810,11 @@ a:focus-visible {
 
             <div class="design-icon">🏫</div>
 
-            <h3>Scenario-Based Learning</h3>
+            <h3 data-i18n="design3Title">
+                Scenario-Based Learning
+            </h3>
 
-            <p>
+            <p data-i18n="design3Description">
                 Classroom-based situations help
                 learners connect course concepts
                 with decisions they may encounter
@@ -731,9 +827,11 @@ a:focus-visible {
 
             <div class="design-icon">📚</div>
 
-            <h3>Modular Structure</h3>
+            <h3 data-i18n="design4Title">
+                Modular Structure
+            </h3>
 
-            <p>
+            <p data-i18n="design4Description">
                 Five focused modules allow
                 learners to progress through
                 the content at their own pace.
@@ -745,9 +843,11 @@ a:focus-visible {
 
             <div class="design-icon">✅</div>
 
-            <h3>Knowledge Checks</h3>
+            <h3 data-i18n="design5Title">
+                Knowledge Checks
+            </h3>
 
-            <p>
+            <p data-i18n="design5Description">
                 Learning activities and
                 knowledge checks provide
                 opportunities to review
@@ -761,9 +861,11 @@ a:focus-visible {
 
             <div class="design-icon">💻</div>
 
-            <h3>Digital Learning Experience</h3>
+            <h3 data-i18n="design6Title">
+                Digital Learning Experience
+            </h3>
 
-            <p>
+            <p data-i18n="design6Description">
                 Articulate Storyline 360 was
                 used to develop an interactive
                 course accessible through
@@ -783,11 +885,11 @@ a:focus-visible {
 
     <div class="container">
 
-        <h2 class="section-title">
+        <h2 class="section-title" data-i18n="videoTitle">
             Watch the Course Preview
         </h2>
 
-        <p class="section-subtitle">
+        <p class="section-subtitle" data-i18n="videoDescription">
             Discover the purpose and learning
             experience behind Visiting Teacher
             Success through this promotional video.
@@ -816,7 +918,8 @@ a:focus-visible {
                 href="https://youtu.be/5BEqT7XPbLc?si=jY8qpz49jQIRQMBy"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="color:#2563eb; font-weight:bold;">
+                style="color:#2563eb; font-weight:bold;"
+                data-i18n="watchYouTube">
 
                 Watch on YouTube
 
@@ -833,11 +936,11 @@ a:focus-visible {
 
 <section class="container">
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="modulesTitle">
         Inside the Learning Experience
     </h2>
 
-    <p class="section-subtitle">
+    <p class="section-subtitle" data-i18n="modulesSubtitle">
         The course includes five modules
         addressing essential topics for
         international visiting teachers.
@@ -847,15 +950,15 @@ a:focus-visible {
 
         <div class="module-card">
 
-            <div class="module-number">
+            <div class="module-number" data-i18n="module1Number">
                 MODULE 01
             </div>
 
-            <h3>
+            <h3 data-i18n="module1Title">
                 Understanding the U.S. School System
             </h3>
 
-            <p>
+            <p data-i18n="module1Description">
                 An introduction to the structure,
                 organization, and expectations
                 of the U.S. educational system.
@@ -865,15 +968,15 @@ a:focus-visible {
 
         <div class="module-card">
 
-            <div class="module-number">
+            <div class="module-number" data-i18n="module2Number">
                 MODULE 02
             </div>
 
-            <h3>
+            <h3 data-i18n="module2Title">
                 School Safety and Emergency Procedures
             </h3>
 
-            <p>
+            <p data-i18n="module2Description">
                 Essential information about
                 school safety expectations
                 and emergency procedures.
@@ -883,16 +986,15 @@ a:focus-visible {
 
         <div class="module-card">
 
-            <div class="module-number">
+            <div class="module-number" data-i18n="module3Number">
                 MODULE 03
             </div>
 
-            <h3>
-                Classroom Expectations and
-                Behavior Management
+            <h3 data-i18n="module3Title">
+                Classroom Expectations and Behavior Management
             </h3>
 
-            <p>
+            <p data-i18n="module3Description">
                 Practical considerations
                 for classroom routines,
                 student expectations,
@@ -903,16 +1005,15 @@ a:focus-visible {
 
         <div class="module-card">
 
-            <div class="module-number">
+            <div class="module-number" data-i18n="module4Number">
                 MODULE 04
             </div>
 
-            <h3>
-                Assessment and Professional
-                Responsibilities
+            <h3 data-i18n="module4Title">
+                Assessment and Professional Responsibilities
             </h3>
 
-            <p>
+            <p data-i18n="module4Description">
                 An overview of assessment
                 practices and professional
                 expectations within U.S. schools.
@@ -922,15 +1023,15 @@ a:focus-visible {
 
         <div class="module-card">
 
-            <div class="module-number">
+            <div class="module-number" data-i18n="module5Number">
                 MODULE 05
             </div>
 
-            <h3>
+            <h3 data-i18n="module5Title">
                 Preparing for Your First Week
             </h3>
 
-            <p>
+            <p data-i18n="module5Description">
                 Practical guidance to help
                 teachers prepare for their
                 first days in a new school
@@ -950,11 +1051,11 @@ a:focus-visible {
 
     <div class="container">
 
-        <h2 class="section-title">
+        <h2 class="section-title" data-i18n="toolsTitle">
             Tools & Technologies
         </h2>
 
-        <p class="section-subtitle">
+        <p class="section-subtitle" data-i18n="toolsDescription">
             Technologies used to develop,
             publish, and deliver the
             learning experience.
@@ -966,15 +1067,15 @@ a:focus-visible {
                 Articulate Storyline 360
             </div>
 
-            <div class="tool-tag">
+            <div class="tool-tag" data-i18n="tool2">
                 Interactive eLearning
             </div>
 
-            <div class="tool-tag">
+            <div class="tool-tag" data-i18n="tool3">
                 Scenario-Based Learning
             </div>
 
-            <div class="tool-tag">
+            <div class="tool-tag" data-i18n="tool4">
                 Web-Based Delivery
             </div>
 
@@ -992,11 +1093,11 @@ a:focus-visible {
 
     <div class="course-box">
 
-        <h2>
+        <h2 data-i18n="courseTitle">
             Explore the Full Course
         </h2>
 
-        <p>
+        <p data-i18n="courseDescription1">
             Experience the complete interactive
             learning course and explore how
             instructional strategies,
@@ -1004,7 +1105,7 @@ a:focus-visible {
             were integrated into the design.
         </p>
 
-        <p>
+        <p data-i18n="courseDescription2">
             Portfolio visitors and recruiters
             are welcome to explore the full
             learning experience.
@@ -1014,7 +1115,8 @@ a:focus-visible {
             href="https://gallegopenalva-gif.github.io/Visiting-Teachers-Course/"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-white">
+            class="btn btn-white"
+            data-i18n="courseButton">
 
             Explore the Full Course ↗
 
@@ -1022,7 +1124,7 @@ a:focus-visible {
 
     </div>
 
-    <p class="course-note">
+    <p class="course-note" data-i18n="courseNote">
         The course opens in a new browser tab.
     </p>
 
@@ -1034,11 +1136,11 @@ a:focus-visible {
 <section class="container"
          style="padding-top:20px; text-align:center;">
 
-    <h2 class="section-title">
+    <h2 class="section-title" data-i18n="purchaseTitle">
         Interested in the Course?
     </h2>
 
-    <p class="section-subtitle">
+    <p class="section-subtitle" data-i18n="purchaseDescription">
         Visiting Teacher Success is also
         available as a self-paced learning
         resource for international educators
@@ -1049,7 +1151,8 @@ a:focus-visible {
         href="https://payhip.com/b/ZMYPu"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-outline">
+        class="btn btn-outline"
+        data-i18n="purchaseButton">
 
         Purchase the Course on Payhip ↗
 
@@ -1064,7 +1167,8 @@ a:focus-visible {
          style="text-align:center; padding-top:10px;">
 
     <a href="projects.html"
-       class="btn btn-primary">
+       class="btn btn-primary"
+       data-i18n="backProjects">
 
         ← Back to All Projects
 
@@ -1077,12 +1181,516 @@ a:focus-visible {
 
 <footer>
 
-    <p>
-        © 2026 Monica Gallego |
-        Learning Design Portfolio
+    <p data-i18n="footerText">
+        © 2026 Monica Gallego | Learning Design Portfolio
     </p>
 
 </footer>
+
+
+<!-- LANGUAGE TRANSLATIONS -->
+
+<script>
+
+const translations = {
+
+    en: {
+
+        navHome: "Home",
+        navProjects: "Projects",
+        navAbout: "About Me",
+        navContact: "Contact",
+
+        heroLabel:
+            "Instructional Design Portfolio Project",
+
+        heroSubtitle:
+            "An Interactive eLearning Experience for International Educators",
+
+        heroDescription:
+            "Supporting international visiting teachers as they navigate the transition into U.S. schools through practical guidance, interactive learning, and real-world classroom scenarios.",
+
+        exploreProject:
+            "Explore the Project",
+
+        exploreFull:
+            "Explore the Full Course",
+
+        overviewTitle:
+            "Project Overview",
+
+        overviewSubtitle:
+            "A self-paced orientation experience designed to support international teachers preparing for their professional journey in the United States.",
+
+        overview1:
+            "Visiting Teacher Success is an interactive eLearning course developed to help international educators understand essential aspects of teaching in U.S. schools.",
+
+        overview2:
+            "The course brings together practical information, classroom-based scenarios, and interactive learning activities to support teachers as they prepare for a new educational environment.",
+
+        overview3:
+            "Rather than presenting information through lengthy instructional materials, the experience organizes essential concepts into focused modules that encourage active participation and practical application.",
+
+        audienceTitle:
+            "Target Audience",
+
+        audienceDescription:
+            "International visiting teachers preparing to teach in U.S. schools.",
+
+        formatTitle:
+            "Learning Format",
+
+        formatDescription:
+            "Self-paced interactive eLearning experience.",
+
+        toolTitle:
+            "Development Tool",
+
+        challengeTitle:
+            "The Learning Challenge",
+
+        challenge1:
+            "International educators entering the U.S. school system often face unfamiliar expectations, procedures, and professional responsibilities.",
+
+        challenge2:
+            "Understanding school structures, classroom management practices, safety procedures, and assessment expectations can be particularly challenging when transitioning between educational systems.",
+
+        challenge3:
+            "The instructional challenge was to transform this information into an accessible and engaging learning experience that teachers could complete independently and revisit when needed.",
+
+        designTitle:
+            "My Instructional Design Approach",
+
+        designSubtitle:
+            "Designing a learner-centered experience that connects essential information with practical classroom situations.",
+
+        design1Title:
+            "Focused Learning Objectives",
+
+        design1Description:
+            "Content was organized around essential knowledge and practical situations relevant to teachers entering a new educational system.",
+
+        design2Title:
+            "Interactive Learning",
+
+        design2Description:
+            "Interactive activities encourage learners to engage with information rather than passively read instructional content.",
+
+        design3Title:
+            "Scenario-Based Learning",
+
+        design3Description:
+            "Classroom-based situations help learners connect course concepts with decisions they may encounter in U.S. schools.",
+
+        design4Title:
+            "Modular Structure",
+
+        design4Description:
+            "Five focused modules allow learners to progress through the content at their own pace.",
+
+        design5Title:
+            "Knowledge Checks",
+
+        design5Description:
+            "Learning activities and knowledge checks provide opportunities to review understanding and reinforce important concepts.",
+
+        design6Title:
+            "Digital Learning Experience",
+
+        design6Description:
+            "Articulate Storyline 360 was used to develop an interactive course accessible through a web browser.",
+
+        videoTitle:
+            "Watch the Course Preview",
+
+        videoDescription:
+            "Discover the purpose and learning experience behind Visiting Teacher Success through this promotional video.",
+
+        watchYouTube:
+            "Watch on YouTube",
+
+        modulesTitle:
+            "Inside the Learning Experience",
+
+        modulesSubtitle:
+            "The course includes five modules addressing essential topics for international visiting teachers.",
+
+        module1Number: "MODULE 01",
+        module2Number: "MODULE 02",
+        module3Number: "MODULE 03",
+        module4Number: "MODULE 04",
+        module5Number: "MODULE 05",
+
+        module1Title:
+            "Understanding the U.S. School System",
+
+        module1Description:
+            "An introduction to the structure, organization, and expectations of the U.S. educational system.",
+
+        module2Title:
+            "School Safety and Emergency Procedures",
+
+        module2Description:
+            "Essential information about school safety expectations and emergency procedures.",
+
+        module3Title:
+            "Classroom Expectations and Behavior Management",
+
+        module3Description:
+            "Practical considerations for classroom routines, student expectations, and behavior management.",
+
+        module4Title:
+            "Assessment and Professional Responsibilities",
+
+        module4Description:
+            "An overview of assessment practices and professional expectations within U.S. schools.",
+
+        module5Title:
+            "Preparing for Your First Week",
+
+        module5Description:
+            "Practical guidance to help teachers prepare for their first days in a new school environment.",
+
+        toolsTitle:
+            "Tools & Technologies",
+
+        toolsDescription:
+            "Technologies used to develop, publish, and deliver the learning experience.",
+
+        tool2:
+            "Interactive eLearning",
+
+        tool3:
+            "Scenario-Based Learning",
+
+        tool4:
+            "Web-Based Delivery",
+
+        courseTitle:
+            "Explore the Full Course",
+
+        courseDescription1:
+            "Experience the complete interactive learning course and explore how instructional strategies, scenarios, and digital interactions were integrated into the design.",
+
+        courseDescription2:
+            "Portfolio visitors and recruiters are welcome to explore the full learning experience.",
+
+        courseButton:
+            "Explore the Full Course ↗",
+
+        courseNote:
+            "The course opens in a new browser tab.",
+
+        purchaseTitle:
+            "Interested in the Course?",
+
+        purchaseDescription:
+            "Visiting Teacher Success is also available as a self-paced learning resource for international educators preparing to teach in the United States.",
+
+        purchaseButton:
+            "Purchase the Course on Payhip ↗",
+
+        backProjects:
+            "← Back to All Projects",
+
+        footerText:
+            "© 2026 Monica Gallego | Learning Design Portfolio"
+
+    },
+
+
+    es: {
+
+        navHome:
+            "Inicio",
+
+        navProjects:
+            "Proyectos",
+
+        navAbout:
+            "Sobre mí",
+
+        navContact:
+            "Contacto",
+
+        heroLabel:
+            "Proyecto de portfolio de diseño instruccional",
+
+        heroSubtitle:
+            "Una experiencia interactiva de eLearning para docentes internacionales",
+
+        heroDescription:
+            "Una experiencia diseñada para acompañar a docentes internacionales en su transición al sistema educativo estadounidense mediante orientaciones prácticas, aprendizaje interactivo y situaciones reales del aula.",
+
+        exploreProject:
+            "Explorar el proyecto",
+
+        exploreFull:
+            "Explorar el curso completo",
+
+        overviewTitle:
+            "Descripción del proyecto",
+
+        overviewSubtitle:
+            "Una experiencia de orientación online y a ritmo propio, diseñada para apoyar a docentes internacionales que se preparan para desarrollar su carrera profesional en Estados Unidos.",
+
+        overview1:
+            "Visiting Teacher Success es un curso interactivo de eLearning desarrollado para ayudar a docentes internacionales a comprender aspectos esenciales de la enseñanza en los centros educativos estadounidenses.",
+
+        overview2:
+            "El curso combina información práctica, escenarios basados en situaciones del aula y actividades interactivas para apoyar a los profesores durante su preparación para un nuevo entorno educativo.",
+
+        overview3:
+            "En lugar de presentar la información mediante materiales extensos y predominantemente expositivos, la experiencia organiza los conceptos esenciales en módulos específicos que fomentan la participación activa y la aplicación práctica de los conocimientos.",
+
+        audienceTitle:
+            "Público destinatario",
+
+        audienceDescription:
+            "Docentes internacionales que se preparan para enseñar en centros educativos de Estados Unidos.",
+
+        formatTitle:
+            "Modalidad de aprendizaje",
+
+        formatDescription:
+            "Experiencia interactiva de eLearning que puede completarse a ritmo propio.",
+
+        toolTitle:
+            "Herramienta de desarrollo",
+
+        challengeTitle:
+            "El desafío formativo",
+
+        challenge1:
+            "Los docentes internacionales que se incorporan al sistema educativo estadounidense suelen enfrentarse a expectativas, procedimientos y responsabilidades profesionales que pueden resultarles desconocidos.",
+
+        challenge2:
+            "Comprender la organización de los centros educativos, las estrategias de gestión del aula, los procedimientos de seguridad y las prácticas de evaluación puede resultar especialmente complejo al pasar de un sistema educativo a otro.",
+
+        challenge3:
+            "El desafío de diseño instruccional consistía en transformar esta información en una experiencia de aprendizaje accesible y motivadora que los docentes pudieran completar de manera autónoma y consultar de nuevo cuando lo necesitaran.",
+
+        designTitle:
+            "Mi enfoque de diseño instruccional",
+
+        designSubtitle:
+            "Diseñar una experiencia centrada en el alumnado que conecte la información esencial con situaciones prácticas del entorno escolar.",
+
+        design1Title:
+            "Objetivos de aprendizaje específicos",
+
+        design1Description:
+            "Los contenidos se organizaron en torno a conocimientos esenciales y situaciones prácticas relevantes para docentes que se incorporan a un nuevo sistema educativo.",
+
+        design2Title:
+            "Aprendizaje interactivo",
+
+        design2Description:
+            "Las actividades interactivas fomentan la participación activa del alumnado y evitan que la experiencia se limite a la lectura pasiva de contenidos.",
+
+        design3Title:
+            "Aprendizaje basado en escenarios",
+
+        design3Description:
+            "Las situaciones contextualizadas en el aula ayudan a relacionar los conceptos del curso con decisiones que los docentes pueden encontrar en los centros educativos estadounidenses.",
+
+        design4Title:
+            "Estructura modular",
+
+        design4Description:
+            "Cinco módulos específicos permiten avanzar por los contenidos de forma organizada y al ritmo de cada participante.",
+
+        design5Title:
+            "Comprobaciones de conocimientos",
+
+        design5Description:
+            "Las actividades y preguntas de comprobación ofrecen oportunidades para revisar la comprensión y reforzar los conceptos más importantes.",
+
+        design6Title:
+            "Experiencia de aprendizaje digital",
+
+        design6Description:
+            "El curso se desarrolló con Articulate Storyline 360 para ofrecer una experiencia interactiva accesible desde un navegador web.",
+
+        videoTitle:
+            "Vídeo de presentación del curso",
+
+        videoDescription:
+            "Descubre el propósito y la experiencia de aprendizaje de Visiting Teacher Success a través de este vídeo promocional.",
+
+        watchYouTube:
+            "Ver en YouTube",
+
+        modulesTitle:
+            "Contenido de la experiencia de aprendizaje",
+
+        modulesSubtitle:
+            "El curso está organizado en cinco módulos que abordan aspectos esenciales para los docentes internacionales.",
+
+        module1Number: "MÓDULO 01",
+        module2Number: "MÓDULO 02",
+        module3Number: "MÓDULO 03",
+        module4Number: "MÓDULO 04",
+        module5Number: "MÓDULO 05",
+
+        module1Title:
+            "Comprender el sistema educativo estadounidense",
+
+        module1Description:
+            "Introducción a la estructura, organización y expectativas del sistema educativo de Estados Unidos.",
+
+        module2Title:
+            "Seguridad escolar y procedimientos de emergencia",
+
+        module2Description:
+            "Información esencial sobre las expectativas de seguridad escolar y los procedimientos de actuación ante emergencias.",
+
+        module3Title:
+            "Normas del aula y gestión del comportamiento",
+
+        module3Description:
+            "Orientaciones prácticas sobre las rutinas del aula, las expectativas de comportamiento y la gestión de la convivencia.",
+
+        module4Title:
+            "Evaluación y responsabilidades profesionales",
+
+        module4Description:
+            "Introducción a las prácticas de evaluación y a las expectativas profesionales de los centros educativos estadounidenses.",
+
+        module5Title:
+            "Preparación para la primera semana",
+
+        module5Description:
+            "Orientaciones prácticas para ayudar a los docentes a prepararse para sus primeros días en un nuevo centro educativo.",
+
+        toolsTitle:
+            "Herramientas y tecnologías",
+
+        toolsDescription:
+            "Tecnologías utilizadas para desarrollar, publicar y distribuir la experiencia de aprendizaje.",
+
+        tool2:
+            "eLearning interactivo",
+
+        tool3:
+            "Aprendizaje basado en escenarios",
+
+        tool4:
+            "Distribución mediante plataforma web",
+
+        courseTitle:
+            "Explora el curso completo",
+
+        courseDescription1:
+            "Accede a la experiencia interactiva completa y descubre cómo se integraron las estrategias instruccionales, los escenarios y las interacciones digitales en el diseño del curso.",
+
+        courseDescription2:
+            "Las personas que visitan mi portfolio y los profesionales de selección de personal pueden explorar libremente la experiencia de aprendizaje completa.",
+
+        courseButton:
+            "Explorar el curso completo ↗",
+
+        courseNote:
+            "El curso se abrirá en una nueva pestaña del navegador. El contenido interactivo está en inglés.",
+
+        purchaseTitle:
+            "¿Te interesa el curso?",
+
+        purchaseDescription:
+            "Visiting Teacher Success también está disponible como recurso de formación a ritmo propio para docentes internacionales que se preparan para enseñar en Estados Unidos.",
+
+        purchaseButton:
+            "Comprar el curso en Payhip ↗",
+
+        backProjects:
+            "← Volver a todos los proyectos",
+
+        footerText:
+            "© 2026 Monica Gallego | Portfolio de Diseño Instruccional"
+
+    }
+
+};
+
+
+/* LANGUAGE SWITCHING */
+
+function changeLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    const dictionary = translations[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+            element.textContent = dictionary[key];
+        }
+
+    });
+
+    document.documentElement.lang = lang;
+
+    document.title = lang === "es"
+        ? "Visiting Teacher Success | Proyecto de Diseño Instruccional"
+        : "Visiting Teacher Success | Monica Gallego";
+
+    const enButton = document.getElementById("btn-en");
+    const esButton = document.getElementById("btn-es");
+
+    enButton.classList.toggle("active", lang === "en");
+    esButton.classList.toggle("active", lang === "es");
+
+    enButton.setAttribute(
+        "aria-pressed",
+        String(lang === "en")
+    );
+
+    esButton.setAttribute(
+        "aria-pressed",
+        String(lang === "es")
+    );
+
+    try {
+        localStorage.setItem("portfolioLanguage", lang);
+    } catch (error) {
+        // Language switching still works without storage.
+    }
+
+}
+
+
+/* LANGUAGE BUTTON EVENTS */
+
+document.getElementById("btn-en")
+    .addEventListener("click", function() {
+        changeLanguage("en");
+    });
+
+document.getElementById("btn-es")
+    .addEventListener("click", function() {
+        changeLanguage("es");
+    });
+
+
+/* RESTORE SAVED LANGUAGE */
+
+let savedLanguage = "en";
+
+try {
+    savedLanguage =
+        localStorage.getItem("portfolioLanguage") || "en";
+} catch (error) {
+    savedLanguage = "en";
+}
+
+changeLanguage(savedLanguage);
+
+</script>
 
 </body>
 </html>
