@@ -1,709 +1,2025 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Effective Meetings Toolkit | Monica Gallego</title>
 
+<meta name="description"
+content="An interactive performance support toolkit for planning, facilitating, and following up on effective workplace meetings.">
+
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-font-family:Arial, Helvetica, sans-serif;
-background:#f4f7fb;
-color:#333;
-line-height:1.7;
+html {
+    scroll-behavior: smooth;
 }
 
-nav{
-background:#0f172a;
-padding:20px;
-text-align:center;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
 }
 
-nav a{
-color:white;
-text-decoration:none;
-margin:0 20px;
-font-weight:bold;
+/* NAVIGATION */
+
+nav {
+    background: #0f172a;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
-nav a:hover{
-color:#7dd3fc;
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
-.hero{
-background:linear-gradient(135deg,#0f172a,#2563eb,#38bdf8);
-color:white;
-padding:100px 30px;
-text-align:center;
-position:relative;
-overflow:hidden;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color .3s;
 }
 
-.hero::before{
-content:"";
-position:absolute;
-width:300px;
-height:300px;
-background:rgba(255,255,255,.08);
-border-radius:50%;
-top:-100px;
-right:-100px;
+nav a:hover {
+    color: #7dd3fc;
 }
 
-.hero::after{
-content:"";
-position:absolute;
-width:220px;
-height:220px;
-background:rgba(255,255,255,.08);
-border-radius:50%;
-bottom:-80px;
-left:-50px;
+/* LANGUAGE SELECTOR */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.10);
+    padding: 6px;
+    border-radius: 10px;
 }
 
-.hero-content{
-position:relative;
-z-index:2;
-max-width:900px;
-margin:auto;
+.language-switch button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: bold;
+    transition: .3s;
 }
 
-.badge{
-display:inline-block;
-padding:10px 20px;
-background:rgba(255,255,255,.18);
-border-radius:30px;
-font-size:14px;
-font-weight:bold;
-margin-bottom:25px;
+.language-switch button:hover {
+    background: rgba(255,255,255,.15);
 }
 
-.hero h1{
-font-size:58px;
-margin-bottom:15px;
+.language-switch button.active {
+    background: white;
+    color: #2563eb;
 }
 
-.hero p{
-font-size:22px;
+/* HERO */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb,
+        #38bdf8
+    );
+
+    color: white;
+    padding: 100px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.container{
-width:85%;
-max-width:1100px;
-margin:auto;
-padding:60px 0;
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
 }
 
-.card{
-background:white;
-padding:35px;
-border-radius:18px;
-margin-bottom:30px;
-box-shadow:0 6px 18px rgba(0,0,0,.08);
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -50px;
 }
 
-.card h2{
-margin-bottom:20px;
-color:#0f172a;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
 }
 
-.card h3{
-margin-top:20px;
-margin-bottom:10px;
+.badge {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(255,255,255,.18);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 25px;
 }
 
-.notice{
-background:#eef4ff;
-border-left:5px solid #2563eb;
-padding:15px;
-border-radius:6px;
-margin-top:20px;
+.hero h1 {
+    font-size: 58px;
+    margin-bottom: 15px;
 }
+
+.hero p {
+    font-size: 22px;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.card h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+/* JUSTIFIED TEXT */
+
+.card > p,
+.notice {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+.card > p {
+    margin-bottom: 15px;
+}
+
+/* NOTICES */
+
+.notice {
+    background: #eef4ff;
+    border-left: 5px solid #2563eb;
+    padding: 18px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+/* FORM FIELDS */
 
 input,
 textarea,
-select{
-width:100%;
-padding:12px;
-border:1px solid #cbd5e1;
-border-radius:8px;
-margin-top:8px;
-margin-bottom:18px;
-font-family:inherit;
-font-size:15px;
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-bottom: 18px;
+    font-family: inherit;
+    font-size: 15px;
 }
 
-input[type="checkbox"]{
-width:auto;
-margin-right:8px;
-margin-bottom:0;
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
 }
 
-textarea{
-min-height:100px;
-resize:vertical;
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    margin-bottom: 0;
 }
 
-table{
-width:100%;
-border-collapse:collapse;
-margin-top:15px;
+textarea {
+    min-height: 100px;
+    resize: vertical;
 }
 
-th, td{
-border:1px solid #cbd5e1;
-padding:10px;
-vertical-align:top;
+.form-label {
+    display: block;
+    font-weight: bold;
+    color: #334155;
 }
 
-th{
-background:#eff6ff;
+/* TABLES */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 15px;
 }
 
-.button{
-display:inline-block;
-padding:14px 24px;
-background:#2563eb;
-color:white;
-text-decoration:none;
-border-radius:10px;
-font-weight:bold;
-margin-top:15px;
-border:none;
-cursor:pointer;
-font-size:16px;
-font-family:inherit;
+table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.button:hover{
-background:#1d4ed8;
+th,
+td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    vertical-align: top;
+    text-align: left;
 }
 
-.button-secondary{
-background:#0f172a;
+th {
+    background: #eff6ff;
+    color: #0f172a;
 }
 
-.button-secondary:hover{
-background:#1e293b;
+td input,
+td select {
+    min-width: 110px;
+    margin-bottom: 0;
 }
 
-.button-outline{
-background:white;
-color:#0f172a;
-border:2px solid #cbd5e1;
+/* BUTTONS */
+
+.button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
+    text-align: center;
 }
 
-.button-outline:hover{
-background:#f1f5f9;
-border-color:#94a3b8;
+.button:hover {
+    background: #1d4ed8;
 }
 
-.button-group{
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-margin-top:10px;
+.button-secondary {
+    background: #0f172a;
 }
 
-.tool-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
+.button-secondary:hover {
+    background: #1e293b;
 }
 
-.tool-card{
-background:#f8fbff;
-padding:20px;
-border-radius:15px;
-border-top:5px solid #2563eb;
+.button-outline {
+    background: white;
+    color: #0f172a;
+    border: 2px solid #cbd5e1;
 }
 
-.skills{
-display:flex;
-flex-wrap:wrap;
-gap:12px;
+.button-outline:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
 }
 
-.skill{
-background:#2563eb;
-color:white;
-padding:10px 16px;
-border-radius:25px;
-font-size:14px;
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
 }
 
-.checklist label{
-display:block;
-margin-bottom:15px;
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
 }
 
-footer{
-background:#0f172a;
-color:white;
-text-align:center;
-padding:30px;
-margin-top:40px;
+/* TOOL GRID */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%,220px),1fr)
+    );
+    gap: 20px;
 }
 
-@media(max-width:768px){
-
-.hero h1{
-font-size:38px;
+.tool-card {
+    background: #f8fbff;
+    padding: 20px;
+    border-radius: 15px;
+    border-top: 5px solid #2563eb;
 }
 
-.hero p{
-font-size:18px;
+.tool-card ul {
+    padding-left: 22px;
 }
 
+.tool-card li {
+    margin-bottom: 8px;
 }
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    background: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+/* CHECKLIST */
+
+.checklist label {
+    display: block;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+/* BACK BUTTON */
+
+.back-section {
+    text-align: center;
+    padding: 10px 0 35px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+    nav {
+        padding: 15px 10px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: .85rem;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 45px 0;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .button {
+        width: 100%;
+    }
+
+}
+
+/* PRINT */
 
 @media print {
 
-nav,
-.hero,
-.button,
-.button-group,
-footer{
-display:none;
-}
+    nav,
+    .hero,
+    .button,
+    .button-group,
+    .back-section,
+    footer {
+        display: none !important;
+    }
 
-body{
-background:white;
-color:black;
-}
+    body {
+        background: white;
+        color: black;
+    }
 
-.container{
-width:100%;
-max-width:none;
-padding:0;
-}
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
 
-.card{
-box-shadow:none;
-border:1px solid #d1d5db;
-page-break-inside:avoid;
-}
+    .card {
+        box-shadow: none;
+        border: 1px solid #d1d5db;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    input,
+    textarea,
+    select {
+        border: 1px solid #999;
+    }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-<a href="index.html">Home</a>
-<a href="projects.html">Projects</a>
+
+    <div class="nav-links">
+
+        <a href="index.html" data-i18n="navHome">
+            Home
+        </a>
+
+        <a href="projects.html" data-i18n="navProjects">
+            Projects
+        </a>
+
+        <a href="index.html#about" data-i18n="navAbout">
+            About Me
+        </a>
+
+        <a href="index.html#contact" data-i18n="navContact">
+            Contact
+        </a>
+
+    </div>
+
+    <div class="language-switch"
+         role="group"
+         aria-label="Select language">
+
+        <button
+            type="button"
+            id="btn-en"
+            class="active"
+            aria-pressed="true">
+            EN
+        </button>
+
+        <button
+            type="button"
+            id="btn-es"
+            aria-pressed="false">
+            ES
+        </button>
+
+    </div>
+
 </nav>
+
+
+<!-- HERO -->
 
 <section class="hero">
 
-<div class="hero-content">
+    <div class="hero-content">
 
-<div class="badge">
-PERFORMANCE SUPPORT RESOURCE
-</div>
+        <div class="badge" data-i18n="heroBadge">
+            PERFORMANCE SUPPORT RESOURCE
+        </div>
 
-<h1>Effective Meetings Toolkit</h1>
+        <h1>Effective Meetings Toolkit</h1>
 
-<p>
-Performance support resources designed to improve workplace meeting planning, facilitation, accountability, and follow-up.
-</p>
+        <p data-i18n="heroDescription">
+            Performance support resources designed
+            to improve workplace meeting planning,
+            facilitation, accountability, and follow-up.
+        </p>
 
-</div>
+    </div>
 
 </section>
 
-<div class="container">
+
+<main class="container">
+
+
+<!-- TOOLKIT OVERVIEW -->
 
 <div class="card">
 
-<h2>Toolkit Overview</h2>
+    <h2 data-i18n="overviewTitle">
+        Toolkit Overview
+    </h2>
 
-<p>
-This toolkit was created to support the learning experience <strong>Leading Effective Meetings: From Agenda to Action</strong>.
-</p>
+    <p data-i18n="overview1">
+        This toolkit was created to support
+        the learning experience
+        Leading Effective Meetings:
+        From Agenda to Action.
+    </p>
 
-<p>
-The resources below help learners apply meeting-planning and facilitation skills directly in workplace settings before, during, and after meetings.
-</p>
+    <p data-i18n="overview2">
+        The resources below help learners apply
+        meeting-planning and facilitation skills
+        directly in workplace settings before,
+        during, and after meetings.
+    </p>
 
-<div class="notice">
+    <div class="notice" data-i18n="performanceFocus">
+        Performance Support Focus:
+        These resources are designed to reinforce
+        learning transfer and support real-world
+        performance after training.
+    </div>
 
-<strong>Performance Support Focus:</strong>
-These resources are designed to reinforce learning transfer and support real-world performance after training.
+    <div class="button-group">
+
+        <a class="button"
+           href="Effective%20Meetings%20Toolkit.pdf"
+           download="Effective Meetings Toolkit.pdf"
+           data-i18n="downloadPDF">
+
+            📥 Download PDF Toolkit
+
+        </a>
+
+        <button
+            type="button"
+            class="button button-secondary"
+            id="printButton"
+            data-i18n="printPage">
+
+            🖨 Print Page
+
+        </button>
+
+        <button
+            type="button"
+            class="button button-outline"
+            id="clearButton"
+            data-i18n="clearForm">
+
+            🔄 Clear Form
+
+        </button>
+
+    </div>
+
+    <div class="notice" data-i18n="downloadNotice">
+        Download Option:
+        Download the ready-to-use PDF toolkit
+        or fill out the interactive sections
+        on this page and print them for reference
+        during workplace meetings.
+    </div>
 
 </div>
 
-<div class="button-group">
 
-<a class="button"
-href="Effective%20Meetings%20Toolkit.pdf"
-download="Effective Meetings Toolkit.pdf">
-📥 Download PDF Toolkit
-</a>
-
-<a class="button button-secondary"
-href="#"
-onclick="window.print(); return false;">
-🖨 Print Page
-</a>
-
-<button type="button"
-class="button button-outline"
-onclick="clearToolkitForm()">
-🔄 Clear Form
-</button>
-
-</div>
-
-<div class="notice">
-
-<strong>Download Option:</strong>
-Download the ready-to-use PDF toolkit or fill out the interactive sections on this page and print them for reference during workplace meetings.
-
-</div>
-
-</div>
+<!-- HOW TO USE -->
 
 <div class="card">
 
-<h2>How to Use This Toolkit</h2>
+    <h2 data-i18n="howTitle">
+        How to Use This Toolkit
+    </h2>
 
-<p>
-These resources are intended to support performance before, during, and after workplace meetings.
-</p>
+    <p data-i18n="howDescription">
+        These resources are intended to support
+        performance before, during, and after
+        workplace meetings.
+    </p>
 
-<ul>
+    <ul>
 
-<li><strong>Before the Meeting:</strong> Complete the Meeting Planning Worksheet and Agenda Builder.</li>
+        <li data-i18n="howBefore">
+            Before the Meeting:
+            Complete the Meeting Planning Worksheet
+            and Agenda Builder.
+        </li>
 
-<li><strong>During the Meeting:</strong> Use the Roles Guide and Agenda Builder to keep discussions organized and productive.</li>
+        <li data-i18n="howDuring">
+            During the Meeting:
+            Use the Roles Guide and Agenda Builder
+            to keep discussions organized and productive.
+        </li>
 
-<li><strong>After the Meeting:</strong> Track responsibilities using the Action Item Tracker and review the Post‑Meeting Checklist.</li>
+        <li data-i18n="howAfter">
+            After the Meeting:
+            Track responsibilities using the Action
+            Item Tracker and review the
+            Post-Meeting Checklist.
+        </li>
 
-</ul>
+    </ul>
 
-<div class="notice">
-
-<strong>Workplace Application:</strong>
-These tools support authentic workplace performance and can be used independently of the learning module as on-the-job job aids.
+    <div class="notice" data-i18n="workplaceApplication">
+        Workplace Application:
+        These tools support authentic workplace
+        performance and can be used independently
+        of the learning module as on-the-job job aids.
+    </div>
 
 </div>
 
-</div>
+
+<!-- MEETING PLANNING WORKSHEET -->
 
 <div class="card">
 
-<h2>Meeting Planning Worksheet</h2>
+    <h2 data-i18n="worksheetTitle">
+        Meeting Planning Worksheet
+    </h2>
 
-<label>Meeting Title</label>
-<input type="text">
+    <label class="form-label"
+           for="meetingTitle"
+           data-i18n="meetingTitleLabel">
+        Meeting Title
+    </label>
 
-<label>Meeting Purpose</label>
-<textarea></textarea>
+    <input type="text" id="meetingTitle">
 
-<label>Desired Outcome</label>
-<textarea></textarea>
+    <label class="form-label"
+           for="meetingPurpose"
+           data-i18n="meetingPurposeLabel">
+        Meeting Purpose
+    </label>
 
-<label>Participants</label>
-<textarea></textarea>
+    <textarea id="meetingPurpose"></textarea>
 
-<label>Success Criteria</label>
-<textarea></textarea>
+    <label class="form-label"
+           for="desiredOutcome"
+           data-i18n="desiredOutcomeLabel">
+        Desired Outcome
+    </label>
+
+    <textarea id="desiredOutcome"></textarea>
+
+    <label class="form-label"
+           for="participants"
+           data-i18n="participantsLabel">
+        Participants
+    </label>
+
+    <textarea id="participants"></textarea>
+
+    <label class="form-label"
+           for="successCriteria"
+           data-i18n="successCriteriaLabel">
+        Success Criteria
+    </label>
+
+    <textarea id="successCriteria"></textarea>
 
 </div>
+
+
+<!-- EXAMPLE SCENARIO -->
 
 <div class="card">
 
-<h2>Example Scenario</h2>
+    <h2 data-i18n="scenarioTitle">
+        Example Scenario
+    </h2>
 
-<div class="notice">
+    <div class="notice" data-i18n="scenarioDescription">
+        Scenario:
+        A Learning and Development team needs
+        to prioritize professional development
+        initiatives for the upcoming quarter.
+    </div>
 
-<strong>Scenario:</strong>
-A Learning and Development team needs to prioritize professional development initiatives for the upcoming quarter.
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th data-i18n="exampleElement">
+                        Meeting Element
+                    </th>
+
+                    <th data-i18n="exampleHeader">
+                        Example
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td data-i18n="purposeShort">
+                        Purpose
+                    </td>
+
+                    <td data-i18n="examplePurpose">
+                        Review training needs and approve
+                        professional development priorities.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-i18n="outcomeShort">
+                        Desired Outcome
+                    </td>
+
+                    <td data-i18n="exampleOutcome">
+                        Finalize three training initiatives
+                        for implementation.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-i18n="participantsShort">
+                        Participants
+                    </td>
+
+                    <td data-i18n="exampleParticipants">
+                        L&D Manager, HR Director,
+                        Training Specialist.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-i18n="criteriaShort">
+                        Success Criteria
+                    </td>
+
+                    <td data-i18n="exampleCriteria">
+                        Agreement on priorities and
+                        assignment of next steps.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
 
-<table>
 
-<tr>
-<th>Meeting Element</th>
-<th>Example</th>
-</tr>
-
-<tr>
-<td>Purpose</td>
-<td>Review training needs and approve professional development priorities.</td>
-</tr>
-
-<tr>
-<td>Desired Outcome</td>
-<td>Finalize three training initiatives for implementation.</td>
-</tr>
-
-<tr>
-<td>Participants</td>
-<td>L&D Manager, HR Director, Training Specialist.</td>
-</tr>
-
-<tr>
-<td>Success Criteria</td>
-<td>Agreement on priorities and assignment of next steps.</td>
-</tr>
-
-</table>
-
-</div>
+<!-- AGENDA BUILDER -->
 
 <div class="card">
 
-<h2>Agenda Builder</h2>
+    <h2 data-i18n="agendaTitle">
+        Agenda Builder
+    </h2>
 
-<table>
+    <div class="table-wrapper">
 
-<tr>
-<th>Time</th>
-<th>Topic</th>
-<th>Owner</th>
-</tr>
+        <table>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="text"></td>
-</tr>
+            <thead>
+                <tr>
+                    <th data-i18n="agendaTime">Time</th>
+                    <th data-i18n="agendaTopic">Topic</th>
+                    <th data-i18n="agendaOwner">Owner</th>
+                </tr>
+            </thead>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="text"></td>
-</tr>
+            <tbody>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="text"></td>
-</tr>
+                <tr>
+                    <td><input type="text" aria-label="Time 1"></td>
+                    <td><input type="text" aria-label="Topic 1"></td>
+                    <td><input type="text" aria-label="Owner 1"></td>
+                </tr>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="text"></td>
-</tr>
+                <tr>
+                    <td><input type="text" aria-label="Time 2"></td>
+                    <td><input type="text" aria-label="Topic 2"></td>
+                    <td><input type="text" aria-label="Owner 2"></td>
+                </tr>
 
-</table>
+                <tr>
+                    <td><input type="text" aria-label="Time 3"></td>
+                    <td><input type="text" aria-label="Topic 3"></td>
+                    <td><input type="text" aria-label="Owner 3"></td>
+                </tr>
+
+                <tr>
+                    <td><input type="text" aria-label="Time 4"></td>
+                    <td><input type="text" aria-label="Topic 4"></td>
+                    <td><input type="text" aria-label="Owner 4"></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
+
+
+<!-- MEETING ROLES -->
 
 <div class="card">
 
-<h2>Meeting Roles Guide</h2>
+    <h2 data-i18n="rolesTitle">
+        Meeting Roles Guide
+    </h2>
 
-<div class="tool-grid">
+    <div class="tool-grid">
 
-<div class="tool-card">
-<h3>Facilitator</h3>
-<ul>
-<li>Sets objectives</li>
-<li>Guides discussion</li>
-<li>Encourages participation</li>
-<li>Supports decision making</li>
-</ul>
+        <div class="tool-card">
+
+            <h3 data-i18n="facilitatorTitle">
+                Facilitator
+            </h3>
+
+            <ul>
+                <li data-i18n="facilitator1">Sets objectives</li>
+                <li data-i18n="facilitator2">Guides discussion</li>
+                <li data-i18n="facilitator3">Encourages participation</li>
+                <li data-i18n="facilitator4">Supports decision making</li>
+            </ul>
+
+        </div>
+
+        <div class="tool-card">
+
+            <h3 data-i18n="roleParticipantsTitle">
+                Participants
+            </h3>
+
+            <ul>
+                <li data-i18n="participant1">Contribute ideas</li>
+                <li data-i18n="participant2">Ask questions</li>
+                <li data-i18n="participant3">Provide feedback</li>
+                <li data-i18n="participant4">Complete action items</li>
+            </ul>
+
+        </div>
+
+        <div class="tool-card">
+
+            <h3 data-i18n="noteTakerTitle">
+                Note Taker
+            </h3>
+
+            <ul>
+                <li data-i18n="note1">Records decisions</li>
+                <li data-i18n="note2">Documents actions</li>
+                <li data-i18n="note3">Tracks outcomes</li>
+            </ul>
+
+        </div>
+
+        <div class="tool-card">
+
+            <h3 data-i18n="timekeeperTitle">
+                Timekeeper
+            </h3>
+
+            <ul>
+                <li data-i18n="time1">Monitors time</li>
+                <li data-i18n="time2">Helps maintain focus</li>
+                <li data-i18n="time3">Supports agenda completion</li>
+            </ul>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div class="tool-card">
-<h3>Participants</h3>
-<ul>
-<li>Contribute ideas</li>
-<li>Ask questions</li>
-<li>Provide feedback</li>
-<li>Complete action items</li>
-</ul>
-</div>
 
-<div class="tool-card">
-<h3>Note Taker</h3>
-<ul>
-<li>Records decisions</li>
-<li>Documents actions</li>
-<li>Tracks outcomes</li>
-</ul>
-</div>
-
-<div class="tool-card">
-<h3>Timekeeper</h3>
-<ul>
-<li>Monitors time</li>
-<li>Helps maintain focus</li>
-<li>Supports agenda completion</li>
-</ul>
-</div>
-
-</div>
-
-</div>
+<!-- ACTION ITEM TRACKER -->
 
 <div class="card">
 
-<h2>Action Item Tracker</h2>
+    <h2 data-i18n="trackerTitle">
+        Action Item Tracker
+    </h2>
 
-<table>
+    <div class="table-wrapper">
 
-<tr>
-<th>Action Item</th>
-<th>Owner</th>
-<th>Due Date</th>
-<th>Status</th>
-</tr>
+        <table>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="date"></td>
-<td>
-<select>
-<option>Not Started</option>
-<option>In Progress</option>
-<option>Completed</option>
-</select>
-</td>
-</tr>
+            <thead>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="date"></td>
-<td>
-<select>
-<option>Not Started</option>
-<option>In Progress</option>
-<option>Completed</option>
-</select>
-</td>
-</tr>
+                <tr>
+                    <th data-i18n="trackerAction">
+                        Action Item
+                    </th>
 
-<tr>
-<td><input type="text"></td>
-<td><input type="text"></td>
-<td><input type="date"></td>
-<td>
-<select>
-<option>Not Started</option>
-<option>In Progress</option>
-<option>Completed</option>
-</select>
-</td>
-</tr>
+                    <th data-i18n="trackerOwner">
+                        Owner
+                    </th>
 
-</table>
+                    <th data-i18n="trackerDate">
+                        Due Date
+                    </th>
+
+                    <th data-i18n="trackerStatus">
+                        Status
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        <input type="text"
+                               aria-label="Action item 1">
+                    </td>
+
+                    <td>
+                        <input type="text"
+                               aria-label="Action owner 1">
+                    </td>
+
+                    <td>
+                        <input type="date"
+                               aria-label="Due date 1">
+                    </td>
+
+                    <td>
+                        <select aria-label="Status 1">
+                            <option value="not-started"
+                                    data-i18n="statusNotStarted">
+                                Not Started
+                            </option>
+
+                            <option value="in-progress"
+                                    data-i18n="statusInProgress">
+                                In Progress
+                            </option>
+
+                            <option value="completed"
+                                    data-i18n="statusCompleted">
+                                Completed
+                            </option>
+                        </select>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+                        <input type="text"
+                               aria-label="Action item 2">
+                    </td>
+
+                    <td>
+                        <input type="text"
+                               aria-label="Action owner 2">
+                    </td>
+
+                    <td>
+                        <input type="date"
+                               aria-label="Due date 2">
+                    </td>
+
+                    <td>
+                        <select aria-label="Status 2">
+                            <option value="not-started"
+                                    data-i18n="statusNotStarted">
+                                Not Started
+                            </option>
+
+                            <option value="in-progress"
+                                    data-i18n="statusInProgress">
+                                In Progress
+                            </option>
+
+                            <option value="completed"
+                                    data-i18n="statusCompleted">
+                                Completed
+                            </option>
+                        </select>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+                        <input type="text"
+                               aria-label="Action item 3">
+                    </td>
+
+                    <td>
+                        <input type="text"
+                               aria-label="Action owner 3">
+                    </td>
+
+                    <td>
+                        <input type="date"
+                               aria-label="Due date 3">
+                    </td>
+
+                    <td>
+                        <select aria-label="Status 3">
+                            <option value="not-started"
+                                    data-i18n="statusNotStarted">
+                                Not Started
+                            </option>
+
+                            <option value="in-progress"
+                                    data-i18n="statusInProgress">
+                                In Progress
+                            </option>
+
+                            <option value="completed"
+                                    data-i18n="statusCompleted">
+                                Completed
+                            </option>
+                        </select>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 </div>
+
+
+<!-- POST-MEETING CHECKLIST -->
 
 <div class="card">
 
-<h2>Post-Meeting Checklist</h2>
+    <h2 data-i18n="checklistTitle">
+        Post-Meeting Checklist
+    </h2>
 
-<div class="checklist">
+    <div class="checklist">
 
-<label><input type="checkbox"> Meeting objectives achieved</label>
+        <label>
+            <input type="checkbox">
+            <span data-i18n="check1">
+                Meeting objectives achieved
+            </span>
+        </label>
 
-<label><input type="checkbox"> Decisions documented</label>
+        <label>
+            <input type="checkbox">
+            <span data-i18n="check2">
+                Decisions documented
+            </span>
+        </label>
 
-<label><input type="checkbox"> Action items assigned</label>
+        <label>
+            <input type="checkbox">
+            <span data-i18n="check3">
+                Action items assigned
+            </span>
+        </label>
 
-<label><input type="checkbox"> Due dates established</label>
+        <label>
+            <input type="checkbox">
+            <span data-i18n="check4">
+                Due dates established
+            </span>
+        </label>
 
-<label><input type="checkbox"> Follow-up communication sent</label>
+        <label>
+            <input type="checkbox">
+            <span data-i18n="check5">
+                Follow-up communication sent
+            </span>
+        </label>
 
-<label><input type="checkbox"> Next meeting scheduled</label>
+        <label>
+            <input type="checkbox">
+            <span data-i18n="check6">
+                Next meeting scheduled
+            </span>
+        </label>
+
+    </div>
 
 </div>
 
-</div>
+
+<!-- INSTRUCTIONAL DESIGN RATIONALE -->
 
 <div class="card">
 
-<h2>Instructional Design Rationale</h2>
+    <h2 data-i18n="rationaleTitle">
+        Instructional Design Rationale
+    </h2>
 
-<p>
-The Effective Meetings Toolkit was created to support learning transfer beyond formal training. Workplace learning research suggests that learners are more likely to apply newly acquired skills when performance support resources are available at the point of need.
-</p>
+    <p data-i18n="rationale1">
+        The Effective Meetings Toolkit was created
+        to support learning transfer beyond formal
+        training. Workplace learning research suggests
+        that learners are more likely to apply newly
+        acquired skills when performance support
+        resources are available at the point of need.
+    </p>
 
-<p>
-Each component of the toolkit aligns with concepts introduced in the Leading Effective Meetings learning experience and provides structured support for planning, facilitation, accountability, decision-making, and follow-up.
-</p>
+    <p data-i18n="rationale2">
+        Each component of the toolkit aligns with
+        concepts introduced in the Leading Effective
+        Meetings learning experience and provides
+        structured support for planning, facilitation,
+        accountability, decision-making, and follow-up.
+    </p>
 
-<div class="notice">
-
-<strong>Instructional Design Strategy:</strong>
-The toolkit was developed as a collection of job aids that reduce cognitive load and provide just-in-time support during authentic workplace tasks.
+    <div class="notice" data-i18n="rationaleNotice">
+        Instructional Design Strategy:
+        The toolkit was developed as a collection
+        of job aids that reduce cognitive load
+        and provide just-in-time support during
+        authentic workplace tasks.
+    </div>
 
 </div>
 
-</div>
+
+<!-- COMPETENCIES -->
 
 <div class="card">
 
-<h2>Instructional Design Competencies Demonstrated</h2>
+    <h2 data-i18n="skillsTitle">
+        Instructional Design Competencies Demonstrated
+    </h2>
 
-<div class="skills">
+    <div class="skills">
 
-<div class="skill">Performance Support Design</div>
-<div class="skill">Learning Transfer</div>
-<div class="skill">Workplace Learning</div>
-<div class="skill">Job Aid Development</div>
-<div class="skill">Adult Learning</div>
-<div class="skill">Instructional Design</div>
-<div class="skill">Performance Improvement</div>
-<div class="skill">Workplace Performance</div>
+        <div class="skill" data-i18n="skill1">
+            Performance Support Design
+        </div>
+
+        <div class="skill" data-i18n="skill2">
+            Learning Transfer
+        </div>
+
+        <div class="skill" data-i18n="skill3">
+            Workplace Learning
+        </div>
+
+        <div class="skill" data-i18n="skill4">
+            Job Aid Development
+        </div>
+
+        <div class="skill" data-i18n="skill5">
+            Adult Learning
+        </div>
+
+        <div class="skill" data-i18n="skill6">
+            Instructional Design
+        </div>
+
+        <div class="skill" data-i18n="skill7">
+            Performance Improvement
+        </div>
+
+        <div class="skill" data-i18n="skill8">
+            Workplace Performance
+        </div>
+
+    </div>
 
 </div>
 
-</div>
+
+<!-- RELATED PROJECT -->
 
 <div class="card">
 
-<h2>Related Project</h2>
+    <h2 data-i18n="relatedTitle">
+        Related Project
+    </h2>
 
-<p>
-This toolkit was created as a companion resource for the learning experience <strong>Leading Effective Meetings: From Agenda to Action</strong>.
-</p>
+    <p data-i18n="relatedDescription">
+        This toolkit was created as a companion
+        resource for the learning experience
+        Leading Effective Meetings:
+        From Agenda to Action.
+    </p>
 
-<a class="button" href="leading-effective-meetings.html">
-View Related Project
-</a>
+    <a class="button"
+       href="leading-effective-meetings.html"
+       data-i18n="relatedButton">
+
+        View Related Project
+
+    </a>
 
 </div>
 
+
+<!-- BACK TO PROJECTS -->
+
+<div class="back-section">
+
+    <a class="button"
+       href="projects.html"
+       data-i18n="backProjects">
+
+        Back to All Projects
+
+    </a>
+
 </div>
+
+
+</main>
+
+
+<!-- FOOTER -->
 
 <footer>
-Monica Gallego | Learning Design Portfolio
+
+    <p data-i18n="footerText">
+        Monica Gallego | Learning Design Portfolio
+    </p>
+
 </footer>
 
+
+<!-- TRANSLATIONS AND INTERACTIONS -->
+
 <script>
-function clearToolkitForm() {
-  if (confirm("Are you sure you want to clear all fields in the toolkit?")) {
-    document.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach(field => {
-      field.value = "";
+
+const translations = {
+
+    en: {
+
+        navHome: "Home",
+        navProjects: "Projects",
+        navAbout: "About Me",
+        navContact: "Contact",
+
+        heroBadge:
+            "PERFORMANCE SUPPORT RESOURCE",
+
+        heroDescription:
+            "Performance support resources designed to improve workplace meeting planning, facilitation, accountability, and follow-up.",
+
+        overviewTitle:
+            "Toolkit Overview",
+
+        overview1:
+            "This toolkit was created to support the learning experience Leading Effective Meetings: From Agenda to Action.",
+
+        overview2:
+            "The resources below help learners apply meeting-planning and facilitation skills directly in workplace settings before, during, and after meetings.",
+
+        performanceFocus:
+            "Performance Support Focus: These resources are designed to reinforce learning transfer and support real-world performance after training.",
+
+        downloadPDF:
+            "📥 Download PDF Toolkit",
+
+        printPage:
+            "🖨 Print Page",
+
+        clearForm:
+            "🔄 Clear Form",
+
+        downloadNotice:
+            "Download Option: Download the ready-to-use PDF toolkit or fill out the interactive sections on this page and print them for reference during workplace meetings.",
+
+        howTitle:
+            "How to Use This Toolkit",
+
+        howDescription:
+            "These resources are intended to support performance before, during, and after workplace meetings.",
+
+        howBefore:
+            "Before the Meeting: Complete the Meeting Planning Worksheet and Agenda Builder.",
+
+        howDuring:
+            "During the Meeting: Use the Roles Guide and Agenda Builder to keep discussions organized and productive.",
+
+        howAfter:
+            "After the Meeting: Track responsibilities using the Action Item Tracker and review the Post-Meeting Checklist.",
+
+        workplaceApplication:
+            "Workplace Application: These tools support authentic workplace performance and can be used independently of the learning module as on-the-job job aids.",
+
+        worksheetTitle:
+            "Meeting Planning Worksheet",
+
+        meetingTitleLabel:
+            "Meeting Title",
+
+        meetingPurposeLabel:
+            "Meeting Purpose",
+
+        desiredOutcomeLabel:
+            "Desired Outcome",
+
+        participantsLabel:
+            "Participants",
+
+        successCriteriaLabel:
+            "Success Criteria",
+
+        scenarioTitle:
+            "Example Scenario",
+
+        scenarioDescription:
+            "Scenario: A Learning and Development team needs to prioritize professional development initiatives for the upcoming quarter.",
+
+        exampleElement:
+            "Meeting Element",
+
+        exampleHeader:
+            "Example",
+
+        purposeShort:
+            "Purpose",
+
+        examplePurpose:
+            "Review training needs and approve professional development priorities.",
+
+        outcomeShort:
+            "Desired Outcome",
+
+        exampleOutcome:
+            "Finalize three training initiatives for implementation.",
+
+        participantsShort:
+            "Participants",
+
+        exampleParticipants:
+            "L&D Manager, HR Director, Training Specialist.",
+
+        criteriaShort:
+            "Success Criteria",
+
+        exampleCriteria:
+            "Agreement on priorities and assignment of next steps.",
+
+        agendaTitle:
+            "Agenda Builder",
+
+        agendaTime:
+            "Time",
+
+        agendaTopic:
+            "Topic",
+
+        agendaOwner:
+            "Owner",
+
+        rolesTitle:
+            "Meeting Roles Guide",
+
+        facilitatorTitle:
+            "Facilitator",
+
+        facilitator1:
+            "Sets objectives",
+
+        facilitator2:
+            "Guides discussion",
+
+        facilitator3:
+            "Encourages participation",
+
+        facilitator4:
+            "Supports decision making",
+
+        roleParticipantsTitle:
+            "Participants",
+
+        participant1:
+            "Contribute ideas",
+
+        participant2:
+            "Ask questions",
+
+        participant3:
+            "Provide feedback",
+
+        participant4:
+            "Complete action items",
+
+        noteTakerTitle:
+            "Note Taker",
+
+        note1:
+            "Records decisions",
+
+        note2:
+            "Documents actions",
+
+        note3:
+            "Tracks outcomes",
+
+        timekeeperTitle:
+            "Timekeeper",
+
+        time1:
+            "Monitors time",
+
+        time2:
+            "Helps maintain focus",
+
+        time3:
+            "Supports agenda completion",
+
+        trackerTitle:
+            "Action Item Tracker",
+
+        trackerAction:
+            "Action Item",
+
+        trackerOwner:
+            "Owner",
+
+        trackerDate:
+            "Due Date",
+
+        trackerStatus:
+            "Status",
+
+        statusNotStarted:
+            "Not Started",
+
+        statusInProgress:
+            "In Progress",
+
+        statusCompleted:
+            "Completed",
+
+        checklistTitle:
+            "Post-Meeting Checklist",
+
+        check1:
+            "Meeting objectives achieved",
+
+        check2:
+            "Decisions documented",
+
+        check3:
+            "Action items assigned",
+
+        check4:
+            "Due dates established",
+
+        check5:
+            "Follow-up communication sent",
+
+        check6:
+            "Next meeting scheduled",
+
+        rationaleTitle:
+            "Instructional Design Rationale",
+
+        rationale1:
+            "The Effective Meetings Toolkit was created to support learning transfer beyond formal training. Workplace learning research suggests that learners are more likely to apply newly acquired skills when performance support resources are available at the point of need.",
+
+        rationale2:
+            "Each component of the toolkit aligns with concepts introduced in the Leading Effective Meetings learning experience and provides structured support for planning, facilitation, accountability, decision-making, and follow-up.",
+
+        rationaleNotice:
+            "Instructional Design Strategy: The toolkit was developed as a collection of job aids that reduce cognitive load and provide just-in-time support during authentic workplace tasks.",
+
+        skillsTitle:
+            "Instructional Design Competencies Demonstrated",
+
+        skill1:
+            "Performance Support Design",
+
+        skill2:
+            "Learning Transfer",
+
+        skill3:
+            "Workplace Learning",
+
+        skill4:
+            "Job Aid Development",
+
+        skill5:
+            "Adult Learning",
+
+        skill6:
+            "Instructional Design",
+
+        skill7:
+            "Performance Improvement",
+
+        skill8:
+            "Workplace Performance",
+
+        relatedTitle:
+            "Related Project",
+
+        relatedDescription:
+            "This toolkit was created as a companion resource for the learning experience Leading Effective Meetings: From Agenda to Action.",
+
+        relatedButton:
+            "View Related Project",
+
+        backProjects:
+            "Back to All Projects",
+
+        footerText:
+            "Monica Gallego | Learning Design Portfolio",
+
+        clearConfirm:
+            "Are you sure you want to clear all fields in the toolkit?"
+
+    },
+
+
+    es: {
+
+        navHome:
+            "Inicio",
+
+        navProjects:
+            "Proyectos",
+
+        navAbout:
+            "Sobre mí",
+
+        navContact:
+            "Contacto",
+
+        heroBadge:
+            "RECURSO DE APOYO AL DESEMPEÑO",
+
+        heroDescription:
+            "Recursos de apoyo al desempeño diseñados para mejorar la planificación, facilitación, asignación de responsabilidades y seguimiento de las reuniones de trabajo.",
+
+        overviewTitle:
+            "Descripción del toolkit",
+
+        overview1:
+            "Este conjunto de herramientas se creó como recurso complementario de la experiencia de aprendizaje Leading Effective Meetings: From Agenda to Action.",
+
+        overview2:
+            "Los recursos permiten aplicar directamente las habilidades de planificación y facilitación de reuniones en entornos profesionales, antes, durante y después de cada reunión.",
+
+        performanceFocus:
+            "Enfoque de apoyo al desempeño: Estos recursos están diseñados para reforzar la transferencia del aprendizaje y facilitar su aplicación práctica en el entorno laboral después de la formación.",
+
+        downloadPDF:
+            "📥 Descargar toolkit en PDF",
+
+        printPage:
+            "🖨 Imprimir página",
+
+        clearForm:
+            "🔄 Borrar formulario",
+
+        downloadNotice:
+            "Opciones de uso: Puedes descargar el toolkit en PDF o completar las secciones interactivas de esta página e imprimirlas para utilizarlas como referencia durante las reuniones de trabajo.",
+
+        howTitle:
+            "Cómo utilizar este toolkit",
+
+        howDescription:
+            "Estos recursos están diseñados para apoyar el desempeño profesional antes, durante y después de las reuniones de trabajo.",
+
+        howBefore:
+            "Antes de la reunión: Completa la ficha de planificación y el organizador de la agenda.",
+
+        howDuring:
+            "Durante la reunión: Utiliza la guía de roles y la agenda para mantener las conversaciones organizadas y productivas.",
+
+        howAfter:
+            "Después de la reunión: Realiza el seguimiento de las responsabilidades mediante el registro de acciones y revisa la lista de comprobación posterior.",
+
+        workplaceApplication:
+            "Aplicación en el entorno laboral: Estas herramientas apoyan el desempeño en situaciones profesionales reales y pueden utilizarse de manera independiente como recursos de consulta durante el trabajo.",
+
+        worksheetTitle:
+            "Ficha de planificación de reuniones",
+
+        meetingTitleLabel:
+            "Título de la reunión",
+
+        meetingPurposeLabel:
+            "Propósito de la reunión",
+
+        desiredOutcomeLabel:
+            "Resultado esperado",
+
+        participantsLabel:
+            "Participantes",
+
+        successCriteriaLabel:
+            "Criterios de éxito",
+
+        scenarioTitle:
+            "Ejemplo práctico",
+
+        scenarioDescription:
+            "Situación: Un equipo de Formación y Desarrollo necesita establecer las prioridades de formación profesional para el próximo trimestre.",
+
+        exampleElement:
+            "Elemento de la reunión",
+
+        exampleHeader:
+            "Ejemplo",
+
+        purposeShort:
+            "Propósito",
+
+        examplePurpose:
+            "Revisar las necesidades formativas y aprobar las prioridades de desarrollo profesional.",
+
+        outcomeShort:
+            "Resultado esperado",
+
+        exampleOutcome:
+            "Seleccionar tres iniciativas formativas para su implementación.",
+
+        participantsShort:
+            "Participantes",
+
+        exampleParticipants:
+            "Responsable de Formación y Desarrollo, director de Recursos Humanos y especialista en formación.",
+
+        criteriaShort:
+            "Criterios de éxito",
+
+        exampleCriteria:
+            "Alcanzar un acuerdo sobre las prioridades y asignar las siguientes acciones.",
+
+        agendaTitle:
+            "Organizador de la agenda",
+
+        agendaTime:
+            "Tiempo",
+
+        agendaTopic:
+            "Tema",
+
+        agendaOwner:
+            "Responsable",
+
+        rolesTitle:
+            "Guía de roles en las reuniones",
+
+        facilitatorTitle:
+            "Facilitador",
+
+        facilitator1:
+            "Establece los objetivos",
+
+        facilitator2:
+            "Guía la conversación",
+
+        facilitator3:
+            "Fomenta la participación",
+
+        facilitator4:
+            "Facilita la toma de decisiones",
+
+        roleParticipantsTitle:
+            "Participantes",
+
+        participant1:
+            "Aportan ideas",
+
+        participant2:
+            "Formulan preguntas",
+
+        participant3:
+            "Proporcionan retroalimentación",
+
+        participant4:
+            "Realizan las tareas asignadas",
+
+        noteTakerTitle:
+            "Responsable de tomar notas",
+
+        note1:
+            "Registra las decisiones",
+
+        note2:
+            "Documenta las acciones acordadas",
+
+        note3:
+            "Realiza el seguimiento de los resultados",
+
+        timekeeperTitle:
+            "Responsable del tiempo",
+
+        time1:
+            "Controla los tiempos",
+
+        time2:
+            "Ayuda a mantener el enfoque",
+
+        time3:
+            "Favorece el cumplimiento de la agenda",
+
+        trackerTitle:
+            "Registro de seguimiento de acciones",
+
+        trackerAction:
+            "Acción pendiente",
+
+        trackerOwner:
+            "Responsable",
+
+        trackerDate:
+            "Fecha límite",
+
+        trackerStatus:
+            "Estado",
+
+        statusNotStarted:
+            "Sin empezar",
+
+        statusInProgress:
+            "En curso",
+
+        statusCompleted:
+            "Completado",
+
+        checklistTitle:
+            "Lista de comprobación posterior a la reunión",
+
+        check1:
+            "Se han alcanzado los objetivos de la reunión",
+
+        check2:
+            "Se han documentado las decisiones",
+
+        check3:
+            "Se han asignado las acciones pendientes",
+
+        check4:
+            "Se han establecido fechas límite",
+
+        check5:
+            "Se ha enviado la comunicación de seguimiento",
+
+        check6:
+            "Se ha programado la próxima reunión",
+
+        rationaleTitle:
+            "Justificación del diseño instruccional",
+
+        rationale1:
+            "Effective Meetings Toolkit se creó para favorecer la transferencia del aprendizaje más allá de la formación formal. La investigación sobre aprendizaje en el entorno laboral sugiere que las personas tienen más probabilidades de aplicar las habilidades adquiridas cuando disponen de recursos de apoyo al desempeño en el momento en que los necesitan.",
+
+        rationale2:
+            "Cada componente del toolkit está relacionado con los conceptos introducidos en Leading Effective Meetings y proporciona apoyo estructurado para la planificación, facilitación, asignación de responsabilidades, toma de decisiones y seguimiento de las reuniones.",
+
+        rationaleNotice:
+            "Estrategia de diseño instruccional: El toolkit se desarrolló como una colección de recursos de apoyo al desempeño que reducen la carga cognitiva y proporcionan ayuda justo a tiempo durante tareas profesionales reales.",
+
+        skillsTitle:
+            "Competencias de diseño instruccional demostradas",
+
+        skill1:
+            "Diseño de recursos de apoyo al desempeño",
+
+        skill2:
+            "Transferencia del aprendizaje",
+
+        skill3:
+            "Aprendizaje en el entorno laboral",
+
+        skill4:
+            "Desarrollo de herramientas de apoyo",
+
+        skill5:
+            "Aprendizaje de adultos",
+
+        skill6:
+            "Diseño instruccional",
+
+        skill7:
+            "Mejora del desempeño",
+
+        skill8:
+            "Desempeño profesional",
+
+        relatedTitle:
+            "Proyecto relacionado",
+
+        relatedDescription:
+            "Este toolkit se creó como recurso complementario de la experiencia de aprendizaje Leading Effective Meetings: From Agenda to Action.",
+
+        relatedButton:
+            "Ver proyecto relacionado",
+
+        backProjects:
+            "Volver a todos los proyectos",
+
+        footerText:
+            "Monica Gallego | Portfolio de Diseño Instruccional",
+
+        clearConfirm:
+            "¿Seguro que quieres borrar todos los campos del toolkit?"
+
+    }
+
+};
+
+
+/* LANGUAGE SWITCHING */
+
+function changeLanguage(lang) {
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    const dictionary = translations[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+            element.textContent = dictionary[key];
+        }
+
     });
-    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-      checkbox.checked = false;
-    });
-    document.querySelectorAll('select').forEach(select => {
-      select.selectedIndex = 0;
-    });
-  }
+
+    document.documentElement.lang = lang;
+
+    document.title = lang === "es"
+        ? "Effective Meetings Toolkit | Recursos de Apoyo al Desempeño"
+        : "Effective Meetings Toolkit | Monica Gallego";
+
+    const enButton = document.getElementById("btn-en");
+    const esButton = document.getElementById("btn-es");
+
+    enButton.classList.toggle("active", lang === "en");
+    esButton.classList.toggle("active", lang === "es");
+
+    enButton.setAttribute(
+        "aria-pressed",
+        String(lang === "en")
+    );
+
+    esButton.setAttribute(
+        "aria-pressed",
+        String(lang === "es")
+    );
+
+    try {
+        localStorage.setItem("portfolioLanguage", lang);
+    } catch (error) {
+        // Language switching works without storage.
+    }
+
 }
+
+
+/* LANGUAGE BUTTONS */
+
+document.getElementById("btn-en")
+    .addEventListener("click", function() {
+        changeLanguage("en");
+    });
+
+document.getElementById("btn-es")
+    .addEventListener("click", function() {
+        changeLanguage("es");
+    });
+
+
+/* PRINT BUTTON */
+
+document.getElementById("printButton")
+    .addEventListener("click", function() {
+        window.print();
+    });
+
+
+/* CLEAR FORM */
+
+function clearToolkitForm() {
+
+    let lang = document.documentElement.lang;
+
+    if (!translations[lang]) {
+        lang = "en";
+    }
+
+    const message = translations[lang].clearConfirm;
+
+    if (!window.confirm(message)) {
+        return;
+    }
+
+    document.querySelectorAll(
+        'input[type="text"], input[type="date"], textarea'
+    ).forEach(function(field) {
+        field.value = "";
+    });
+
+    document.querySelectorAll(
+        'input[type="checkbox"]'
+    ).forEach(function(checkbox) {
+        checkbox.checked = false;
+    });
+
+    document.querySelectorAll("select")
+        .forEach(function(select) {
+            select.selectedIndex = 0;
+        });
+
+}
+
+document.getElementById("clearButton")
+    .addEventListener("click", clearToolkitForm);
+
+
+/* RESTORE SAVED LANGUAGE */
+
+let savedLanguage = "en";
+
+try {
+    savedLanguage =
+        localStorage.getItem("portfolioLanguage") || "en";
+} catch (error) {
+    savedLanguage = "en";
+}
+
+changeLanguage(savedLanguage);
+
 </script>
 
 </body>
