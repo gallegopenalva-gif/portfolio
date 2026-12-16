@@ -6,10 +6,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Effective Meetings Toolkit | Monica Gallego</title>
+<title>Leading Effective Meetings | Monica Gallego</title>
 
 <meta name="description"
-content="An interactive performance support toolkit for planning, facilitating, and following up on effective workplace meetings.">
+content="Instructional design case study featuring scenario-based learning, interactive practice, assessment, and eLearning development.">
 
 <style>
 
@@ -164,6 +164,28 @@ nav a:hover {
     font-size: 22px;
 }
 
+/* STATS */
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: rgba(255,255,255,.15);
+    padding: 18px 28px;
+    border-radius: 15px;
+}
+
+.stat span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+}
+
 /* CONTAINER */
 
 .container {
@@ -184,27 +206,30 @@ nav a:hover {
 }
 
 .card h2 {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     color: #0f172a;
 }
 
 .card h3 {
-    margin-top: 20px;
+    margin-top: 22px;
     margin-bottom: 10px;
     color: #1e293b;
+    font-size: 18px;
 }
 
 /* JUSTIFIED TEXT */
 
-.card > p,
+.card p,
+.card li,
 .notice {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
+    -webkit-hyphens: auto;
     overflow-wrap: break-word;
 }
 
-.card > p {
+.card p {
     margin-bottom: 15px;
 }
 
@@ -214,126 +239,28 @@ nav a:hover {
     background: #eef4ff;
     border-left: 5px solid #2563eb;
     padding: 18px;
-    border-radius: 6px;
     margin-top: 20px;
-}
-
-/* FORM FIELDS */
-
-input,
-textarea,
-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    margin-top: 8px;
-    margin-bottom: 18px;
-    font-family: inherit;
-    font-size: 15px;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-    outline: 2px solid #2563eb;
-    border-color: #2563eb;
-}
-
-input[type="checkbox"] {
-    width: auto;
-    margin-right: 8px;
-    margin-bottom: 0;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-.form-label {
-    display: block;
-    font-weight: bold;
-    color: #334155;
-}
-
-/* TABLES */
-
-.table-wrapper {
-    overflow-x: auto;
-    margin-top: 15px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th,
-td {
-    border: 1px solid #cbd5e1;
-    padding: 10px;
-    vertical-align: top;
-    text-align: left;
-}
-
-th {
-    background: #eff6ff;
-    color: #0f172a;
-}
-
-td input,
-td select {
-    min-width: 110px;
-    margin-bottom: 0;
+    border-radius: 5px;
 }
 
 /* BUTTONS */
 
 .button {
     display: inline-block;
+    margin-top: 20px;
     padding: 14px 24px;
     background: #2563eb;
     color: white;
     text-decoration: none;
     border-radius: 10px;
     font-weight: bold;
-    margin-top: 15px;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    font-family: inherit;
+    transition: .3s;
     text-align: center;
 }
 
 .button:hover {
     background: #1d4ed8;
-}
-
-.button-secondary {
-    background: #0f172a;
-}
-
-.button-secondary:hover {
-    background: #1e293b;
-}
-
-.button-outline {
-    background: white;
-    color: #0f172a;
-    border: 2px solid #cbd5e1;
-}
-
-.button-outline:hover {
-    background: #f1f5f9;
-    border-color: #94a3b8;
-}
-
-.button-group {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 10px;
+    transform: translateY(-2px);
 }
 
 a:focus-visible,
@@ -342,61 +269,57 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-/* TOOL GRID */
+/* LISTS */
 
-.tool-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%,220px),1fr)
-    );
-    gap: 20px;
+ul, ol {
+    padding-left: 25px;
+    margin-top: 12px;
+    margin-bottom: 12px;
 }
 
-.tool-card {
-    background: #f8fbff;
-    padding: 20px;
-    border-radius: 15px;
-    border-top: 5px solid #2563eb;
-}
-
-.tool-card ul {
-    padding-left: 22px;
-}
-
-.tool-card li {
+li {
     margin-bottom: 8px;
 }
 
-/* SKILLS */
+/* TABLES */
 
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 14px;
+    margin-bottom: 16px;
 }
 
-.skill {
-    background: #2563eb;
-    color: white;
-    padding: 10px 16px;
-    border-radius: 25px;
-    font-size: 14px;
+table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-/* CHECKLIST */
-
-.checklist label {
-    display: block;
-    margin-bottom: 15px;
-    cursor: pointer;
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
 }
 
-/* BACK BUTTON */
+th {
+    background: #eff6ff;
+    color: #0f172a;
+}
+
+/* CODE */
+
+code {
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: .95em;
+}
+
+/* BACK TO PROJECTS */
 
 .back-section {
     text-align: center;
-    padding: 10px 0 35px;
+    padding: 20px 0 40px;
 }
 
 /* FOOTER */
@@ -447,51 +370,17 @@ footer {
         padding: 25px;
     }
 
-    .button-group {
-        flex-direction: column;
+    .stats {
+        gap: 15px;
     }
 
-    .button-group .button {
-        width: 100%;
+    .stat {
+        padding: 15px 20px;
     }
 
-}
-
-/* PRINT */
-
-@media print {
-
-    nav,
-    .hero,
-    .button,
-    .button-group,
-    .back-section,
-    footer {
-        display: none !important;
-    }
-
-    body {
-        background: white;
-        color: black;
-    }
-
-    .container {
-        width: 100%;
-        max-width: none;
-        padding: 0;
-    }
-
-    .card {
-        box-shadow: none;
-        border: 1px solid #d1d5db;
-        break-inside: avoid;
-        page-break-inside: avoid;
-    }
-
-    input,
-    textarea,
-    select {
-        border: 1px solid #999;
+    th, td {
+        padding: 10px;
+        font-size: .9rem;
     }
 
 }
@@ -557,16 +446,48 @@ footer {
     <div class="hero-content">
 
         <div class="badge" data-i18n="heroBadge">
-            PERFORMANCE SUPPORT RESOURCE
+            INSTRUCTIONAL DESIGN PROJECT
         </div>
 
-        <h1>Effective Meetings Toolkit</h1>
+        <h1>Leading Effective Meetings</h1>
 
-        <p data-i18n="heroDescription">
-            Performance support resources designed
-            to improve workplace meeting planning,
-            facilitation, accountability, and follow-up.
+        <p data-i18n="heroSubtitle">
+            From Agenda to Action
         </p>
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <span>25–30</span>
+
+                <div data-i18n="statMinutes">
+                    Minutes
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <span>3</span>
+
+                <div data-i18n="statActivities">
+                    Practice Activities
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <span>1</span>
+
+                <div data-i18n="statModule">
+                    Learning Module
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
@@ -576,712 +497,533 @@ footer {
 <main class="container">
 
 
-<!-- TOOLKIT OVERVIEW -->
+<!-- COURSE OVERVIEW -->
 
 <div class="card">
 
     <h2 data-i18n="overviewTitle">
-        Toolkit Overview
+        Course Overview
     </h2>
 
     <p data-i18n="overview1">
-        This toolkit was created to support
-        the learning experience
-        Leading Effective Meetings:
-        From Agenda to Action.
+        This learning experience is designed for
+        professionals who lead meetings in educational,
+        nonprofit, government, and workplace settings.
     </p>
 
     <p data-i18n="overview2">
-        The resources below help learners apply
-        meeting-planning and facilitation skills
-        directly in workplace settings before,
-        during, and after meetings.
+        Participants learn practical strategies for
+        planning productive meetings by writing
+        outcome-focused objectives, assigning
+        participant roles, and identifying meaningful
+        follow-up actions with owners and deadlines.
     </p>
 
-    <div class="notice" data-i18n="performanceFocus">
-        Performance Support Focus:
-        These resources are designed to reinforce
-        learning transfer and support real-world
-        performance after training.
-    </div>
+    <p data-i18n="overview3">
+        Learners progress through instruction,
+        examples, guided practice, branching
+        decision-making activities, a performance-based
+        assessment, and self-review opportunities.
+    </p>
 
-    <div class="button-group">
+    <p data-i18n="overviewDuration">
+        Estimated duration: 25–30 minutes.
+    </p>
 
-        <a class="button"
-           href="Effective%20Meetings%20Toolkit.pdf"
-           download="Effective Meetings Toolkit.pdf"
-           data-i18n="downloadPDF">
-
-            📥 Download PDF Toolkit
-
-        </a>
-
-        <button
-            type="button"
-            class="button button-secondary"
-            id="printButton"
-            data-i18n="printPage">
-
-            🖨 Print Page
-
-        </button>
-
-        <button
-            type="button"
-            class="button button-outline"
-            id="clearButton"
-            data-i18n="clearForm">
-
-            🔄 Clear Form
-
-        </button>
-
-    </div>
-
-    <div class="notice" data-i18n="downloadNotice">
-        Download Option:
-        Download the ready-to-use PDF toolkit
-        or fill out the interactive sections
-        on this page and print them for reference
-        during workplace meetings.
+    <div class="notice" data-i18n="publishedScope">
+        <strong>Final Published Scope:</strong>
+        The live learning module is published via GitHub Pages
+        as a standalone responsive web page featuring
+        foundational sections (Welcome, Learning Objective,
+        Why Meeting Objectives Matter, Participant Roles),
+        an instructional video with captions and full transcript,
+        Follow-Up Actions guidance, and three progressive
+        practice activities: Practice 1: Rewriting Meeting
+        Objectives, Practice 2: Branching Activity
+        (Plan A vs. Plan B), and Practice 3: Closing Assessment.
     </div>
 
 </div>
 
 
-<!-- HOW TO USE -->
+<!-- START LEARNING -->
 
 <div class="card">
 
-    <h2 data-i18n="howTitle">
-        How to Use This Toolkit
+    <h2 data-i18n="startTitle">
+        Start Learning
     </h2>
 
-    <p data-i18n="howDescription">
-        These resources are intended to support
-        performance before, during, and after
-        workplace meetings.
+    <p>
+        <strong data-i18n="learningModuleTitle">
+            Learning Module: Leading Effective Meetings:
+            From Agenda to Action
+        </strong>
+    </p>
+
+    <p data-i18n="learningModuleDescription">
+        This learning module focuses on planning an
+        effective meeting by creating clear meeting
+        objectives, defining participant roles,
+        and identifying meaningful follow-up actions.
+    </p>
+
+    <p data-i18n="learnersWill">
+        Learners will:
     </p>
 
     <ul>
 
-        <li data-i18n="howBefore">
-            Before the Meeting:
-            Complete the Meeting Planning Worksheet
-            and Agenda Builder.
+        <li data-i18n="objective1">
+            Identify characteristics of effective meeting
+            objectives and contrast vague topics with
+            specific outcomes.
         </li>
 
-        <li data-i18n="howDuring">
-            During the Meeting:
-            Use the Roles Guide and Agenda Builder
-            to keep discussions organized and productive.
+        <li data-i18n="objective2">
+            Define responsibilities for facilitators,
+            recorders, and participants.
         </li>
 
-        <li data-i18n="howAfter">
-            After the Meeting:
-            Track responsibilities using the Action
-            Item Tracker and review the
-            Post-Meeting Checklist.
+        <li data-i18n="objective3">
+            Rewrite a weak meeting objective and compare
+            drafts against a model response, success
+            criteria, and reflection questions.
+        </li>
+
+        <li data-i18n="objective4">
+            Structure follow-up actions with a specific
+            task, person responsible, and completion date.
+        </li>
+
+        <li data-i18n="objective5">
+            Evaluate Plan A and Plan B in a branching
+            activity and justify why one plan is
+            more effective.
+        </li>
+
+        <li data-i18n="objective6">
+            Revise a weak meeting plan in the closing
+            assessment and check the draft against
+            evaluation criteria and performance comparisons.
         </li>
 
     </ul>
 
-    <div class="notice" data-i18n="workplaceApplication">
-        Workplace Application:
-        These tools support authentic workplace
-        performance and can be used independently
-        of the learning module as on-the-job job aids.
+    <a class="button"
+       href="https://gallegopenalva-gif.github.io/meetings/"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-i18n="launchModule">
+
+        Launch Learning Module
+
+    </a>
+
+    <div class="notice" data-i18n="includedResources">
+        <strong>Included Resources:</strong>
+        Instructional video with English captions and full
+        transcript, guided objective-rewriting practice,
+        follow-up action checklist and examples,
+        Plan A vs. Plan B branching activity,
+        and a closing assessment with draft criteria checking.
     </div>
 
 </div>
 
 
-<!-- MEETING PLANNING WORKSHEET -->
+<!-- DESIGN CASE STUDY -->
 
 <div class="card">
 
-    <h2 data-i18n="worksheetTitle">
-        Meeting Planning Worksheet
+    <h2 data-i18n="caseStudyTitle">
+        Design Case Study
     </h2>
 
-    <label class="form-label"
-           for="meetingTitle"
-           data-i18n="meetingTitleLabel">
-        Meeting Title
-    </label>
-
-    <input type="text" id="meetingTitle">
-
-    <label class="form-label"
-           for="meetingPurpose"
-           data-i18n="meetingPurposeLabel">
-        Meeting Purpose
-    </label>
-
-    <textarea id="meetingPurpose"></textarea>
-
-    <label class="form-label"
-           for="desiredOutcome"
-           data-i18n="desiredOutcomeLabel">
-        Desired Outcome
-    </label>
-
-    <textarea id="desiredOutcome"></textarea>
-
-    <label class="form-label"
-           for="participants"
-           data-i18n="participantsLabel">
-        Participants
-    </label>
-
-    <textarea id="participants"></textarea>
-
-    <label class="form-label"
-           for="successCriteria"
-           data-i18n="successCriteriaLabel">
-        Success Criteria
-    </label>
-
-    <textarea id="successCriteria"></textarea>
-
-</div>
-
-
-<!-- EXAMPLE SCENARIO -->
-
-<div class="card">
-
-    <h2 data-i18n="scenarioTitle">
-        Example Scenario
-    </h2>
-
-    <div class="notice" data-i18n="scenarioDescription">
-        Scenario:
-        A Learning and Development team needs
-        to prioritize professional development
-        initiatives for the upcoming quarter.
-    </div>
-
-    <div class="table-wrapper">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th data-i18n="exampleElement">
-                        Meeting Element
-                    </th>
-
-                    <th data-i18n="exampleHeader">
-                        Example
-                    </th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td data-i18n="purposeShort">
-                        Purpose
-                    </td>
-
-                    <td data-i18n="examplePurpose">
-                        Review training needs and approve
-                        professional development priorities.
-                    </td>
-                </tr>
-
-                <tr>
-                    <td data-i18n="outcomeShort">
-                        Desired Outcome
-                    </td>
-
-                    <td data-i18n="exampleOutcome">
-                        Finalize three training initiatives
-                        for implementation.
-                    </td>
-                </tr>
-
-                <tr>
-                    <td data-i18n="participantsShort">
-                        Participants
-                    </td>
-
-                    <td data-i18n="exampleParticipants">
-                        L&D Manager, HR Director,
-                        Training Specialist.
-                    </td>
-                </tr>
-
-                <tr>
-                    <td data-i18n="criteriaShort">
-                        Success Criteria
-                    </td>
-
-                    <td data-i18n="exampleCriteria">
-                        Agreement on priorities and
-                        assignment of next steps.
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-
-<!-- AGENDA BUILDER -->
-
-<div class="card">
-
-    <h2 data-i18n="agendaTitle">
-        Agenda Builder
-    </h2>
-
-    <div class="table-wrapper">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th data-i18n="agendaTime">Time</th>
-                    <th data-i18n="agendaTopic">Topic</th>
-                    <th data-i18n="agendaOwner">Owner</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td><input type="text" aria-label="Time 1"></td>
-                    <td><input type="text" aria-label="Topic 1"></td>
-                    <td><input type="text" aria-label="Owner 1"></td>
-                </tr>
-
-                <tr>
-                    <td><input type="text" aria-label="Time 2"></td>
-                    <td><input type="text" aria-label="Topic 2"></td>
-                    <td><input type="text" aria-label="Owner 2"></td>
-                </tr>
-
-                <tr>
-                    <td><input type="text" aria-label="Time 3"></td>
-                    <td><input type="text" aria-label="Topic 3"></td>
-                    <td><input type="text" aria-label="Owner 3"></td>
-                </tr>
-
-                <tr>
-                    <td><input type="text" aria-label="Time 4"></td>
-                    <td><input type="text" aria-label="Topic 4"></td>
-                    <td><input type="text" aria-label="Owner 4"></td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-
-<!-- MEETING ROLES -->
-
-<div class="card">
-
-    <h2 data-i18n="rolesTitle">
-        Meeting Roles Guide
-    </h2>
-
-    <div class="tool-grid">
-
-        <div class="tool-card">
-
-            <h3 data-i18n="facilitatorTitle">
-                Facilitator
-            </h3>
-
-            <ul>
-                <li data-i18n="facilitator1">Sets objectives</li>
-                <li data-i18n="facilitator2">Guides discussion</li>
-                <li data-i18n="facilitator3">Encourages participation</li>
-                <li data-i18n="facilitator4">Supports decision making</li>
-            </ul>
-
-        </div>
-
-        <div class="tool-card">
-
-            <h3 data-i18n="roleParticipantsTitle">
-                Participants
-            </h3>
-
-            <ul>
-                <li data-i18n="participant1">Contribute ideas</li>
-                <li data-i18n="participant2">Ask questions</li>
-                <li data-i18n="participant3">Provide feedback</li>
-                <li data-i18n="participant4">Complete action items</li>
-            </ul>
-
-        </div>
-
-        <div class="tool-card">
-
-            <h3 data-i18n="noteTakerTitle">
-                Note Taker
-            </h3>
-
-            <ul>
-                <li data-i18n="note1">Records decisions</li>
-                <li data-i18n="note2">Documents actions</li>
-                <li data-i18n="note3">Tracks outcomes</li>
-            </ul>
-
-        </div>
-
-        <div class="tool-card">
-
-            <h3 data-i18n="timekeeperTitle">
-                Timekeeper
-            </h3>
-
-            <ul>
-                <li data-i18n="time1">Monitors time</li>
-                <li data-i18n="time2">Helps maintain focus</li>
-                <li data-i18n="time3">Supports agenda completion</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ACTION ITEM TRACKER -->
-
-<div class="card">
-
-    <h2 data-i18n="trackerTitle">
-        Action Item Tracker
-    </h2>
-
-    <div class="table-wrapper">
-
-        <table>
-
-            <thead>
-
-                <tr>
-                    <th data-i18n="trackerAction">
-                        Action Item
-                    </th>
-
-                    <th data-i18n="trackerOwner">
-                        Owner
-                    </th>
-
-                    <th data-i18n="trackerDate">
-                        Due Date
-                    </th>
-
-                    <th data-i18n="trackerStatus">
-                        Status
-                    </th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                <tr>
-
-                    <td>
-                        <input type="text"
-                               aria-label="Action item 1">
-                    </td>
-
-                    <td>
-                        <input type="text"
-                               aria-label="Action owner 1">
-                    </td>
-
-                    <td>
-                        <input type="date"
-                               aria-label="Due date 1">
-                    </td>
-
-                    <td>
-                        <select aria-label="Status 1">
-                            <option value="not-started"
-                                    data-i18n="statusNotStarted">
-                                Not Started
-                            </option>
-
-                            <option value="in-progress"
-                                    data-i18n="statusInProgress">
-                                In Progress
-                            </option>
-
-                            <option value="completed"
-                                    data-i18n="statusCompleted">
-                                Completed
-                            </option>
-                        </select>
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <td>
-                        <input type="text"
-                               aria-label="Action item 2">
-                    </td>
-
-                    <td>
-                        <input type="text"
-                               aria-label="Action owner 2">
-                    </td>
-
-                    <td>
-                        <input type="date"
-                               aria-label="Due date 2">
-                    </td>
-
-                    <td>
-                        <select aria-label="Status 2">
-                            <option value="not-started"
-                                    data-i18n="statusNotStarted">
-                                Not Started
-                            </option>
-
-                            <option value="in-progress"
-                                    data-i18n="statusInProgress">
-                                In Progress
-                            </option>
-
-                            <option value="completed"
-                                    data-i18n="statusCompleted">
-                                Completed
-                            </option>
-                        </select>
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <td>
-                        <input type="text"
-                               aria-label="Action item 3">
-                    </td>
-
-                    <td>
-                        <input type="text"
-                               aria-label="Action owner 3">
-                    </td>
-
-                    <td>
-                        <input type="date"
-                               aria-label="Due date 3">
-                    </td>
-
-                    <td>
-                        <select aria-label="Status 3">
-                            <option value="not-started"
-                                    data-i18n="statusNotStarted">
-                                Not Started
-                            </option>
-
-                            <option value="in-progress"
-                                    data-i18n="statusInProgress">
-                                In Progress
-                            </option>
-
-                            <option value="completed"
-                                    data-i18n="statusCompleted">
-                                Completed
-                            </option>
-                        </select>
-                    </td>
-
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-
-<!-- POST-MEETING CHECKLIST -->
-
-<div class="card">
-
-    <h2 data-i18n="checklistTitle">
-        Post-Meeting Checklist
-    </h2>
-
-    <div class="checklist">
-
-        <label>
-            <input type="checkbox">
-            <span data-i18n="check1">
-                Meeting objectives achieved
-            </span>
-        </label>
-
-        <label>
-            <input type="checkbox">
-            <span data-i18n="check2">
-                Decisions documented
-            </span>
-        </label>
-
-        <label>
-            <input type="checkbox">
-            <span data-i18n="check3">
-                Action items assigned
-            </span>
-        </label>
-
-        <label>
-            <input type="checkbox">
-            <span data-i18n="check4">
-                Due dates established
-            </span>
-        </label>
-
-        <label>
-            <input type="checkbox">
-            <span data-i18n="check5">
-                Follow-up communication sent
-            </span>
-        </label>
-
-        <label>
-            <input type="checkbox">
-            <span data-i18n="check6">
-                Next meeting scheduled
-            </span>
-        </label>
-
-    </div>
-
-</div>
-
-
-<!-- INSTRUCTIONAL DESIGN RATIONALE -->
-
-<div class="card">
-
-    <h2 data-i18n="rationaleTitle">
-        Instructional Design Rationale
-    </h2>
-
-    <p data-i18n="rationale1">
-        The Effective Meetings Toolkit was created
-        to support learning transfer beyond formal
-        training. Workplace learning research suggests
-        that learners are more likely to apply newly
-        acquired skills when performance support
-        resources are available at the point of need.
+    <p data-i18n="performanceNeed">
+        <strong>Learner &amp; Performance Need:</strong>
+        Meetings often lose focus or end without results
+        when they list general discussion topics instead
+        of clear outcomes, omit participant roles, or fail
+        to assign concrete follow-up actions with
+        owners and deadlines.
     </p>
 
-    <p data-i18n="rationale2">
-        Each component of the toolkit aligns with
-        concepts introduced in the Leading Effective
-        Meetings learning experience and provides
-        structured support for planning, facilitation,
-        accountability, decision-making, and follow-up.
-    </p>
 
-    <div class="notice" data-i18n="rationaleNotice">
-        Instructional Design Strategy:
-        The toolkit was developed as a collection
-        of job aids that reduce cognitive load
-        and provide just-in-time support during
-        authentic workplace tasks.
-    </div>
+    <!-- DESIGN WALKTHROUGH -->
 
-</div>
+    <h3 data-i18n="walkthroughTitle">
+        Design Walkthrough Video
+    </h3>
 
-
-<!-- COMPETENCIES -->
-
-<div class="card">
-
-    <h2 data-i18n="skillsTitle">
-        Instructional Design Competencies Demonstrated
-    </h2>
-
-    <div class="skills">
-
-        <div class="skill" data-i18n="skill1">
-            Performance Support Design
-        </div>
-
-        <div class="skill" data-i18n="skill2">
-            Learning Transfer
-        </div>
-
-        <div class="skill" data-i18n="skill3">
-            Workplace Learning
-        </div>
-
-        <div class="skill" data-i18n="skill4">
-            Job Aid Development
-        </div>
-
-        <div class="skill" data-i18n="skill5">
-            Adult Learning
-        </div>
-
-        <div class="skill" data-i18n="skill6">
-            Instructional Design
-        </div>
-
-        <div class="skill" data-i18n="skill7">
-            Performance Improvement
-        </div>
-
-        <div class="skill" data-i18n="skill8">
-            Workplace Performance
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- RELATED PROJECT -->
-
-<div class="card">
-
-    <h2 data-i18n="relatedTitle">
-        Related Project
-    </h2>
-
-    <p data-i18n="relatedDescription">
-        This toolkit was created as a companion
-        resource for the learning experience
-        Leading Effective Meetings:
-        From Agenda to Action.
+    <p data-i18n="walkthroughDescription">
+        This student-authored walkthrough explains
+        the instructional design process, major
+        project decisions, implementation revisions,
+        testing outcomes, feedback-informed improvements,
+        limitations, and final production choices.
     </p>
 
     <a class="button"
-       href="leading-effective-meetings.html"
-       data-i18n="relatedButton">
+       href="https://youtu.be/AOPHSrT4guw"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-i18n="watchWalkthrough">
 
-        View Related Project
+        Watch Design Walkthrough
 
     </a>
+
+    <div class="notice" data-i18n="accessibilitySupport">
+        <strong>Accessibility Support:</strong>
+        The walkthrough video includes reviewed captions
+        and a descriptive transcript linked from the
+        project materials.
+    </div>
+
+
+    <!-- REVISIONS -->
+
+    <h3 data-i18n="revisionsTitle">
+        Substantive Revisions &amp; Decisions
+    </h3>
+
+    <ul>
+
+        <li data-i18n="revision1">
+            <strong>Rise 360 to HTML Reconstruction:</strong>
+            The project was originally designed as a Rise 360
+            learning experience connected to the portfolio
+            website. Due to publishing and licensing
+            limitations, the final learning experience was
+            reconstructed in HTML, CSS, and JavaScript while
+            preserving learning objectives, instructional flow,
+            practice activities, branching decisions,
+            assessment structure, and learner feedback.
+        </li>
+
+        <li data-i18n="revision2">
+            <strong>Root-Level Publishing &amp; File Naming:</strong>
+            During repository setup and testing, the entry
+            file appeared as <code>index</code> without the
+            <code>.html</code> extension, causing a 404 error
+            on GitHub Pages. Renaming the file to
+            <code>index.html</code> at the repository root
+            resolved the issue and restored public access
+            to the learning experience.
+        </li>
+
+        <li data-i18n="revision3">
+            <strong>Sequence &amp; Practice Numbering:</strong>
+            Participant Roles was moved earlier in the
+            learning sequence, Follow-Up Actions was positioned
+            before the branching activity, and activities were
+            organized as Practice 1, Practice 2, and Practice 3:
+            Closing Assessment to support progressive skill
+            development.
+        </li>
+
+        <li data-i18n="revision4">
+            <strong>Evidence &amp; Assessment Design:</strong>
+            Additional evaluation criteria, self-check
+            opportunities, and comparisons between strong
+            and incomplete responses were added to encourage
+            revision and improve quality of learner responses.
+        </li>
+
+    </ul>
+
+
+    <!-- PRODUCTION NOTES -->
+
+    <h3 data-i18n="productionTitle">
+        Production Notes &amp; Honest Limitations
+    </h3>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-i18n="productionDate">
+                        Date / Environment
+                    </th>
+
+                    <th data-i18n="productionAction">
+                        Action Checked
+                    </th>
+
+                    <th data-i18n="productionResult">
+                        Observed Result
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-i18n="testDate">
+                        December 4, 2026 /
+                        GitHub Pages &amp; Browser
+                    </td>
+
+                    <td data-i18n="testAction">
+                        Course navigation, published route,
+                        video playback, captions, transcript
+                        access, branching activity behavior,
+                        and assessment functionality.
+                    </td>
+
+                    <td data-i18n="testResult">
+                        Verified successful loading,
+                        branching behavior, captions,
+                        transcript access, assessment
+                        checks, and navigation without
+                        authentication requirements.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="notice" data-i18n="limitations">
+        <strong>Limitations:</strong>
+        Functional testing confirms that navigation,
+        branching paths, links, and assessment interactions
+        work correctly in the tested environment.
+        These checks do not measure actual learner
+        performance improvement and do not represent
+        a full accessibility compliance audit.
+    </div>
+
+    <div class="notice" data-i18n="aiAssistance">
+        <strong>AI Assistance:</strong>
+        Microsoft Copilot was used to support brainstorming,
+        editing, assessment development, revision planning,
+        and proofreading. All AI-assisted content was
+        reviewed, verified, revised, and approved by
+        the author before publication.
+    </div>
+
+
+    <!-- REFERENCES -->
+
+    <h3 data-i18n="referencesTitle">
+        References
+    </h3>
+
+    <p>
+        Stefaniak, J. E. (2025).
+        <em>Avenues to support the professional development
+        of instructional designers</em>.
+        In R. A. Reiser, A. A. Carr-Chellman,
+        &amp; J. V. Dempsey (Eds.),
+        <em>Trends and issues in instructional design
+        and technology</em>
+        (5th ed., pp. 440–454).
+        Routledge.
+        https://doi.org/10.4324/9781003502302-36
+    </p>
+
+</div>
+
+
+<!-- PROFESSIONAL LEARNING -->
+
+<div class="card">
+
+    <h2 data-i18n="professionalTitle">
+        Professional Learning
+    </h2>
+
+    <p data-i18n="professionalDescription">
+        To support development of this project,
+        I completed the professional learning course
+        <strong>Create eLearning Courses with
+        Articulate Storyline 360</strong>
+        through Coursera on November 25, 2026.
+    </p>
+
+
+    <!-- PROFESSIONAL LEARNING TABLE -->
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-i18n="requirementHeader">
+                        Requirement
+                    </th>
+
+                    <th data-i18n="documentationHeader">
+                        Documentation
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-i18n="courseTitleLabel">
+                        Course Title
+                    </td>
+
+                    <td>
+                        Create eLearning Courses
+                        with Articulate Storyline 360
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="providerLabel">
+                        Provider
+                    </td>
+
+                    <td>Coursera</td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="instructorLabel">
+                        Instructor
+                    </td>
+
+                    <td>Packt – Course Instructors</td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="completionLabel">
+                        Completion Date
+                    </td>
+
+                    <td data-i18n="completionDate">
+                        November 25, 2026
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="durationLabel">
+                        Duration
+                    </td>
+
+                    <td data-i18n="durationValue">
+                        Approximately 20 hours
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-i18n="evidenceLabel">
+                        Evidence
+                    </td>
+
+                    <td data-i18n="evidenceValue">
+                        Provider-issued Coursera
+                        completion certificate retained
+                        and available upon request.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- APPLICATION -->
+
+    <h3 data-i18n="applicationTitle">
+        Application to This Project
+    </h3>
+
+    <p data-i18n="applicationDescription">
+        Knowledge gained through this course
+        informed the design of learner interactions,
+        assessment activities, multimedia integration,
+        learner feedback, course structure, and
+        decision-making throughout development
+        of the project.
+    </p>
+
+    <ul>
+
+        <li data-i18n="application1">
+            <strong>Instructional Sequencing &amp; Practice Design:</strong>
+            Structured progressive learning activities
+            with model responses, reflection opportunities,
+            and performance criteria.
+        </li>
+
+        <li data-i18n="application2">
+            <strong>Assessment Design:</strong>
+            Developed practice-based evaluation tasks,
+            feedback opportunities, branching activities,
+            and revision-focused assessment checks.
+        </li>
+
+        <li data-i18n="application3">
+            <strong>Iterative Revision &amp; Honest Verification:</strong>
+            Implemented feedback, retested course
+            functionality, documented outcomes,
+            and distinguished verified observations
+            from assumptions.
+        </li>
+
+        <li data-i18n="application4">
+            <strong>Web Publishing &amp; Delivery:</strong>
+            Applied instructional design principles
+            while rebuilding the original Rise 360
+            course as a standalone HTML learning
+            experience published through GitHub Pages.
+        </li>
+
+    </ul>
+
+    <div class="notice" data-i18n="evaluationRecommendation">
+        <strong>Evaluation &amp; Recommendation:</strong>
+        This professional learning experience
+        strengthened my understanding of
+        instructional design, learner interaction,
+        assessment development, multimedia integration,
+        and eLearning production processes.
+        Skills learned through the course were applied
+        directly throughout development of
+        Leading Effective Meetings: From Agenda to Action.
+        I would recommend the course to educators and
+        beginning instructional designers interested
+        in scenario-based learning, interactive content
+        development, and eLearning design workflows.
+        A limitation is that the course focuses primarily
+        on Storyline 360, while this project was ultimately
+        delivered through HTML and GitHub Pages.
+    </div>
 
 </div>
 
@@ -1290,8 +1032,8 @@ footer {
 
 <div class="back-section">
 
-    <a class="button"
-       href="projects.html"
+    <a href="projects.html"
+       class="button"
        data-i18n="backProjects">
 
         Back to All Projects
@@ -1315,7 +1057,7 @@ footer {
 </footer>
 
 
-<!-- TRANSLATIONS AND INTERACTIONS -->
+<!-- LANGUAGE TRANSLATIONS -->
 
 <script>
 
@@ -1329,567 +1071,410 @@ const translations = {
         navContact: "Contact",
 
         heroBadge:
-            "PERFORMANCE SUPPORT RESOURCE",
+            "INSTRUCTIONAL DESIGN PROJECT",
 
-        heroDescription:
-            "Performance support resources designed to improve workplace meeting planning, facilitation, accountability, and follow-up.",
+        heroSubtitle:
+            "From Agenda to Action",
+
+        statMinutes:
+            "Minutes",
+
+        statActivities:
+            "Practice Activities",
+
+        statModule:
+            "Learning Module",
 
         overviewTitle:
-            "Toolkit Overview",
+            "Course Overview",
 
         overview1:
-            "This toolkit was created to support the learning experience Leading Effective Meetings: From Agenda to Action.",
+            "This learning experience is designed for professionals who lead meetings in educational, nonprofit, government, and workplace settings.",
 
         overview2:
-            "The resources below help learners apply meeting-planning and facilitation skills directly in workplace settings before, during, and after meetings.",
+            "Participants learn practical strategies for planning productive meetings by writing outcome-focused objectives, assigning participant roles, and identifying meaningful follow-up actions with owners and deadlines.",
 
-        performanceFocus:
-            "Performance Support Focus: These resources are designed to reinforce learning transfer and support real-world performance after training.",
+        overview3:
+            "Learners progress through instruction, examples, guided practice, branching decision-making activities, a performance-based assessment, and self-review opportunities.",
 
-        downloadPDF:
-            "📥 Download PDF Toolkit",
+        overviewDuration:
+            "Estimated duration: 25–30 minutes.",
 
-        printPage:
-            "🖨 Print Page",
+        publishedScope:
+            "<strong>Final Published Scope:</strong> The live learning module is published via GitHub Pages as a standalone responsive web page featuring foundational sections (Welcome, Learning Objective, Why Meeting Objectives Matter, Participant Roles), an instructional video with captions and full transcript, Follow-Up Actions guidance, and three progressive practice activities: <em>Practice 1: Rewriting Meeting Objectives</em>, <em>Practice 2: Branching Activity</em> (Plan A vs. Plan B), and <em>Practice 3: Closing Assessment</em>.",
 
-        clearForm:
-            "🔄 Clear Form",
+        startTitle:
+            "Start Learning",
 
-        downloadNotice:
-            "Download Option: Download the ready-to-use PDF toolkit or fill out the interactive sections on this page and print them for reference during workplace meetings.",
+        learningModuleTitle:
+            "Learning Module: Leading Effective Meetings: From Agenda to Action",
 
-        howTitle:
-            "How to Use This Toolkit",
+        learningModuleDescription:
+            "This learning module focuses on planning an effective meeting by creating clear meeting objectives, defining participant roles, and identifying meaningful follow-up actions.",
 
-        howDescription:
-            "These resources are intended to support performance before, during, and after workplace meetings.",
+        learnersWill:
+            "Learners will:",
 
-        howBefore:
-            "Before the Meeting: Complete the Meeting Planning Worksheet and Agenda Builder.",
+        objective1:
+            "Identify characteristics of effective meeting objectives and contrast vague topics with specific outcomes.",
 
-        howDuring:
-            "During the Meeting: Use the Roles Guide and Agenda Builder to keep discussions organized and productive.",
+        objective2:
+            "Define responsibilities for facilitators, recorders, and participants.",
 
-        howAfter:
-            "After the Meeting: Track responsibilities using the Action Item Tracker and review the Post-Meeting Checklist.",
+        objective3:
+            "Rewrite a weak meeting objective and compare drafts against a model response, success criteria, and reflection questions.",
 
-        workplaceApplication:
-            "Workplace Application: These tools support authentic workplace performance and can be used independently of the learning module as on-the-job job aids.",
+        objective4:
+            "Structure follow-up actions with a specific task, person responsible, and completion date.",
 
-        worksheetTitle:
-            "Meeting Planning Worksheet",
+        objective5:
+            "Evaluate Plan A and Plan B in a branching activity and justify why one plan is more effective.",
 
-        meetingTitleLabel:
-            "Meeting Title",
+        objective6:
+            "Revise a weak meeting plan in the closing assessment and check the draft against evaluation criteria and performance comparisons.",
 
-        meetingPurposeLabel:
-            "Meeting Purpose",
+        launchModule:
+            "Launch Learning Module",
 
-        desiredOutcomeLabel:
-            "Desired Outcome",
+        includedResources:
+            "<strong>Included Resources:</strong> Instructional video with English captions and full transcript, guided objective-rewriting practice, follow-up action checklist and examples, Plan A vs. Plan B branching activity, and a closing assessment with draft criteria checking.",
 
-        participantsLabel:
-            "Participants",
+        caseStudyTitle:
+            "Design Case Study",
 
-        successCriteriaLabel:
-            "Success Criteria",
+        performanceNeed:
+            "<strong>Learner &amp; Performance Need:</strong> Meetings often lose focus or end without results when they list general discussion topics instead of clear outcomes, omit participant roles, or fail to assign concrete follow-up actions with owners and deadlines.",
 
-        scenarioTitle:
-            "Example Scenario",
+        walkthroughTitle:
+            "Design Walkthrough Video",
 
-        scenarioDescription:
-            "Scenario: A Learning and Development team needs to prioritize professional development initiatives for the upcoming quarter.",
+        walkthroughDescription:
+            "This student-authored walkthrough explains the instructional design process, major project decisions, implementation revisions, testing outcomes, feedback-informed improvements, limitations, and final production choices.",
 
-        exampleElement:
-            "Meeting Element",
+        watchWalkthrough:
+            "Watch Design Walkthrough",
 
-        exampleHeader:
-            "Example",
+        accessibilitySupport:
+            "<strong>Accessibility Support:</strong> The walkthrough video includes reviewed captions and a descriptive transcript linked from the project materials.",
 
-        purposeShort:
-            "Purpose",
+        revisionsTitle:
+            "Substantive Revisions & Decisions",
 
-        examplePurpose:
-            "Review training needs and approve professional development priorities.",
+        revision1:
+            "<strong>Rise 360 to HTML Reconstruction:</strong> The project was originally designed as a Rise 360 learning experience connected to the portfolio website. Due to publishing and licensing limitations, the final learning experience was reconstructed in HTML, CSS, and JavaScript while preserving learning objectives, instructional flow, practice activities, branching decisions, assessment structure, and learner feedback.",
 
-        outcomeShort:
-            "Desired Outcome",
+        revision2:
+            "<strong>Root-Level Publishing &amp; File Naming:</strong> During repository setup and testing, the entry file appeared as <code>index</code> without the <code>.html</code> extension, causing a 404 error on GitHub Pages. Renaming the file to <code>index.html</code> at the repository root resolved the issue and restored public access to the learning experience.",
 
-        exampleOutcome:
-            "Finalize three training initiatives for implementation.",
+        revision3:
+            "<strong>Sequence &amp; Practice Numbering:</strong> Participant Roles was moved earlier in the learning sequence, Follow-Up Actions was positioned before the branching activity, and activities were organized as Practice 1, Practice 2, and Practice 3: Closing Assessment to support progressive skill development.",
 
-        participantsShort:
-            "Participants",
+        revision4:
+            "<strong>Evidence &amp; Assessment Design:</strong> Additional evaluation criteria, self-check opportunities, and comparisons between strong and incomplete responses were added to encourage revision and improve quality of learner responses.",
 
-        exampleParticipants:
-            "L&D Manager, HR Director, Training Specialist.",
+        productionTitle:
+            "Production Notes & Honest Limitations",
 
-        criteriaShort:
-            "Success Criteria",
+        productionDate:
+            "Date / Environment",
 
-        exampleCriteria:
-            "Agreement on priorities and assignment of next steps.",
+        productionAction:
+            "Action Checked",
 
-        agendaTitle:
-            "Agenda Builder",
+        productionResult:
+            "Observed Result",
 
-        agendaTime:
-            "Time",
+        testDate:
+            "December 4, 2026 / GitHub Pages & Browser",
 
-        agendaTopic:
-            "Topic",
+        testAction:
+            "Course navigation, published route, video playback, captions, transcript access, branching activity behavior, and assessment functionality.",
 
-        agendaOwner:
-            "Owner",
+        testResult:
+            "Verified successful loading, branching behavior, captions, transcript access, assessment checks, and navigation without authentication requirements.",
 
-        rolesTitle:
-            "Meeting Roles Guide",
+        limitations:
+            "<strong>Limitations:</strong> Functional testing confirms that navigation, branching paths, links, and assessment interactions work correctly in the tested environment. These checks do not measure actual learner performance improvement and do not represent a full accessibility compliance audit.",
 
-        facilitatorTitle:
-            "Facilitator",
+        aiAssistance:
+            "<strong>AI Assistance:</strong> Microsoft Copilot was used to support brainstorming, editing, assessment development, revision planning, and proofreading. All AI-assisted content was reviewed, verified, revised, and approved by the author before publication.",
 
-        facilitator1:
-            "Sets objectives",
+        referencesTitle:
+            "References",
 
-        facilitator2:
-            "Guides discussion",
+        professionalTitle:
+            "Professional Learning",
 
-        facilitator3:
-            "Encourages participation",
+        professionalDescription:
+            "To support development of this project, I completed the professional learning course Create eLearning Courses with Articulate Storyline 360 through Coursera on November 25, 2026.",
 
-        facilitator4:
-            "Supports decision making",
+        requirementHeader:
+            "Requirement",
 
-        roleParticipantsTitle:
-            "Participants",
+        documentationHeader:
+            "Documentation",
 
-        participant1:
-            "Contribute ideas",
+        courseTitleLabel:
+            "Course Title",
 
-        participant2:
-            "Ask questions",
+        providerLabel:
+            "Provider",
 
-        participant3:
-            "Provide feedback",
+        instructorLabel:
+            "Instructor",
 
-        participant4:
-            "Complete action items",
+        completionLabel:
+            "Completion Date",
 
-        noteTakerTitle:
-            "Note Taker",
+        completionDate:
+            "November 25, 2026",
 
-        note1:
-            "Records decisions",
+        durationLabel:
+            "Duration",
 
-        note2:
-            "Documents actions",
+        durationValue:
+            "Approximately 20 hours",
 
-        note3:
-            "Tracks outcomes",
+        evidenceLabel:
+            "Evidence",
 
-        timekeeperTitle:
-            "Timekeeper",
+        evidenceValue:
+            "Provider-issued Coursera completion certificate retained and available upon request.",
 
-        time1:
-            "Monitors time",
+        applicationTitle:
+            "Application to This Project",
 
-        time2:
-            "Helps maintain focus",
+        applicationDescription:
+            "Knowledge gained through this course informed the design of learner interactions, assessment activities, multimedia integration, learner feedback, course structure, and decision-making throughout development of the project.",
 
-        time3:
-            "Supports agenda completion",
+        application1:
+            "<strong>Instructional Sequencing &amp; Practice Design:</strong> Structured progressive learning activities with model responses, reflection opportunities, and performance criteria.",
 
-        trackerTitle:
-            "Action Item Tracker",
+        application2:
+            "<strong>Assessment Design:</strong> Developed practice-based evaluation tasks, feedback opportunities, branching activities, and revision-focused assessment checks.",
 
-        trackerAction:
-            "Action Item",
+        application3:
+            "<strong>Iterative Revision &amp; Honest Verification:</strong> Implemented feedback, retested course functionality, documented outcomes, and distinguished verified observations from assumptions.",
 
-        trackerOwner:
-            "Owner",
+        application4:
+            "<strong>Web Publishing &amp; Delivery:</strong> Applied instructional design principles while rebuilding the original Rise 360 course as a standalone HTML learning experience published through GitHub Pages.",
 
-        trackerDate:
-            "Due Date",
-
-        trackerStatus:
-            "Status",
-
-        statusNotStarted:
-            "Not Started",
-
-        statusInProgress:
-            "In Progress",
-
-        statusCompleted:
-            "Completed",
-
-        checklistTitle:
-            "Post-Meeting Checklist",
-
-        check1:
-            "Meeting objectives achieved",
-
-        check2:
-            "Decisions documented",
-
-        check3:
-            "Action items assigned",
-
-        check4:
-            "Due dates established",
-
-        check5:
-            "Follow-up communication sent",
-
-        check6:
-            "Next meeting scheduled",
-
-        rationaleTitle:
-            "Instructional Design Rationale",
-
-        rationale1:
-            "The Effective Meetings Toolkit was created to support learning transfer beyond formal training. Workplace learning research suggests that learners are more likely to apply newly acquired skills when performance support resources are available at the point of need.",
-
-        rationale2:
-            "Each component of the toolkit aligns with concepts introduced in the Leading Effective Meetings learning experience and provides structured support for planning, facilitation, accountability, decision-making, and follow-up.",
-
-        rationaleNotice:
-            "Instructional Design Strategy: The toolkit was developed as a collection of job aids that reduce cognitive load and provide just-in-time support during authentic workplace tasks.",
-
-        skillsTitle:
-            "Instructional Design Competencies Demonstrated",
-
-        skill1:
-            "Performance Support Design",
-
-        skill2:
-            "Learning Transfer",
-
-        skill3:
-            "Workplace Learning",
-
-        skill4:
-            "Job Aid Development",
-
-        skill5:
-            "Adult Learning",
-
-        skill6:
-            "Instructional Design",
-
-        skill7:
-            "Performance Improvement",
-
-        skill8:
-            "Workplace Performance",
-
-        relatedTitle:
-            "Related Project",
-
-        relatedDescription:
-            "This toolkit was created as a companion resource for the learning experience Leading Effective Meetings: From Agenda to Action.",
-
-        relatedButton:
-            "View Related Project",
+        evaluationRecommendation:
+            "<strong>Evaluation &amp; Recommendation:</strong> This professional learning experience strengthened my understanding of instructional design, learner interaction, assessment development, multimedia integration, and eLearning production processes. Skills learned through the course were applied directly throughout development of Leading Effective Meetings: From Agenda to Action. I would recommend the course to educators and beginning instructional designers interested in scenario-based learning, interactive content development, and eLearning design workflows. A limitation is that the course focuses primarily on Storyline 360, while this project was ultimately delivered through HTML and GitHub Pages.",
 
         backProjects:
             "Back to All Projects",
 
         footerText:
-            "Monica Gallego | Learning Design Portfolio",
-
-        clearConfirm:
-            "Are you sure you want to clear all fields in the toolkit?"
+            "Monica Gallego | Learning Design Portfolio"
 
     },
 
 
     es: {
 
-        navHome:
-            "Inicio",
-
-        navProjects:
-            "Proyectos",
-
-        navAbout:
-            "Sobre mí",
-
-        navContact:
-            "Contacto",
+        navHome: "Inicio",
+        navProjects: "Proyectos",
+        navAbout: "Sobre mí",
+        navContact: "Contacto",
 
         heroBadge:
-            "RECURSO DE APOYO AL DESEMPEÑO",
+            "PROYECTO DE DISEÑO INSTRUCCIONAL",
 
-        heroDescription:
-            "Recursos de apoyo al desempeño diseñados para mejorar la planificación, facilitación, asignación de responsabilidades y seguimiento de las reuniones de trabajo.",
+        heroSubtitle:
+            "De la agenda a la acción",
+
+        statMinutes:
+            "Minutos",
+
+        statActivities:
+            "Actividades prácticas",
+
+        statModule:
+            "Módulo de aprendizaje",
 
         overviewTitle:
-            "Descripción del toolkit",
+            "Descripción del curso",
 
         overview1:
-            "Este conjunto de herramientas se creó como recurso complementario de la experiencia de aprendizaje Leading Effective Meetings: From Agenda to Action.",
+            "Esta experiencia de aprendizaje está diseñada para profesionales que dirigen reuniones en entornos educativos, organizaciones sin ánimo de lucro, administraciones públicas y otros contextos laborales.",
 
         overview2:
-            "Los recursos permiten aplicar directamente las habilidades de planificación y facilitación de reuniones en entornos profesionales, antes, durante y después de cada reunión.",
+            "Los participantes aprenden estrategias prácticas para planificar reuniones productivas mediante la formulación de objetivos centrados en resultados, la asignación de roles a los participantes y la identificación de acciones de seguimiento con responsables y fechas límite.",
 
-        performanceFocus:
-            "Enfoque de apoyo al desempeño: Estos recursos están diseñados para reforzar la transferencia del aprendizaje y facilitar su aplicación práctica en el entorno laboral después de la formación.",
+        overview3:
+            "El alumnado avanza a través de explicaciones, ejemplos, práctica guiada, actividades de toma de decisiones con diferentes recorridos, una evaluación basada en el desempeño y oportunidades de autoevaluación.",
 
-        downloadPDF:
-            "📥 Descargar toolkit en PDF",
+        overviewDuration:
+            "Duración estimada: 25–30 minutos.",
 
-        printPage:
-            "🖨 Imprimir página",
+        publishedScope:
+            "<strong>Alcance de la versión publicada:</strong> El módulo está disponible en GitHub Pages como una página web independiente y adaptable a diferentes dispositivos. Incluye las secciones de bienvenida, objetivo de aprendizaje, importancia de los objetivos de una reunión y roles de los participantes; un vídeo instructivo con subtítulos y transcripción completa; orientaciones sobre acciones de seguimiento; y tres actividades progresivas: <em>Práctica 1: Reformulación de objetivos</em>, <em>Práctica 2: Actividad de decisiones ramificadas</em> (Plan A frente a Plan B) y <em>Práctica 3: Evaluación final</em>.",
 
-        clearForm:
-            "🔄 Borrar formulario",
+        startTitle:
+            "Comenzar el aprendizaje",
 
-        downloadNotice:
-            "Opciones de uso: Puedes descargar el toolkit en PDF o completar las secciones interactivas de esta página e imprimirlas para utilizarlas como referencia durante las reuniones de trabajo.",
+        learningModuleTitle:
+            "Módulo de aprendizaje: Leading Effective Meetings: From Agenda to Action",
 
-        howTitle:
-            "Cómo utilizar este toolkit",
+        learningModuleDescription:
+            "Este módulo se centra en la planificación de reuniones eficaces mediante la definición de objetivos claros, la asignación de roles a los participantes y la identificación de acciones de seguimiento significativas.",
 
-        howDescription:
-            "Estos recursos están diseñados para apoyar el desempeño profesional antes, durante y después de las reuniones de trabajo.",
+        learnersWill:
+            "Al finalizar, los participantes podrán:",
 
-        howBefore:
-            "Antes de la reunión: Completa la ficha de planificación y el organizador de la agenda.",
+        objective1:
+            "Identificar las características de los objetivos eficaces y diferenciar los temas generales de los resultados concretos.",
 
-        howDuring:
-            "Durante la reunión: Utiliza la guía de roles y la agenda para mantener las conversaciones organizadas y productivas.",
+        objective2:
+            "Definir las responsabilidades de quienes facilitan la reunión, registran los acuerdos y participan en ella.",
 
-        howAfter:
-            "Después de la reunión: Realiza el seguimiento de las responsabilidades mediante el registro de acciones y revisa la lista de comprobación posterior.",
+        objective3:
+            "Reformular un objetivo poco claro y comparar su propuesta con una respuesta modelo, criterios de éxito y preguntas de reflexión.",
 
-        workplaceApplication:
-            "Aplicación en el entorno laboral: Estas herramientas apoyan el desempeño en situaciones profesionales reales y pueden utilizarse de manera independiente como recursos de consulta durante el trabajo.",
+        objective4:
+            "Organizar acciones de seguimiento especificando la tarea, la persona responsable y la fecha de finalización.",
 
-        worksheetTitle:
-            "Ficha de planificación de reuniones",
+        objective5:
+            "Evaluar el Plan A y el Plan B en una actividad ramificada y justificar por qué una opción resulta más eficaz.",
 
-        meetingTitleLabel:
-            "Título de la reunión",
+        objective6:
+            "Revisar un plan de reunión poco eficaz en la evaluación final y contrastar su propuesta con criterios de evaluación y ejemplos de desempeño.",
 
-        meetingPurposeLabel:
-            "Propósito de la reunión",
+        launchModule:
+            "Acceder al módulo de aprendizaje",
 
-        desiredOutcomeLabel:
-            "Resultado esperado",
+        includedResources:
+            "<strong>Recursos incluidos:</strong> Vídeo instructivo con subtítulos en inglés y transcripción completa, práctica guiada de reformulación de objetivos, lista de comprobación y ejemplos de acciones de seguimiento, actividad ramificada Plan A frente a Plan B y evaluación final con criterios para revisar las respuestas.",
 
-        participantsLabel:
-            "Participantes",
+        caseStudyTitle:
+            "Estudio de caso de diseño instruccional",
 
-        successCriteriaLabel:
-            "Criterios de éxito",
+        performanceNeed:
+            "<strong>Necesidad de aprendizaje y desempeño:</strong> Las reuniones suelen perder el enfoque o finalizar sin resultados cuando se limitan a enumerar temas generales en lugar de definir resultados claros, no establecen los roles de los participantes o no asignan acciones de seguimiento concretas con responsables y fechas límite.",
 
-        scenarioTitle:
-            "Ejemplo práctico",
+        walkthroughTitle:
+            "Vídeo explicativo del proceso de diseño",
 
-        scenarioDescription:
-            "Situación: Un equipo de Formación y Desarrollo necesita establecer las prioridades de formación profesional para el próximo trimestre.",
+        walkthroughDescription:
+            "Este vídeo, elaborado por la autora del proyecto, explica el proceso de diseño instruccional, las principales decisiones de diseño, las revisiones realizadas durante la implementación, los resultados de las pruebas, las mejoras derivadas de la retroalimentación, las limitaciones y las decisiones finales de producción.",
 
-        exampleElement:
-            "Elemento de la reunión",
+        watchWalkthrough:
+            "Ver el vídeo del proceso de diseño",
 
-        exampleHeader:
-            "Ejemplo",
+        accessibilitySupport:
+            "<strong>Apoyo a la accesibilidad:</strong> El vídeo explicativo incluye subtítulos revisados y una transcripción descriptiva enlazada desde los materiales del proyecto.",
 
-        purposeShort:
-            "Propósito",
+        revisionsTitle:
+            "Revisiones y decisiones de diseño",
 
-        examplePurpose:
-            "Revisar las necesidades formativas y aprobar las prioridades de desarrollo profesional.",
+        revision1:
+            "<strong>Reconstrucción de Rise 360 a HTML:</strong> El proyecto se diseñó originalmente como una experiencia de aprendizaje en Rise 360 vinculada al portfolio. Debido a limitaciones de publicación y licencia, la versión final se reconstruyó con HTML, CSS y JavaScript, conservando los objetivos de aprendizaje, la secuencia instruccional, las actividades prácticas, las decisiones ramificadas, la estructura de evaluación y la retroalimentación al alumnado.",
 
-        outcomeShort:
-            "Resultado esperado",
+        revision2:
+            "<strong>Publicación y nombre del archivo:</strong> Durante la configuración y las pruebas del repositorio, el archivo de entrada aparecía como <code>index</code>, sin la extensión <code>.html</code>, lo que provocaba un error 404 en GitHub Pages. Cambiar su nombre a <code>index.html</code> en la raíz del repositorio resolvió el problema y permitió recuperar el acceso público al curso.",
 
-        exampleOutcome:
-            "Seleccionar tres iniciativas formativas para su implementación.",
+        revision3:
+            "<strong>Secuencia y numeración de las actividades:</strong> La sección sobre roles de los participantes se trasladó a una posición anterior, las acciones de seguimiento se situaron antes de la actividad ramificada y las actividades se organizaron como Práctica 1, Práctica 2 y Práctica 3: Evaluación final, para favorecer el desarrollo progresivo de habilidades.",
 
-        participantsShort:
-            "Participantes",
+        revision4:
+            "<strong>Evidencias y diseño de la evaluación:</strong> Se añadieron criterios de evaluación, oportunidades de autoevaluación y comparaciones entre respuestas completas e incompletas para fomentar la revisión y mejorar la calidad de las respuestas del alumnado.",
 
-        exampleParticipants:
-            "Responsable de Formación y Desarrollo, director de Recursos Humanos y especialista en formación.",
+        productionTitle:
+            "Notas de producción y limitaciones",
 
-        criteriaShort:
-            "Criterios de éxito",
+        productionDate:
+            "Fecha / Entorno",
 
-        exampleCriteria:
-            "Alcanzar un acuerdo sobre las prioridades y asignar las siguientes acciones.",
+        productionAction:
+            "Comprobación realizada",
 
-        agendaTitle:
-            "Organizador de la agenda",
+        productionResult:
+            "Resultado observado",
 
-        agendaTime:
-            "Tiempo",
+        testDate:
+            "4 de diciembre de 2026 / GitHub Pages y navegador web",
 
-        agendaTopic:
-            "Tema",
+        testAction:
+            "Navegación del curso, dirección publicada, reproducción del vídeo, subtítulos, acceso a la transcripción, funcionamiento de las actividades ramificadas y de la evaluación.",
 
-        agendaOwner:
-            "Responsable",
+        testResult:
+            "Se verificó la carga correcta del curso, el funcionamiento de las actividades ramificadas, los subtítulos, el acceso a la transcripción, las comprobaciones de evaluación y la navegación sin necesidad de autenticación.",
 
-        rolesTitle:
-            "Guía de roles en las reuniones",
+        limitations:
+            "<strong>Limitaciones:</strong> Las pruebas funcionales confirman que la navegación, los recorridos ramificados, los enlaces y las interacciones de evaluación funcionan correctamente en el entorno probado. Estas comprobaciones no miden mejoras reales en el desempeño del alumnado ni constituyen una auditoría completa de cumplimiento de accesibilidad.",
 
-        facilitatorTitle:
-            "Facilitador",
+        aiAssistance:
+            "<strong>Asistencia de inteligencia artificial:</strong> Microsoft Copilot se utilizó como apoyo para generar ideas, editar contenidos, desarrollar actividades de evaluación, planificar revisiones y corregir textos. Todo el contenido desarrollado con apoyo de IA fue revisado, verificado, modificado y aprobado por la autora antes de su publicación.",
 
-        facilitator1:
-            "Establece los objetivos",
+        referencesTitle:
+            "Referencias",
 
-        facilitator2:
-            "Guía la conversación",
+        professionalTitle:
+            "Formación y desarrollo profesional",
 
-        facilitator3:
-            "Fomenta la participación",
+        professionalDescription:
+            "Para apoyar el desarrollo de este proyecto, completé el curso de formación profesional Create eLearning Courses with Articulate Storyline 360, ofrecido a través de Coursera, el 25 de noviembre de 2026.",
 
-        facilitator4:
-            "Facilita la toma de decisiones",
+        requirementHeader:
+            "Información",
 
-        roleParticipantsTitle:
-            "Participantes",
+        documentationHeader:
+            "Documentación",
 
-        participant1:
-            "Aportan ideas",
+        courseTitleLabel:
+            "Título del curso",
 
-        participant2:
-            "Formulan preguntas",
+        providerLabel:
+            "Plataforma",
 
-        participant3:
-            "Proporcionan retroalimentación",
+        instructorLabel:
+            "Instructor",
 
-        participant4:
-            "Realizan las tareas asignadas",
+        completionLabel:
+            "Fecha de finalización",
 
-        noteTakerTitle:
-            "Responsable de tomar notas",
+        completionDate:
+            "25 de noviembre de 2026",
 
-        note1:
-            "Registra las decisiones",
+        durationLabel:
+            "Duración",
 
-        note2:
-            "Documenta las acciones acordadas",
+        durationValue:
+            "Aproximadamente 20 horas",
 
-        note3:
-            "Realiza el seguimiento de los resultados",
+        evidenceLabel:
+            "Evidencia",
 
-        timekeeperTitle:
-            "Responsable del tiempo",
+        evidenceValue:
+            "Certificado de finalización emitido por Coursera, conservado y disponible previa solicitud.",
 
-        time1:
-            "Controla los tiempos",
+        applicationTitle:
+            "Aplicación al proyecto",
 
-        time2:
-            "Ayuda a mantener el enfoque",
+        applicationDescription:
+            "Los conocimientos adquiridos durante esta formación contribuyeron al diseño de las interacciones, las actividades de evaluación, la integración de recursos multimedia, la retroalimentación, la estructura del curso y la toma de decisiones durante su desarrollo.",
 
-        time3:
-            "Favorece el cumplimiento de la agenda",
+        application1:
+            "<strong>Secuenciación instruccional y diseño de actividades:</strong> Organicé actividades de aprendizaje progresivas con respuestas modelo, oportunidades de reflexión y criterios de desempeño.",
 
-        trackerTitle:
-            "Registro de seguimiento de acciones",
+        application2:
+            "<strong>Diseño de la evaluación:</strong> Desarrollé tareas de evaluación basadas en la práctica, oportunidades de retroalimentación, actividades ramificadas y comprobaciones orientadas a la revisión de respuestas.",
 
-        trackerAction:
-            "Acción pendiente",
+        application3:
+            "<strong>Revisión iterativa y verificación:</strong> Incorporé la retroalimentación recibida, repetí las pruebas funcionales, documenté los resultados y diferencié las observaciones verificadas de las suposiciones.",
 
-        trackerOwner:
-            "Responsable",
+        application4:
+            "<strong>Publicación y distribución web:</strong> Apliqué principios de diseño instruccional al reconstruir el curso original de Rise 360 como una experiencia de aprendizaje HTML independiente, publicada mediante GitHub Pages.",
 
-        trackerDate:
-            "Fecha límite",
-
-        trackerStatus:
-            "Estado",
-
-        statusNotStarted:
-            "Sin empezar",
-
-        statusInProgress:
-            "En curso",
-
-        statusCompleted:
-            "Completado",
-
-        checklistTitle:
-            "Lista de comprobación posterior a la reunión",
-
-        check1:
-            "Se han alcanzado los objetivos de la reunión",
-
-        check2:
-            "Se han documentado las decisiones",
-
-        check3:
-            "Se han asignado las acciones pendientes",
-
-        check4:
-            "Se han establecido fechas límite",
-
-        check5:
-            "Se ha enviado la comunicación de seguimiento",
-
-        check6:
-            "Se ha programado la próxima reunión",
-
-        rationaleTitle:
-            "Justificación del diseño instruccional",
-
-        rationale1:
-            "Effective Meetings Toolkit se creó para favorecer la transferencia del aprendizaje más allá de la formación formal. La investigación sobre aprendizaje en el entorno laboral sugiere que las personas tienen más probabilidades de aplicar las habilidades adquiridas cuando disponen de recursos de apoyo al desempeño en el momento en que los necesitan.",
-
-        rationale2:
-            "Cada componente del toolkit está relacionado con los conceptos introducidos en Leading Effective Meetings y proporciona apoyo estructurado para la planificación, facilitación, asignación de responsabilidades, toma de decisiones y seguimiento de las reuniones.",
-
-        rationaleNotice:
-            "Estrategia de diseño instruccional: El toolkit se desarrolló como una colección de recursos de apoyo al desempeño que reducen la carga cognitiva y proporcionan ayuda justo a tiempo durante tareas profesionales reales.",
-
-        skillsTitle:
-            "Competencias de diseño instruccional demostradas",
-
-        skill1:
-            "Diseño de recursos de apoyo al desempeño",
-
-        skill2:
-            "Transferencia del aprendizaje",
-
-        skill3:
-            "Aprendizaje en el entorno laboral",
-
-        skill4:
-            "Desarrollo de herramientas de apoyo",
-
-        skill5:
-            "Aprendizaje de adultos",
-
-        skill6:
-            "Diseño instruccional",
-
-        skill7:
-            "Mejora del desempeño",
-
-        skill8:
-            "Desempeño profesional",
-
-        relatedTitle:
-            "Proyecto relacionado",
-
-        relatedDescription:
-            "Este toolkit se creó como recurso complementario de la experiencia de aprendizaje Leading Effective Meetings: From Agenda to Action.",
-
-        relatedButton:
-            "Ver proyecto relacionado",
+        evaluationRecommendation:
+            "<strong>Evaluación y recomendación:</strong> Esta experiencia de formación profesional fortaleció mis conocimientos sobre diseño instruccional, interacción del alumnado, desarrollo de evaluaciones, integración multimedia y producción de eLearning. Apliqué las habilidades adquiridas durante el desarrollo de Leading Effective Meetings: From Agenda to Action. Recomendaría este curso a docentes y profesionales que comienzan en el diseño instruccional y desean aprender sobre escenarios, desarrollo de contenidos interactivos y procesos de producción de eLearning. Una limitación es que la formación se centra principalmente en Storyline 360, mientras que este proyecto se publicó finalmente mediante HTML y GitHub Pages.",
 
         backProjects:
             "Volver a todos los proyectos",
 
         footerText:
-            "Monica Gallego | Portfolio de Diseño Instruccional",
-
-        clearConfirm:
-            "¿Seguro que quieres borrar todos los campos del toolkit?"
+            "Monica Gallego | Portfolio de Diseño Instruccional"
 
     }
 
@@ -1911,7 +1496,21 @@ function changeLanguage(lang) {
         const key = element.getAttribute("data-i18n");
 
         if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
-            element.textContent = dictionary[key];
+
+            if (element.classList.contains("notice") ||
+                key === "performanceNeed" ||
+                key.startsWith("revision") ||
+                key.startsWith("application") &&
+                /^application[1-4]$/.test(key)) {
+
+                element.innerHTML = dictionary[key];
+
+            } else {
+
+                element.textContent = dictionary[key];
+
+            }
+
         }
 
     });
@@ -1919,8 +1518,8 @@ function changeLanguage(lang) {
     document.documentElement.lang = lang;
 
     document.title = lang === "es"
-        ? "Effective Meetings Toolkit | Recursos de Apoyo al Desempeño"
-        : "Effective Meetings Toolkit | Monica Gallego";
+        ? "Leading Effective Meetings | Proyecto de Diseño Instruccional"
+        : "Leading Effective Meetings | Monica Gallego";
 
     const enButton = document.getElementById("btn-en");
     const esButton = document.getElementById("btn-es");
@@ -1941,13 +1540,13 @@ function changeLanguage(lang) {
     try {
         localStorage.setItem("portfolioLanguage", lang);
     } catch (error) {
-        // Language switching works without storage.
+        // Language switching still works without storage.
     }
 
 }
 
 
-/* LANGUAGE BUTTONS */
+/* LANGUAGE BUTTON EVENTS */
 
 document.getElementById("btn-en")
     .addEventListener("click", function() {
@@ -1958,53 +1557,6 @@ document.getElementById("btn-es")
     .addEventListener("click", function() {
         changeLanguage("es");
     });
-
-
-/* PRINT BUTTON */
-
-document.getElementById("printButton")
-    .addEventListener("click", function() {
-        window.print();
-    });
-
-
-/* CLEAR FORM */
-
-function clearToolkitForm() {
-
-    let lang = document.documentElement.lang;
-
-    if (!translations[lang]) {
-        lang = "en";
-    }
-
-    const message = translations[lang].clearConfirm;
-
-    if (!window.confirm(message)) {
-        return;
-    }
-
-    document.querySelectorAll(
-        'input[type="text"], input[type="date"], textarea'
-    ).forEach(function(field) {
-        field.value = "";
-    });
-
-    document.querySelectorAll(
-        'input[type="checkbox"]'
-    ).forEach(function(checkbox) {
-        checkbox.checked = false;
-    });
-
-    document.querySelectorAll("select")
-        .forEach(function(select) {
-            select.selectedIndex = 0;
-        });
-
-}
-
-document.getElementById("clearButton")
-    .addEventListener("click", clearToolkitForm);
 
 
 /* RESTORE SAVED LANGUAGE */
